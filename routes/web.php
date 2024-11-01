@@ -9,12 +9,19 @@ use App\Http\Controllers\HomeController;
 use App\Http\Middleware\isAdmin;
 
 
+// home page
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// auth
 Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/sign-up/sport-enthusiast', [HomeController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
+Route::get('/sign-up/sport-organization', [HomeController::class, 'registSportOrganization'])->name('registSportOrganization');
+
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
 
 // Akses untuk yang sudah loginee
 Route::middleware('auth')->group(function () {
