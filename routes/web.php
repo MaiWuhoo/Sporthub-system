@@ -23,7 +23,7 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
-// Akses untuk yang sudah loginee
+// Akses untuk yang sudah login
 Route::middleware('auth')->group(function () {
 
     // Akses untuk Admin
