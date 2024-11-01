@@ -10,4 +10,12 @@ class HomeController extends Controller
     {
         return view('home');
     }
+    public function registSportEnthusiast()
+    {
+        return view('auth/regist-enthusiast');
+    }
+    public function registSportOrganization()
+    {
+        return view('auth/regist-organization');
+    }
 }

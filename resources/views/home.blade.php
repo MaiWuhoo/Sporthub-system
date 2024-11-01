@@ -1,29 +1,16 @@
 <x-home.layout>
     {{-- main content start --}}
-    <div class="">
-        <!-- content here -->
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. At sequi odit nihil dolorum quae earum quas, excepturi
-        cupiditate reiciendis culpa hic laboriosam inventore itaque, quisquam magni eius, nam accusamus rem!
-    </div>
-    {{-- main content end --}}
+
+    {{-- menu user after login --}}
+    <x-layout.menu-user />
+
+    {{-- box wrapper for content --}}
+    <section class="container mx-auto">
+        <x-layout.box-temp title="BOX TITLE">
+            {{-- content box temp --}}
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum, saepe dignissimos? Qui id hic rerum cum
+            eveniet maxime vero, ullam quasi explicabo quia minus vel ducimus tenetur molestias doloremque expedita!
+        </x-layout.box-temp>
+    </section>
+
 </x-home.layout>
