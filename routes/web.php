@@ -8,6 +8,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\isAdmin;
 
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
@@ -16,13 +18,11 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Akses untuk yang sudah loginee
 Route::middleware('auth')->group(function () {
-    
-    // Akses untuk Admin
-    Route::middleware(isAdmin::class)->group(function () {
-        
-    });
 
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    // Akses untuk Admin
+    Route::middleware(isAdmin::class)->group(function () {});
+
+    Route::get('/dash', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/user', [UserController::class, 'index'])->name('user');
 });
