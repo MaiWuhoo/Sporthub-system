@@ -1,7 +1,7 @@
 <x-home.layout>
     {{-- main content start --}}
-    <div class="w-screen">
-        <img src="{{ asset('assets/img/user-lego.jpg') }}" alt="">
+    <div class="">
+        <!-- content here -->
     </div>
     {{-- main content end --}}
 </x-home.layout>
