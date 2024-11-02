@@ -50,7 +50,7 @@ passwordToggles.forEach((toggle) => {
     });
 });
 
-// For Input File styling
+// Styling for Input type=file
 document
     .getElementById("choose_file_btn")
     .addEventListener("click", function () {
