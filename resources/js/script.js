@@ -28,20 +28,37 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Show/Hide password
-const confirmPassword = document.getElementById("confirm_password");
-const buttonShowPassword = document.getElementById("show_hide_password");
-const iconShowHide = document.getElementById("icon_password");
+const passwordToggles = document.querySelectorAll(".toggle-password");
 
-// Add event listener to the button for show/hide password
-buttonShowPassword.addEventListener("click", function () {
-    // If the password is currently hidden, show it
-    if (confirmPassword.type === "password") {
-        confirmPassword.type = "text";
-        iconShowHide.classList.remove("fa-eye-slash"); // Change icon to "eye"
-        iconShowHide.classList.add("fa-eye");
-    } else {
-        confirmPassword.type = "password";
-        iconShowHide.classList.remove("fa-eye"); // Change icon back to "eye-slash"
-        iconShowHide.classList.add("fa-eye-slash");
-    }
+// Loop through each toggle button
+passwordToggles.forEach((toggle) => {
+    toggle.addEventListener("click", function () {
+        // Find the input associated with this toggle button
+        const inputPassword = this.previousElementSibling; // Assumes the button is directly after the input
+        const iconShowHide = this.querySelector("i");
+
+        // If the password is currently hidden, show it
+        if (inputPassword.type === "password") {
+            inputPassword.type = "text";
+            iconShowHide.classList.remove("fa-eye-slash"); // Change icon to "eye"
+            iconShowHide.classList.add("fa-eye");
+        } else {
+            inputPassword.type = "password";
+            iconShowHide.classList.remove("fa-eye"); // Change icon back to "eye-slash"
+            iconShowHide.classList.add("fa-eye-slash");
+        }
+    });
+});
+
+// For Input File styling
+document
+    .getElementById("choose_file_btn")
+    .addEventListener("click", function () {
+        document.getElementById("file_input").click();
+    });
+
+document.getElementById("file_input").addEventListener("change", function () {
+    const fileName =
+        this.files.length > 0 ? this.files[0].name : "Company Logo";
+    document.getElementById("file_name").textContent = fileName;
 });
