@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\isAdmin;
 
@@ -32,4 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dash', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/user', [UserController::class, 'index'])->name('user');
+
+    // events
+    Route::get('/dash/events', [EventController::class, 'index'])->name('dashboard-event');
 });
