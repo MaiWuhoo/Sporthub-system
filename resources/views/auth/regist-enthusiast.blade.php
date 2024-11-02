@@ -12,7 +12,7 @@
             eveniet maxime vero, ullam quasi explicabo quia minus vel ducimus tenetur molestias doloremque expedita!
         </x-layout.box-temp> --}}
 
-        <div class="w-full mx-auto my-32 bg-white border-4 lg:w-[70%] rounded-xl border-slate-200">
+        <div class="w-full mx-auto mt-24 mb-32 bg-white border-4 lg:w-[60%] rounded-xl border-slate-200">
             <h1 class="pt-8 text-3xl font-bold text-black pb-7 md:text-4xl px-9 md:pt-14 md:px-14">Sign Up</h1>
 
             <form action="" method="POST">
@@ -46,7 +46,7 @@
                         <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
                     </div>
 
-                    <button class="w-full p-4 mb-10 font-semibold text-white bg-darkblue hover:bg-blue-900" type="button">Create Account</button>
+                    <button class="w-full p-4 mb-10 font-semibold text-white bg-blue-950 hover:bg-darkblue active:scale-105" type="button">Create Account</button>
                 </div> 
             </form>
             
