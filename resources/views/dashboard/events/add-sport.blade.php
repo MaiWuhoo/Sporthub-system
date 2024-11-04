@@ -43,32 +43,32 @@
                 <h1 class="mt-4">SQUASH</h1>
             </div>
             <div
-                class="font-[70xlshadow-xl items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] shadow-xl">
+                class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl">
                 <img src="{{ asset('assets/img/soccer.png') }}" class="mx-auto" alt="">
                 <h1 class="mt-4">FUTSAL</h1>
             </div>
             <div
-                class="font-[70xlshadow-xl items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] shadow-xl">
+                class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl">
                 <img src="{{ asset('assets/img/Rugby.png') }}" class="mx-auto" alt="">
                 <h1 class="mt-4">RUGBY</h1>
             </div>
             <div
-                class="font-[70xlshadow-xl items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] shadow-xl">
+                class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl">
                 <img src="{{ asset('assets/img/tenis.png') }}" class="mx-auto" alt="">
                 <h1 class="mt-4">BASEBALL</h1>
             </div>
             <div
-                class="font-[70xlshadow-xl items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] shadow-xl">
+                class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl">
                 <img src="{{ asset('assets/img/Volleyball.png') }}" class="mx-auto" alt="">
                 <h1 class="mt-4">VOLLEYBALL</h1>
             </div>
             <div
-                class="font-[70xlshadow-xl items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] shadow-xl">
+                class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl">
                 <img src="{{ asset('assets/img/Swimmer.png') }}" class="mx-auto" alt="">
                 <h1 class="mt-4">SWIMMING</h1>
             </div>
             <div
-                class="font-[70xlshadow-xl items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] shadow-xl">
+                class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl">
                 <img src="{{ asset('assets/img/Running.png') }}" class="mx-auto" alt="">
                 <h1 class="mt-4">RUNNING</h1>
             </div>
