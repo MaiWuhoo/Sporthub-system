@@ -1,30 +1,66 @@
-<x-auth-layout>
-    <div class="z-10">
-        @include('sweetalert::alert')
-    </div>
-    <x-slot:title>{{ $title }}</x-slot:title>
-    <form action="{{ route('login.post') }}" method="POST">
-        @csrf
-        <div class="mb-4">
-            <input type="email" id="email" name="email" placeholder="Email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" value="{{ old('email') }}">
-            @error('email')
-            <x-error-validation>{{ $message }}</x-error-validation>
-            @enderror
-        </div>
-        <div class="mb-6">
-            <input type="password" id="password" name="password" placeholder="Password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" value="{{ old('password') }}">
-            @error('password')
-            <x-error-validation>{{ $message }}</x-error-validation>
-            @enderror
-        </div>
+<x-home.layout>
+    {{-- main content start --}}
 
-        <button type="submit" class="w-full py-2 text-white transition rounded-lg bg-slate-950 hover:bg-blue-950">Login</button>
+    {{-- menu user after login --}}
+    {{-- <x-layout.menu-user /> --}}
 
-        <a href="{{ route('register') }}" class="text-slate-900 group">
-            <p class="mt-4 text-center text-gray-600">
-                Don't have any account?
-                <span class="underline group-hover:text-blue-500">Register</span>
-            </p>
-        </a>
-    </form>
-</x-auth-layout>
+    {{-- box wrapper for content --}}
+    <section class="container mx-auto">
+        {{-- <x-layout.box-temp title="BOX TITLE">
+            {{-- content box temp 
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum, saepe dignissimos? Qui id hic rerum cum
+            eveniet maxime vero, ullam quasi explicabo quia minus vel ducimus tenetur molestias doloremque expedita!
+        </x-layout.box-temp> --}}
+
+        <div class="w-full mx-auto mt-24 mb-32 bg-white border-4 lg:w-[60%] rounded-xl border-slate-200">
+            <h1 class="pt-8 text-3xl font-bold text-darkblue md:text-4xl px-9 md:pt-14 md:px-14">Sign In</h1>
+            <div class="px-9 pt-2 md:px-14 pb-2 text-sm">
+                <p class="inline-flex">
+                    Don't have a SportHub account yet? 
+                </p>
+                <a class="inline-flex text-sky-500 hover:underline font-semibold" href="{{ route('registSportOrganization') }}">Sign Up</a>
+            </div>
+            
+
+            <form action="" method="POST">
+                @csrf
+                <div class="flex flex-col justify-center w-full gap-4 pb-4 px-9 pt-14 md:px-14">
+
+                    <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="email" placeholder="Email Address" name="email">
+                    
+                    <div class="relative flex items-center">
+                        <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="password" placeholder="Password" name="password">
+    
+                        {{-- hide/show password --}}
+                        <button type="button" class="absolute p-2 toggle-password right-8">
+                            <i class="text-md sm:text-2xl fa-regular fa-eye-slash text-slate-400"></i>
+                        </button>
+                    </div>
+                    
+                    <span class="text-center uppercase text-slate-700">or</span>
+                    <fieldset class="text-center border-t border-gray-300">
+                        <legend class="px-2 font-semibold text-slate-700 text-md">Sign Up using</legend>
+                    </fieldset>
+
+                    <div class="flex items-center justify-center gap-7 mb-5">
+                        <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/apple.png') }}" alt="apple-icon">
+                        <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/google.png') }}" alt="apple-icon">
+                        <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
+                    </div>
+
+                    <button class="w-full p-4 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105" type="button">Sign In</button>
+
+                    <div class="text-sm mt-5 mb-10">
+                        <p class="inline-flex">
+                            Need An Account? 
+                        </p>
+                        <a class="inline-flex text-darkblue hover:underline font-semibold" href="{{ route('registSportEnthusiast') }}">Sign Up</a>
+                    </div>
+                </div> 
+            </form>
+            
+        </div>
+        
+    </section>
+
+</x-home.layout>

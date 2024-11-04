@@ -28,13 +28,12 @@
 
             {{-- Navlink mobile --}}
             <nav id="nav-menu"
-                class="absolute z-20 hidden w-48 p-3 rounded-md bg-gradient-to-r from-pink-400 to-purple-700 right-3 top-16">
+                class="absolute z-20 hidden w-48 p-3 rounded-md md:hidden bg-gradient-to-r from-pink-400 to-purple-700 right-3 top-16">
                 <ul class="space-y-4 text-base">
                     <li class="text-white group"><a class="group-hover:underline" href="#explore">Explore</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#about">About Us</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#help">Help</a></li>
-                    <li class="text-white group"><a class="group-hover:underline" href="#refer">Refer a Centre to
-                            us</a></li>
+                    <li class="text-white group"><a class="group-hover:underline" href="#refer">Refer a Centre to us</a></li>
                 </ul>
             </nav>
 
