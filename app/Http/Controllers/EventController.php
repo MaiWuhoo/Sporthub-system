@@ -10,4 +10,16 @@ class EventController extends Controller
     {
         return view('dashboard/events/index');
     }
+    public function detail($id)
+    {
+        return view('dashboard/events/detail');
+    }
+    public function participants()
+    {
+        return view('dashboard/events/view-participants');
+    }
+    public function addSport()
+    {
+        return view('dashboard/events/add-sport');
+    }
 }
