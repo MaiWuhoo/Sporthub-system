@@ -1,6 +1,6 @@
 <x-layout>
-    <x-slot:title>{{ $title }}</x-slot:title>{{-- kirim data $title ke layout --}}
-    <x-slot:username>{{ $username }}</x-slot:username>{{-- kirim data $title ke layout --}}
+    <x-slot:title>{{ $title }}</x-slot:title>{{-- share data $title to layout --}}
+    <x-slot:username>{{ $username }}</x-slot:username>{{-- share data $title to layout --}}
     
     {{-- main content --}}
     <main class="flex-grow w-full p-6">
