@@ -26,7 +26,10 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 // events sementara untuk slicing ui
 Route::get('/dash/events/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
 Route::get('/dash/events/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
+Route::get('/dash/events/add', [EventController::class, 'addEvent'])->name('dashboard-event-add');
 Route::get('/dash/events/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport');
+Route::get('/dash/events/add/map', [EventController::class, 'addMap'])->name('dashboard-event-add-map');
+
 
 // Akses untuk yang sudah login
 Route::middleware('auth')->group(function () {
