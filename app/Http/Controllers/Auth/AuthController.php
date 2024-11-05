@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -36,7 +37,7 @@ class AuthController extends Controller
         
         // Hash password dan tambahkan ke $data
         $data['password'] = Hash::make($request->password);
-        $data['role'] = 'Sport Organizer';
+        $data['role'] = 'sport_organizer';
 
         // Menghandle upload file logo
         if ($request->hasFile('company_logo')) {
@@ -70,72 +71,120 @@ class AuthController extends Controller
     }
 
     public function registerSportEnthusiast(Request $request)
-{
-    // dd($request->all());
-    // Validasi input
-    $validator = Validator::make($request->all(), [
-        'fullname' => 'required|string|max:155',
-        'phone' => 'required|string|max:20',
-        'email' => 'required|email|unique:users,email',
-        'password' => 'required|string|min:8|confirmed',
-        'date_birth' => 'required|date|date_format:Y-m-d|before:today',
-        'gender' => 'required|string|in:male,female,other',
-        'preferred_sport' => 'nullable|string|max:100',
-    ]);
-
-    // Tampilkan pesan error jika validasi gagal
-    if ($validator->fails()) {
-        return back()->withErrors($validator)->withInput();
-    }
-
-    // Inisialisasi data yang akan disimpan
-    $data = $request->only('fullname', 'email', 'phone', 'date_birth', 'gender', 'preferred_sport');
-    
-    // Format ulang date_birth sebelum menyimpan ke database
-    $data['date_birth'] = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_birth)->format('Y-m-d');
-
-    // Hash password dan tambahkan ke $data
-    $data['password'] = Hash::make($request->password);
-    $data['role'] = 'Sport Enthusiast';
-
-    try {
-        // Buat user baru di tabel users
-        $user = User::create([
-            'email' => $data['email'],
-            'password' => $data['password'],
-            'role' => $data['role'],
+    {
+        // dd($request->all());
+        // Validasi input
+        $validator = Validator::make($request->all(), [
+            'fullname' => 'required|string|max:155',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+            'date_birth' => 'required|date|date_format:Y-m-d|before:today',
+            'gender' => 'required|string|in:male,female,other',
+            'preferred_sport' => 'nullable|string|max:100',
         ]);
 
-        // Simpan data tambahan di tabel sport_enthusiasts
-        SportEnthusiast::create([
-            'user_id' => $user->id,
-            'fullname' => $data['fullname'],
-            'phone' => $data['phone'],
-            'date_birth' => $data['date_birth'],
-            'gender' => $data['gender'],
-            'preferred_sport' => $data['preferred_sport'] ?? 'General',
-        ]);
+        // Tampilkan pesan error jika validasi gagal
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
 
-        // Redirect ke halaman sukses atau login
-        return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
+        // Inisialisasi data yang akan disimpan
+        $data = $request->only('fullname', 'email', 'phone', 'date_birth', 'gender', 'preferred_sport');
+        
+        // Format ulang date_birth sebelum menyimpan ke database
+        $data['date_birth'] = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_birth)->format('Y-m-d');
 
-    } catch (\Exception $e) {
-        // dd($e->getMessage());
-        return back()->with('error', 'Terjadi kesalahan saat registrasi.')->withInput();
+        // Hash password dan tambahkan ke $data
+        $data['password'] = Hash::make($request->password);
+        $data['role'] = 'sport_enthusiast';
+
+        try {
+            // Buat user baru di tabel users
+            $user = User::create([
+                'email' => $data['email'],
+                'password' => $data['password'],
+                'role' => $data['role'],
+            ]);
+
+            // Simpan data tambahan di tabel sport_enthusiasts
+            SportEnthusiast::create([
+                'user_id' => $user->id,
+                'fullname' => $data['fullname'],
+                'phone' => $data['phone'],
+                'date_birth' => $data['date_birth'],
+                'gender' => $data['gender'],
+                'preferred_sport' => $data['preferred_sport'] ?? 'General',
+            ]);
+
+            // Redirect ke halaman sukses atau login
+            return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
+
+        } catch (\Exception $e) {
+            // dd($e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat registrasi.')->withInput();
+        }
     }
-}
 
 
-
-    public function login(Request $request)
+    public function signIn()
     {
         return view('auth.login');
     }
 
-    public function logout()
+    public function login(Request $request)
+    {
+        
+        // Validasi form login 
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ], [
+            'email.required' => 'Email is required',
+            'email.email' => 'Please provide a valid email address',
+            'password.required' => 'Password is required',
+        ]);
+
+        $infoLogin = [
+            'email' => $request->email,
+            'password' => $request->password,
+        ];
+        
+        // Cek apakah email dan password benar
+        if (!Auth::attempt($infoLogin)) {
+            return redirect()->back()->withErrors(['error' => 'Incorrect email or password!'])->withInput();
+        }
+        // Jika berhasil login, regenerasi session untuk keamanan
+        $request->session()->regenerate();
+        
+        // Ambil user yang sedang login
+        $user = Auth::user();
+        // dd(Auth::user());
+        dd($user->role);
+        // Arahkan pengguna ke dashboard sesuai dengan role-nya
+        switch ($user->role) {
+            case 'admin':
+                return redirect()->route('admin.view')->with('success', 'Login berhasil sebagai Admin!');
+            case 'sport_organizer':
+                return redirect()->route('dashboard')->with('success', 'Login berhasil sebagai Sport Organizer!');
+            case 'sport_enthusiast':
+                return redirect()->route('dashboard')->with('success', 'Login berhasil sebagai Sport Enthusiast!');
+            case 'community_manager':
+                return redirect()->route('dashboard')->with('success', 'Login berhasil sebagai Community Manager!');
+            default:
+                return redirect()->route('home')->with('error', 'Role pengguna tidak dikenali.');
+        }
+    }
+
+
+
+
+    public function logout(Request $request)
     {
         Auth::logout();
-        Alert::success('success!', 'Berhasil Log Out!');  // alert message
-        return redirect()->route('login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+    
+        return redirect()->route('login')->with('success', 'Logout berhasil!');
     }
 }

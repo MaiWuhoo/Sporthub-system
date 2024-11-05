@@ -70,7 +70,7 @@
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                     
-                    <button class="w-full p-4 mt-20 mb-8 font-semibold text-white bg-darkblue hover:bg-blue-950 " type="submit">Create Account</button>
+                    <button class="w-full p-4 mt-20 mb-8 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105" type="submit">Create Account</button>
                 </div> 
             </form>
             
