@@ -15,8 +15,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // auth
 Route::get('/login', [AuthController::class, 'login'])->name('login');
+
 Route::get('/sign-up/sport-enthusiast', [HomeController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
+Route::post('/sign-up/sport-enthusiast', [AuthController::class, 'registerSportEnthusiast'])->name('registerSportEnthusiast');
+
 Route::get('/sign-up/sport-organization', [HomeController::class, 'registSportOrganization'])->name('registSportOrganization');
+Route::post('/sign-up/sport-organization', [AuthController::class, 'registerSportOrganization'])->name('registerSportOrganization');
 
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
