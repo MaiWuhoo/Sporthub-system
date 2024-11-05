@@ -368,7 +368,7 @@
 
     </div>
 
-    <div class="mx-auto mb-12 mt-7 w-[15%] font-dmsans font-[700]">
+    <div class="mx-auto mb-12 mt-7 w-[50%] font-dmsans font-[700] smm:w-[35%] mdd:w-[22%] lgg:w-[19%] xll:w-[15%]">
         <button class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1]">Load
             More</button>
     </div>
