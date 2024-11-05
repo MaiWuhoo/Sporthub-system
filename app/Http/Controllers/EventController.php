@@ -22,4 +22,12 @@ class EventController extends Controller
     {
         return view('dashboard/events/add-sport');
     }
+    public function addMap()
+    {
+        return view('dashboard/events/add-map');
+    }
+    public function addEvent()
+    {
+        return view('dashboard/events/add-event');
+    }
 }
