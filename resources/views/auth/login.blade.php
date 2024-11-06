@@ -14,19 +14,30 @@
 
         <div class="w-full mx-auto mt-24 mb-32 bg-white border-4 lg:w-[60%] rounded-xl border-slate-200">
             <h1 class="pt-8 text-3xl font-bold text-darkblue md:text-4xl px-9 md:pt-14 md:px-14">Sign In</h1>
-            <div class="px-9 pt-2 md:px-14 pb-2 text-sm">
+            <div class="pt-2 pb-2 text-sm px-9 md:px-14">
                 <p class="inline-flex">
                     Don't have a SportHub account yet? 
                 </p>
-                <a class="inline-flex text-sky-500 hover:underline font-semibold" href="{{ route('registSportOrganization') }}">Sign Up</a>
+                <a class="inline-flex font-semibold text-sky-500 hover:underline" href="{{ route('registSportOrganization') }}">Sign Up</a>
             </div>
             
-
-            <form action="" method="POST">
+            @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
+            <form action="{{ route('login') }}" method="POST">
                 @csrf
                 <div class="flex flex-col justify-center w-full gap-4 pb-4 px-9 pt-14 md:px-14">
 
-                    <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="email" placeholder="Email Address" name="email">
+                    <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="email" placeholder="Email Address" name="email" value="{{ old('email') }}">
+                    @error('email')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                     
                     <div class="relative flex items-center">
                         <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="password" placeholder="Password" name="password">
@@ -36,25 +47,27 @@
                             <i class="text-md sm:text-2xl fa-regular fa-eye-slash text-slate-400"></i>
                         </button>
                     </div>
-                    
+                    @error('password')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                     <span class="text-center uppercase text-slate-700">or</span>
                     <fieldset class="text-center border-t border-gray-300">
                         <legend class="px-2 font-semibold text-slate-700 text-md">Sign Up using</legend>
                     </fieldset>
 
-                    <div class="flex items-center justify-center gap-7 mb-5">
+                    <div class="flex items-center justify-center mb-5 gap-7">
                         <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/apple.png') }}" alt="apple-icon">
                         <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/google.png') }}" alt="apple-icon">
                         <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
                     </div>
 
-                    <button class="w-full p-4 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105" type="button">Sign In</button>
+                    <button class="w-full p-4 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105" type="submit">Sign In</button>
 
-                    <div class="text-sm mt-5 mb-10">
+                    <div class="mt-5 mb-10 text-sm">
                         <p class="inline-flex">
                             Need An Account? 
                         </p>
-                        <a class="inline-flex text-darkblue hover:underline font-semibold" href="{{ route('registSportEnthusiast') }}">Sign Up</a>
+                        <a class="inline-flex font-semibold text-darkblue hover:underline" href="{{ route('registSportEnthusiast') }}">Sign Up</a>
                     </div>
                 </div> 
             </form>

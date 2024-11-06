@@ -2,22 +2,22 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Controller;
+use App\Models\SportEnthusiast;
 use App\Models\User;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
+    public function sign_in()
+    {
+        return view('auth.login');
+    }
     public function login(Request $request)
     {
-        if($request->isMethod('get')) {
-            $data = ['title' => 'Login'];
-            return view('auth.login', $data);
-        }
-
         // Validasi form login 
         $request->validate([
             'email' => 'required|email',
@@ -39,54 +39,71 @@ class AuthController extends Controller
         }
 
         // Jika berhasil login, arahkan ke dashboard
-        return redirect()->route('dashboard');
+        return redirect()->route('home');
     }
 
-    public function register(Request $request)
+    public function registerSportEnthusiast(Request $request)
     {
-        if($request->isMethod('get')) {
-            $data = ['title' => 'Register'];
-            return view('auth.register', $data);
+        // dd($request->all());
+        // Validasi input
+        $validator = Validator::make($request->all(), [
+            'fullname' => 'required|string|max:155',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:3|confirmed',
+            'date_birth' => 'required|date|date_format:Y-m-d|before:today',
+            'gender' => 'required|string|in:male,female,other',
+            'preferred_sport' => 'nullable|string|max:100',
+        ]);
+
+        // Tampilkan pesan error jika validasi gagal
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
         }
 
-        // Validasi form registrasi
-        $request->validate([
-            'first_name' => 'required|string|max:30',
-            'last_name' => 'required|string|max:30',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed', // password confirmation rule
-        ],[
-            'first_name.required' => 'Name is required',
-            'first_name.string' => 'Name must be a valid string',
-            'first_name.max' => 'Name cannot be longer than 30 characters',
-            'last_name.required' => 'Name is required',
-            'last_name.string' => 'Name must be a valid string',
-            'last_name.max' => 'Name cannot be longer than 30 characters',
-            'email.required' => 'Email is required',
-            'email.email' => 'Please provide a valid email address',
-            'email.unique' => 'This email is already registered',
-            'password.required' => 'Password is required',
-            'password.min' => 'Password must be at least 8 characters',
-            'password.confirmed' => 'Password confirmation does not match',
-        ]);
+        // Inisialisasi data yang akan disimpan
+        $data = $request->only('fullname', 'email', 'phone', 'date_birth', 'gender', 'preferred_sport');
+        
+        // Format ulang date_birth sebelum menyimpan ke database
+        $data['date_birth'] = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_birth)->format('Y-m-d');
 
-        // Buat user baru setelah validasi sukses
-        User::create([
-            'name' => $request->first_name . ' ' . $request->last_name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password), // hash password
-            'role' => 'admin',
-        ]);
+        // Hash password dan tambahkan ke $data
+        $data['password'] = Hash::make($request->password);
+        $data['role'] = 'sport_enthusiast';
 
-        // Arahkan ke halaman login 
-        Alert::success('success!', 'Berhasil Registrasi'); // alert message
-        return redirect()->route('login');
+        try {
+            // Buat user baru di tabel users
+            $user = User::create([
+                'email' => $data['email'],
+                'password' => $data['password'],
+                'role' => $data['role'],
+            ]);
+
+            // Simpan data tambahan di tabel sport_enthusiasts
+            SportEnthusiast::create([
+                'user_id' => $user->id,
+                'fullname' => $data['fullname'],
+                'phone' => $data['phone'],
+                'date_birth' => $data['date_birth'],
+                'gender' => $data['gender'],
+                'preferred_sport' => $data['preferred_sport'] ?? 'General',
+            ]);
+
+            // Redirect ke halaman sukses atau login
+            return redirect()->route('sign-in')->with('success', 'Registrasi berhasil! Silakan login.');
+
+        } catch (\Exception $e) {
+            // dd($e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat registrasi.')->withInput();
+        }
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
-        Alert::success('success!', 'Berhasil Log Out!');  // alert message
-        return redirect()->route('login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+    
+        return redirect()->route('login')->with('success', 'Logout berhasil!');
     }
 }

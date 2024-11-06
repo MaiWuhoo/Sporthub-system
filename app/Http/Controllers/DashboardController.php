@@ -13,7 +13,7 @@ class DashboardController extends Controller
         $data = [
             'title' => 'Dashboard',
             'titlePage' => 'Dashboard',
-            'username' => $user->name,
+            'username' => 'username'
         ];
         return view('dashboard', $data);
     }

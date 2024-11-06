@@ -8,7 +8,7 @@
             </div>
             <h2 class="mb-6 text-2xl font-bold text-center text-black">{{ $title }}</h2>
             <x-auth-error></x-auth-error>{{-- Error Message --}}
-            {{-- start form --}}
+            {{-- form start --}}
                 {{ $slot }}
             {{-- form end --}}
         </div>

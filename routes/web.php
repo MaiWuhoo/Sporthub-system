@@ -14,13 +14,16 @@ use App\Http\Middleware\isAdmin;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // auth
-Route::get('/login', [AuthController::class, 'login'])->name('login');
-Route::get('/sign-up/sport-enthusiast', [HomeController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
-Route::get('/sign-up/sport-organization', [HomeController::class, 'registSportOrganization'])->name('registSportOrganization');
+// Hanya user yang belum login yang dapat mengakses halaman login
+Route::middleware('guest')->group(function () {
+    Route::get('/sign-in', [AuthController::class, 'sign_in'])->name('sign-in');
+    Route::post('/sign-in', [AuthController::class, 'login'])->name('login');
+});
 
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::get('/register', [AuthController::class, 'register'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::get('/sign-up/sport-enthusiast', [HomeController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
+Route::post('/sign-up/sport-enthusiast', [AuthController::class, 'registerSportEnthusiast'])->name('registerSportEnthusiast');
+Route::get('/sign-up/sport-organization', [HomeController::class, 'registSportOrganization'])->name('registSportOrganization');
+Route::post('/sign-up/sport-organization', [AuthController::class, 'registerSportOrganization'])->name('registerSportOrganization');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // events sementara untuk slicing ui
@@ -35,9 +38,9 @@ Route::get('/dash/events/add/map', [EventController::class, 'addMap'])->name('da
 Route::middleware('auth')->group(function () {
 
     // Akses untuk Admin
-    Route::middleware(isAdmin::class)->group(function () {});
+    // Route::middleware(isAdmin::class)->group(function () {});
 
-    Route::get('/dash', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/user', [UserController::class, 'index'])->name('user');
 
