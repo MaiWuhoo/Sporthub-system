@@ -9,12 +9,24 @@ class UserController extends Controller
 {
     public function index()
     {
-        $user = Auth::user(); // Ambil data user yang login
+        // $user = Auth::user(); // Ambil data user yang login    
         $data = [
-            'title' => 'user',
+            'title' => 'User',
             'titlePage' => 'user',
-            'username' => $user->name,
+            'username' => 'Managers', // Cek apakah communityManager ada
         ];
-        return view('user', $data);
+        
+        return view('dashboard.manager.user', $data);
     }
+
+    public function verifyUser()
+    {
+        $data = [
+            'title' => 'User',
+            'titlePage' => 'user',
+            'username' => 'Managers', // Cek apakah communityManager ada
+        ];
+        return view('dashboard.manager.verify-user', $data);
+    }
+    
 }

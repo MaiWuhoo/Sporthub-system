@@ -1,34 +1,48 @@
 <?php
 
-namespace Database\Seeders;
-
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\CommunityManager;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        $userData= [
-            [
-                'name' => 'Tuama Digital',
-                'email' => 'tuamadigital24@gmail.com',
-                'role' => 'admin',
-                'password' => bcrypt('12345678'),
-            ],
-            [
-                'name' => 'Jhon Doe',
-                'email' => 'jhondoe2024@example.com',
-                'role' => 'user',
-                'password' => bcrypt('12345678'),
-            ],
+        $data = [
+            'email' => 'sporthub2024@example.com',
+            'phone' => '+0 12345678',
+            'organizer_name' => 'sport-hub',
+            'gender' => 'unknown',
+            'date_birth' => '0000-00-00',
+            'role' => 'community_manager',
+            'avatar' => 'managers.jpg',
+            'cover_profile' => 'no found',
+            'password' => Hash::make('123'),
         ];
-        foreach($userData as $user){
-            User::create($user);
-        }
+
+        // Data untuk tabel users
+        $data_user = [
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => $data['role'],
+            'avatar' => $data['avatar'],
+            'cover_profile' => $data['cover_profile'],
+        ];
+
+        // Simpan data ke tabel users
+        $user = User::create($data_user);
+
+        // Data untuk tabel community_managers
+        $data_community_manager = [
+            'user_id' => $user->id,  // Hubungkan dengan ID user
+            'phone' => $data['phone'],
+            'organizer_name' => $data['organizer_name'],
+            'gender' => $data['gender'],
+            'date_birth' => $data['date_birth'],
+        ];
+
+        // Simpan data ke tabel community_managers
+        CommunityManager::create($data_community_manager);
     }
 }

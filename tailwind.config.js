@@ -25,6 +25,7 @@ export default {
                 'smm': '640px',   // Small devices
                 'mdd': '768px',   // Medium devices
                 'lgg': '1024px',  // Large devices
+                'lggx': '1160px',  // Large devices extra
                 'xll': '1280px',  // Extra large devices
                 '2xll': '1536px', // Double extra large devices
                 '3xll': '1920px', // Triple extra large devices

@@ -5,21 +5,21 @@
     <hr class="mx-6 border-b border-b-slate-900">
     {{-- navLink star --}}
     <nav class="pt-1 text-base font-semibold text-white">
-        <x-side-link href="{{ route('dashboard') }}" :active="request()->is('/')">
+        <x-side-link href="{{ route('dashboard') }}" :active="request()->is('dashboard')">
             <span class="ml-3 text-lg">Dashboard</span>
         </x-side-link>
         <x-side-link href="{{ route('user') }}" :active="request()->is('user')">
             <span class="ml-3 text-lg">User</span>
         </x-side-link>
-        <x-side-link href="{{ route('user') }}" :active="request()->is('user')">
+        <x-side-link href="{{ route('user') }}" :active="request()->is('')">
             <span class="ml-3 text-lg">Event</span>
         </x-side-link>
         {{-- Akses khusus admin --}}
-        @if (auth()->user()->isSportEnthusiast())
-            <x-side-link href="{{ route('user') }}" :active="request()->is('user')">
+        @if (auth()->user()->isCommunityManager())
+            <x-side-link href="{{ route('user') }}" :active="request()->is('')">
                 <span class="ml-3 text-lg">My Profile</span>
             </x-side-link>
-            <x-side-link href="{{ route('user') }}" :active="request()->is('user')">
+            <x-side-link href="{{ route('user') }}" :active="request()->is('')">
                 <span class="ml-3 text-lg">Update Password</span>
             </x-side-link>
         @endif

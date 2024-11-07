@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AllRoleMiddleware;
+use App\Http\Middleware\isCommunityManagers;
 
 // Home page
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -29,9 +30,15 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middle
 // Routes for authenticated users
 Route::middleware('auth')->group(function () {
     
-    Route::middleware(AllRoleMiddleware::class)->group(function () {
+    // Access for Community Managers
+    Route::middleware(isCommunityManagers::class)->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/user', [UserController::class, 'index'])->name('user');
+        Route::get('/user/verify', [UserController::class, 'verifyUser'])->name('verify-user');
+    });
+    
+    // Access for All Role
+    Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/dash/events', [EventController::class, 'index'])->name('dashboard-event');
         Route::get('/dash/events/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
         Route::get('/dash/events/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
