@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use App\Models\SportEnthusiast;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\SportOrganizer;
+use Illuminate\Support\Carbon;
+use App\Models\SportEnthusiast;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -16,6 +18,7 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
+
     public function login(Request $request)
     {
         // Validasi form login 
@@ -37,9 +40,25 @@ class AuthController extends Controller
         if(!Auth::attempt($infoLogin)){
             return redirect()->back()->withErrors(['error' => 'Incorrect email or password!'])->withInput();
         }
+        // dd($user);
+        $request->session()->regenerate();
+        $user = Auth::user();
 
-        // Jika berhasil login, arahkan ke dashboard
-        return redirect()->route('home');
+        // Check Role
+        if ($user->role == 'admin') {
+            return redirect()->route('dashboard')->with('success', 'Login successful as Admin!');
+        } elseif ($user->role == 'sport_organizer') {
+            return redirect()->route('dashboard')->with('success', 'Login successful as Sport Organizer!');
+        } elseif ($user->role == 'sport_enthusiast') {
+            return redirect()->route('dashboard')->with('success', 'Login successful as Sport Enthusiast!');
+        } elseif ($user->role == 'community_manager') {
+            return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
+        } else {
+            return redirect()->route('home')->with('error', 'User role not recognized.')
+                ->withInput(); // This will keep the input data after failed login
+        }
+        
+        // return redirect()->route('home')->with('success', 'Login berhasil sebagai Sport Enthusiast!');
     }
 
     public function registerSportEnthusiast(Request $request)
@@ -94,6 +113,61 @@ class AuthController extends Controller
 
         } catch (\Exception $e) {
             // dd($e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat registrasi.')->withInput();
+        }
+    }
+
+    public function registerSportOrganization(Request $request)
+    {
+        // Validasi data yang diterima dari form
+        $validator = Validator::make($request->all(), [
+            'company_name' => 'required|string|max:255',
+            'company_email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:3|confirmed',
+            'company_phone_number' => 'required|string|max:20',
+            'company_ssm' => 'required|string|max:50',
+            'company_logo' => 'nullable|file|mimes:jpg,jpeg,png|max:5048', // 5MB
+            'preferred_sport' => 'nullable|string|max:100',
+        ]);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        // Inisialisasi data yang akan disimpan
+        $data = $request->only('company_name', 'company_email', 'company_phone_number', 'company_ssm', 'preferred_sport');
+        
+        // Hash password dan tambahkan ke $data
+        $data['password'] = Hash::make($request->password);
+        $data['role'] = 'sport_organizer';
+
+        // Menghandle upload file logo
+        if ($request->hasFile('company_logo')) {
+            $data['company_logo'] = $request->file('company_logo')->store('logos', 'public');
+        }
+
+        // Mulai proses registrasi
+        try {
+            // Buat user baru
+            $user = User::create([
+                'email' => $request->company_email,
+                'password' => $data['password'],
+                'role' => $data['role'],
+            ]);
+
+            // Buat detail tambahan di tabel sport_organizers
+            SportOrganizer::create([
+                'user_id' => $user->id,
+                'company_name' => $data['company_name'],
+                'company_phone' => $data['company_phone_number'],
+                'company_ssm' => $data['company_ssm'],
+                'company_logo' => $data['company_logo'] ?? null,
+                'preferred_sport' => $data['preferred_sport'] ?? 'General',
+            ]);
+
+            // Redirect ke halaman sukses atau login
+            return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
+        } catch (\Exception $e) {
             return back()->with('error', 'Terjadi kesalahan saat registrasi.')->withInput();
         }
     }
