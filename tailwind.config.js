@@ -15,6 +15,7 @@ export default {
                 sans: ["Figtree", ...defaultTheme.fontFamily.sans],
                 acme: ['Acme', 'sans-serif'], // Nama font
                  dmsans: ['DM Sans', 'sans-serif'], 
+                 alatsi : ['Alatsi', 'sans-serif' ]
             },
             colors: {
                 darkblue: "#0a075f",

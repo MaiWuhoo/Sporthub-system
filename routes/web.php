@@ -21,8 +21,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/sign-up/sport-organization', [AuthController::class, 'registerSportOrganization'])->name('registerSportOrganization');
 });
 
+
 // Logout (Accessible for logged-in users)
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+
 
 // Routes for authenticated users
 Route::middleware('auth')->group(function () {
