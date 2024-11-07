@@ -20,10 +20,19 @@
                 </p>
                 <a class="inline-flex font-semibold text-sky-500 hover:underline" href="{{ route('registSportOrganization') }}">Sign Up</a>
             </div>
-            
+
             <form action="{{ route('login') }}" method="POST">
                 @csrf
                 <div class="flex flex-col justify-center w-full gap-4 pb-4 px-9 pt-14 md:px-14">
+                    {{-- show all error --}}
+                    @if ($errors->any())
+                    <div class="flex flex-row items-center">
+                        @foreach ($errors->all() as $error)
+                        <p class="error-icon"><span>!</span></p>
+                        <p class="ml-1 text-sm font-medium text-red-500">{{ $error }}</p>
+                        @endforeach
+                    </div>
+                    @endif
 
                     <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="email" placeholder="Email Address" name="email" value="{{ old('email') }}">
                     @error('email')
