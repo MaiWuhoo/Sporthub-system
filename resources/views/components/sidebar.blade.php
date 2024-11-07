@@ -15,7 +15,7 @@
             <span class="ml-3 text-lg">Event</span>
         </x-side-link>
         {{-- Akses khusus admin --}}
-        @if (auth()->user()->isAdmin())
+        @if (auth()->user()->isSportEnthusiast())
             <x-side-link href="{{ route('user') }}" :active="request()->is('user')">
                 <span class="ml-3 text-lg">My Profile</span>
             </x-side-link>

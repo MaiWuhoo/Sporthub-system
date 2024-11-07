@@ -21,15 +21,6 @@
                 <a class="inline-flex font-semibold text-sky-500 hover:underline" href="{{ route('registSportOrganization') }}">Sign Up</a>
             </div>
             
-            @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-            @endif
             <form action="{{ route('login') }}" method="POST">
                 @csrf
                 <div class="flex flex-col justify-center w-full gap-4 pb-4 px-9 pt-14 md:px-14">
