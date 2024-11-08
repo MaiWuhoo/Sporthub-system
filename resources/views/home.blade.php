@@ -3,13 +3,6 @@
     {{-- menu user after login --}}
     {{-- <x-layout.menu-user /> --}}
     {{-- box wrapper for content --}}
-    {{-- <section class="container mx-auto">
-        <x-layout.box-temp title="BOX TITLE">
-            
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum, saepe dignissimos? Qui id hic rerum cum
-            eveniet maxime vero, ullam quasi explicabo quia minus vel ducimus tenetur molestias doloremque expedita!
-        </x-layout.box-temp>
-    </section> --}}
     <div class="relative mx-auto -mt-5 h-[78vh] w-full">
         <!-- Background Images -->
         <div class="relative mx-auto w-full">
@@ -32,21 +25,26 @@
             </div>
 
             <!-- Text and Buttons -->
-            <div class="mt-6 w-full items-center justify-center text-center md:mt-28 md:w-[50%] md:text-left">
+            <div
+                class="mt-6 w-full flex flex-col items-center justify-center text-center md:mt-28 md:w-[50%] md:text-left">
                 <h1
-                    class="xll:text-[40px]: font-acme text-[20px] font-[400] text-white sm:text-[20px] mdd:text-[30px] lgg:text-[30px]">
-                    Multi
-                    Sport Option
-                    Available</h1>
-                <p class="mt-2 font-acme text-[12px] font-medium text-white md:text-[16px] lg:text-[18px]">Why Play Less
-                    When You
-                    Can Play More
+                    class="xll:text-[40px]: font-acme text-[20px] font-[400] text-white sm:text-[20px] mdd:text-[30px] lgg:text-[30px] text-center">
+                    Join us and become a
+                    sport organizer
+                    to fuel the excitement!</h1>
+                <p
+                    class="mt-2 font-acme text-[12px] font-medium text-white md:text-[16px] lg:text-[18px] text-center md:px-10">
+                    Why Play Less
+                    Your passion for sports can create unforgettable experiences for participants. Let's team up to
+                    bring more thrilling events to life!
                 </p>
 
                 <div
                     class="mt-8 flex flex-col justify-center gap-4 font-dmsans text-[16px] font-[700] md:flex-row md:justify-start md:text-[16px] lg:text-[18px] lgg:mt-32">
-                    <button class="rounded-full bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Book & Play
-                        Today</button>
+                    <a href="{{ route('registSportOrganization') }}"
+                        class="rounded-full bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Sign Up As
+                        Sport Organizer
+                        Today</a>
                     <button class="rounded-full border-2 border-white px-8 py-3 text-white md:py-4">Learn More</button>
                 </div>
             </div>
@@ -56,7 +54,8 @@
 
 
 
-    <div class="z-[999] mx-auto flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
+    <div
+        class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
         <!-- Search Event -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="search-event">Search Event</label>
