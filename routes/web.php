@@ -7,17 +7,22 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AllRoleMiddleware;
+use App\Http\Middleware\isCommunityManagers;
 
 // Home page
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/evaluation-profile', [HomeController::class, 'evaluationProfile'])->name('evaluation-profile');
+Route::get('/information/{id}', [HomeController::class, 'informationPage'])->name('information-page');
+Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'])->name('information-page.submit');
+
 
 // Authentication Routes (Guest only)
 Route::middleware('guest')->group(function () {
     Route::get('/sign-in', [AuthController::class, 'sign_in'])->name('sign-in');
     Route::post('/sign-in', [AuthController::class, 'login'])->name('login');
-    Route::get('/sign-up/sport-enthusiast', [HomeController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
+    Route::get('/sign-up/sport-enthusiast', [AuthController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
     Route::post('/sign-up/sport-enthusiast', [AuthController::class, 'registerSportEnthusiast'])->name('registerSportEnthusiast');
-    Route::get('/sign-up/sport-organization', [HomeController::class, 'registSportOrganization'])->name('registSportOrganization');
+    Route::get('/sign-up/sport-organization', [AuthController::class, 'registSportOrganization'])->name('registSportOrganization');
     Route::post('/sign-up/sport-organization', [AuthController::class, 'registerSportOrganization'])->name('registerSportOrganization');
 });
 
@@ -29,9 +34,17 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middle
 // Routes for authenticated users
 Route::middleware('auth')->group(function () {
     
-    Route::middleware(AllRoleMiddleware::class)->group(function () {
+    // Access for Community Managers
+    Route::middleware(isCommunityManagers::class)->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/user', [UserController::class, 'index'])->name('user');
+        Route::get('/user/verify/{id}', [UserController::class, 'verifyUser'])->name('verify-user');
+
+        Route::post('/user/verify/{userId}', [UserController::class, 'updateVerificationStatus'])->name('update-verification-status');
+    });
+    
+    // Access for All Role
+    Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/dash/events', [EventController::class, 'index'])->name('dashboard-event');
         Route::get('/dash/events/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
         Route::get('/dash/events/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
@@ -40,5 +53,6 @@ Route::middleware('auth')->group(function () {
 
     // Routes accessible by all authenticated users
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+
     
 });

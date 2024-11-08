@@ -22,6 +22,7 @@ class User extends Authenticatable
         'role',
         'avatar',
         'cover_profile',
+        'verify',
     ];
 
     protected static function boot()

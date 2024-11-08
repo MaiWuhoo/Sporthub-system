@@ -15,7 +15,8 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->string('date_birth')->nullable();
             $table->string('gender')->nullable();
-            $table->string('preferred_sport')->nullable();
+            $table->string('preferred_sport')->nullable(); // Expertise
+            $table->text('address')->nullable(); 
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
