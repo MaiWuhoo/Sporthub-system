@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('role');
             $table->string('avatar')->nullable();
             $table->string('cover_profile')->nullable();
+            $table->char('verify', 1)->default('N'); // ('V' untuk verify, 'N' untuk not verify, dan 'R' untuk rejected).
             $table->timestamps();
         });
 

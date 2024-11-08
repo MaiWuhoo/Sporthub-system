@@ -19,6 +19,16 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    public function registSportEnthusiast()
+    {
+        return view('auth.regist-enthusiast');
+    }
+
+    public function registSportOrganization()
+    {
+        return view('auth.regist-organization');
+    }
+    
     public function login(Request $request)
     {
         try {
@@ -51,9 +61,9 @@ class AuthController extends Controller
             if ($user->role == 'admin') {
                 return redirect()->route('dashboard')->with('success', 'Login successful as Admin!');
             } elseif ($user->role == 'sport_organizer') {
-                return redirect()->route('dashboard')->with('success', 'Login successful as Sport Organizer!');
+                return redirect()->route('home')->with('success', 'Login successful as Sport Organizer!');
             } elseif ($user->role == 'sport_enthusiast') {
-                return redirect()->route('dashboard')->with('success', 'Login successful as Sport Enthusiast!');
+                return redirect()->route('home')->with('success', 'Login successful as Sport Enthusiast!');
             } elseif ($user->role == 'community_manager') {
                 return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
             } else {
@@ -69,55 +79,48 @@ class AuthController extends Controller
 
     public function registerSportEnthusiast(Request $request)
     {
-        // Validate input
+        // Validasi input
         $validator = Validator::make($request->all(), [
             'fullname' => 'required|string|max:155',
             'phone' => 'required|string|max:20',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
-            // 'preferred_sport' => 'nullable|string|max:100',
         ]);
 
-        // Display error message if validation fails
+        // Tampilkan pesan error jika validasi gagal
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();
         }
 
-        // Initialize data to be saved
-        $data = $request->only('fullname', 'email', 'phone', 'preferred_sport');
-        
-        // Reformat date_birth before saving to the database
-        // $data['date_birth'] = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_birth)->format('Y-m-d');
-
-        // Hash password and add it to $data
+        // Siapkan data yang akan disimpan
+        $data = $request->only('fullname', 'email', 'phone');
         $data['password'] = Hash::make($request->password);
         $data['role'] = 'sport_enthusiast';
 
         try {
-            // Create a new user in the users table
+            // Buat user baru di tabel users
             $user = User::create([
                 'email' => $data['email'],
                 'password' => $data['password'],
                 'role' => $data['role'],
             ]);
 
-            // Save additional data in the sport_enthusiasts table
+            // Simpan data tambahan di tabel sport_enthusiasts
             SportEnthusiast::create([
                 'user_id' => $user->id,
                 'fullname' => $data['fullname'],
                 'phone' => $data['phone'],
-                // 'date_birth' => $data['date_birth'],
-                // 'gender' => $data['gender'],
-                // 'preferred_sport' => 'general',
             ]);
 
-            // Redirect to login page
-            return redirect()->route('sign-in')->with('success', 'Registration successful! Please login.');
+            // Redirect ke halaman information-page dengan ID user
+            return redirect()->route('information-page', ['id' => $user->id])
+                            ->with('success', 'Registration successful! Please complete your information.');
 
         } catch (\Exception $e) {
             return back()->with('error', 'An error occurred during registration.')->withInput();
         }
     }
+
 
     public function registerSportOrganization(Request $request)
     {
@@ -148,16 +151,15 @@ class AuthController extends Controller
             $data['company_logo'] = $request->file('company_logo')->store('logos', 'public');
         }
 
-        // Start registration process
+        // Proses registrasi
         try {
-            // Create a new user
             $user = User::create([
                 'email' => $request->company_email,
                 'password' => $data['password'],
                 'role' => $data['role'],
+                'verify' => 'N', // Status default belum diverifikasi
             ]);
 
-            // Create additional details in sport_organizers table
             SportOrganizer::create([
                 'user_id' => $user->id,
                 'company_name' => $data['company_name'],
@@ -167,8 +169,10 @@ class AuthController extends Controller
                 'preferred_sport' => $data['preferred_sport'] ?? 'General',
             ]);
 
-            // Redirect to success or login page
-            return redirect()->route('login')->with('success', 'Registration successful! Please login.');
+            // Simpan email ke session
+            session(['pending_verification_email' => $request->company_email]);
+
+            return redirect()->route('evaluation-profile')->with('info', 'Your account is awaiting verification.');
         } catch (\Exception $e) {
             return back()->with('error', 'An error occurred during registration.')->withInput();
         }

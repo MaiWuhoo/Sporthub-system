@@ -28,6 +28,8 @@ class DatabaseSeeder extends Seeder
             'role' => $data['role'],
             'avatar' => $data['avatar'],
             'cover_profile' => $data['cover_profile'],
+            'cover_profile' => $data['cover_profile'],
+            'verify' => 'V'
         ];
 
         // Simpan data ke tabel users
