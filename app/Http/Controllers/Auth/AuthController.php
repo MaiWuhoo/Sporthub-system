@@ -28,7 +28,7 @@ class AuthController extends Controller
     {
         return view('auth.regist-organization');
     }
-    
+
     public function login(Request $request)
     {
         try {
@@ -36,7 +36,7 @@ class AuthController extends Controller
             $request->validate([
                 'email' => 'required|email',
                 'password' => 'required',
-            ],[
+            ], [
                 'email.required' => 'Email is required',
                 'email.email' => 'Please provide a valid email address',
                 'password.required' => 'Password is required',
@@ -46,6 +46,16 @@ class AuthController extends Controller
                 'email' => $request->email,
                 'password' => $request->password,
             ];
+
+            // check user verify before login
+            $check = User::where('email', $request->email)->first();
+            // check user verify
+            if ($check->verify == 'N') {
+                session(['pending_verification_email' => $check->email]);
+                return redirect()->route('evaluation-profile')->with('success', 'Information updated successfully!');
+            }
+
+
 
             // Check if email and password are correct
             if (!Auth::attempt($infoLogin)) {
@@ -57,19 +67,21 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $user = Auth::user();
 
+
+
             // Check Role and redirect based on user role
-            if ($user->role == 'admin') {
-                return redirect()->route('dashboard')->with('success', 'Login successful as Admin!');
-            } elseif ($user->role == 'sport_organizer') {
+            if ($user->role == 'sport_organizer')
                 return redirect()->route('home')->with('success', 'Login successful as Sport Organizer!');
-            } elseif ($user->role == 'sport_enthusiast') {
+
+            if ($user->role == 'sport_enthusiast')
                 return redirect()->route('home')->with('success', 'Login successful as Sport Enthusiast!');
-            } elseif ($user->role == 'community_manager') {
+
+            if ($user->role == 'community_manager')
                 return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
-            } else {
-                return redirect()->route('home')->with('error', 'User role not recognized.')
-                    ->withInput(); // Keeps input data after failed login
-            }
+
+            // jika role tidak ditemukan
+            return redirect()->route('home')->with('error', 'User role not recognized.')
+                ->withInput(); // Keeps input data after failed login
         } catch (\Exception $e) {
             // Catch any unexpected errors and redirect back with a generic error message
             return redirect()->back()->with('error', 'An unexpected error occurred. Please try again.')->withInput();
@@ -114,8 +126,7 @@ class AuthController extends Controller
 
             // Redirect ke halaman information-page dengan ID user
             return redirect()->route('information-page', ['id' => $user->id])
-                            ->with('success', 'Registration successful! Please complete your information.');
-
+                ->with('success', 'Registration successful! Please complete your information.');
         } catch (\Exception $e) {
             return back()->with('error', 'An error occurred during registration.')->withInput();
         }
@@ -141,7 +152,7 @@ class AuthController extends Controller
 
         // Initialize data to be saved
         $data = $request->only('company_name', 'company_email', 'company_phone_number', 'company_ssm', 'preferred_sport');
-        
+
         // Hash password and add it to $data
         $data['password'] = Hash::make($request->password);
         $data['role'] = 'sport_organizer';
@@ -183,7 +194,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-    
+
         return redirect()->route('login')->with('success', 'Logout successful!');
     }
 }
