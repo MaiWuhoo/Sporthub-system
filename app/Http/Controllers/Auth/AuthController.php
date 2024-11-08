@@ -4,89 +4,186 @@ namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\SportOrganizer;
+use Illuminate\Support\Carbon;
+use App\Models\SportEnthusiast;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
+    public function sign_in()
+    {
+        return view('auth.login');
+    }
+
+    public function registSportEnthusiast()
+    {
+        return view('auth.regist-enthusiast');
+    }
+
+    public function registSportOrganization()
+    {
+        return view('auth.regist-organization');
+    }
+    
     public function login(Request $request)
     {
-        if($request->isMethod('get')) {
-            $data = ['title' => 'Login'];
-            return view('auth.login', $data);
+        try {
+            // Validate login form
+            $request->validate([
+                'email' => 'required|email',
+                'password' => 'required',
+            ],[
+                'email.required' => 'Email is required',
+                'email.email' => 'Please provide a valid email address',
+                'password.required' => 'Password is required',
+            ]);
+
+            $infoLogin = [
+                'email' => $request->email,
+                'password' => $request->password,
+            ];
+
+            // Check if email and password are correct
+            if (!Auth::attempt($infoLogin)) {
+                // Redirect back with an error if login fails
+                return redirect()->back()->withErrors(['error' => 'Incorrect email or password!'])->withInput();
+            }
+
+            // Regenerate session to prevent session fixation attacks
+            $request->session()->regenerate();
+            $user = Auth::user();
+
+            // Check Role and redirect based on user role
+            if ($user->role == 'admin') {
+                return redirect()->route('dashboard')->with('success', 'Login successful as Admin!');
+            } elseif ($user->role == 'sport_organizer') {
+                return redirect()->route('home')->with('success', 'Login successful as Sport Organizer!');
+            } elseif ($user->role == 'sport_enthusiast') {
+                return redirect()->route('home')->with('success', 'Login successful as Sport Enthusiast!');
+            } elseif ($user->role == 'community_manager') {
+                return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
+            } else {
+                return redirect()->route('home')->with('error', 'User role not recognized.')
+                    ->withInput(); // Keeps input data after failed login
+            }
+        } catch (\Exception $e) {
+            // Catch any unexpected errors and redirect back with a generic error message
+            return redirect()->back()->with('error', 'An unexpected error occurred. Please try again.')->withInput();
         }
-
-        // Validasi form login 
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ],[
-            'email.required' => 'Email is required',
-            'email.email' => 'Please provide a valid email address',
-            'password.required' => 'Password is required',
-        ]);
-
-        $infoLogin = [
-            'email' => $request->email,
-            'password' => $request->password,
-        ];
-
-        // Cek apakah email dan password benar
-        if(!Auth::attempt($infoLogin)){
-            return redirect()->back()->withErrors(['error' => 'Incorrect email or password!'])->withInput();
-        }
-
-        // Jika berhasil login, arahkan ke dashboard
-        return redirect()->route('dashboard');
     }
 
-    public function register(Request $request)
+
+    public function registerSportEnthusiast(Request $request)
     {
-        if($request->isMethod('get')) {
-            $data = ['title' => 'Register'];
-            return view('auth.register', $data);
+        // Validasi input
+        $validator = Validator::make($request->all(), [
+            'fullname' => 'required|string|max:155',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        // Tampilkan pesan error jika validasi gagal
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
         }
 
-        // Validasi form registrasi
-        $request->validate([
-            'first_name' => 'required|string|max:30',
-            'last_name' => 'required|string|max:30',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed', // password confirmation rule
-        ],[
-            'first_name.required' => 'Name is required',
-            'first_name.string' => 'Name must be a valid string',
-            'first_name.max' => 'Name cannot be longer than 30 characters',
-            'last_name.required' => 'Name is required',
-            'last_name.string' => 'Name must be a valid string',
-            'last_name.max' => 'Name cannot be longer than 30 characters',
-            'email.required' => 'Email is required',
-            'email.email' => 'Please provide a valid email address',
-            'email.unique' => 'This email is already registered',
-            'password.required' => 'Password is required',
-            'password.min' => 'Password must be at least 8 characters',
-            'password.confirmed' => 'Password confirmation does not match',
-        ]);
+        // Siapkan data yang akan disimpan
+        $data = $request->only('fullname', 'email', 'phone');
+        $data['password'] = Hash::make($request->password);
+        $data['role'] = 'sport_enthusiast';
 
-        // Buat user baru setelah validasi sukses
-        User::create([
-            'name' => $request->first_name . ' ' . $request->last_name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password), // hash password
-            'role' => 'admin',
-        ]);
+        try {
+            // Buat user baru di tabel users
+            $user = User::create([
+                'email' => $data['email'],
+                'password' => $data['password'],
+                'role' => $data['role'],
+            ]);
 
-        // Arahkan ke halaman login 
-        Alert::success('success!', 'Berhasil Registrasi'); // alert message
-        return redirect()->route('login');
+            // Simpan data tambahan di tabel sport_enthusiasts
+            SportEnthusiast::create([
+                'user_id' => $user->id,
+                'fullname' => $data['fullname'],
+                'phone' => $data['phone'],
+            ]);
+
+            // Redirect ke halaman information-page dengan ID user
+            return redirect()->route('information-page', ['id' => $user->id])
+                            ->with('success', 'Registration successful! Please complete your information.');
+
+        } catch (\Exception $e) {
+            return back()->with('error', 'An error occurred during registration.')->withInput();
+        }
     }
 
-    public function logout()
+
+    public function registerSportOrganization(Request $request)
+    {
+        // Validate data received from the form
+        $validator = Validator::make($request->all(), [
+            'company_name' => 'required|string|max:255',
+            'company_email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed',
+            'company_phone_number' => 'required|string|max:20',
+            'company_ssm' => 'required|string|max:50',
+            'company_logo' => 'nullable|file|mimes:jpg,jpeg,png|max:5048', // 5MB
+            'preferred_sport' => 'nullable|string|max:100',
+        ]);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        // Initialize data to be saved
+        $data = $request->only('company_name', 'company_email', 'company_phone_number', 'company_ssm', 'preferred_sport');
+        
+        // Hash password and add it to $data
+        $data['password'] = Hash::make($request->password);
+        $data['role'] = 'sport_organizer';
+
+        // Handle logo file upload
+        if ($request->hasFile('company_logo')) {
+            $data['company_logo'] = $request->file('company_logo')->store('logos', 'public');
+        }
+
+        // Proses registrasi
+        try {
+            $user = User::create([
+                'email' => $request->company_email,
+                'password' => $data['password'],
+                'role' => $data['role'],
+                'verify' => 'N', // Status default belum diverifikasi
+            ]);
+
+            SportOrganizer::create([
+                'user_id' => $user->id,
+                'company_name' => $data['company_name'],
+                'company_phone' => $data['company_phone_number'],
+                'company_ssm' => $data['company_ssm'],
+                'company_logo' => $data['company_logo'] ?? null,
+                'preferred_sport' => $data['preferred_sport'] ?? 'General',
+            ]);
+
+            // Simpan email ke session
+            session(['pending_verification_email' => $request->company_email]);
+
+            return redirect()->route('evaluation-profile')->with('info', 'Your account is awaiting verification.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'An error occurred during registration.')->withInput();
+        }
+    }
+
+    public function logout(Request $request)
     {
         Auth::logout();
-        Alert::success('success!', 'Berhasil Log Out!');  // alert message
-        return redirect()->route('login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+    
+        return redirect()->route('login')->with('success', 'Logout successful!');
     }
 }
