@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
@@ -33,7 +33,7 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middle
 
 // Routes for authenticated users
 Route::middleware('auth')->group(function () {
-    
+
     // Access for Community Managers
     Route::middleware(isCommunityManagers::class)->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -42,7 +42,7 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/user/verify/{userId}', [UserController::class, 'updateVerificationStatus'])->name('update-verification-status');
     });
-    
+
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/dash/events', [EventController::class, 'index'])->name('dashboard-event');
@@ -53,6 +53,4 @@ Route::middleware('auth')->group(function () {
 
     // Routes accessible by all authenticated users
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-
-    
 });
