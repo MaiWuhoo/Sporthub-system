@@ -5,6 +5,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\GamesController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AllRoleMiddleware;
 use App\Http\Middleware\isCommunityManagers;
@@ -14,6 +15,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/evaluation-profile', [HomeController::class, 'evaluationProfile'])->name('evaluation-profile');
 Route::get('/information/{id}', [HomeController::class, 'informationPage'])->name('information-page');
 Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'])->name('information-page.submit');
+
+// games
+Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
+Route::get('/game/join', [GamesController::class, 'join'])->name('dashboard-game-join');
+// users
+Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
 
 
 // Authentication Routes (Guest only)
@@ -45,10 +52,12 @@ Route::middleware('auth')->group(function () {
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/dash/events', [EventController::class, 'index'])->name('dashboard-event');
-        Route::get('/dash/events/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
-        Route::get('/dash/events/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
-        Route::get('/dash/events/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport');
+        Route::get('/dash/event', [EventController::class, 'index'])->name('dashboard-event');
+        Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
+        Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
+        Route::get('/dash/event/add', [EventController::class, 'addEvent'])->name('dashboard-event-add');
+        Route::get('/dash/event/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport');
+        Route::get('/dash/event/add/map', [EventController::class, 'addMap'])->name('dashboard-event-add-map');
     });
 
     // Routes accessible by all authenticated users
