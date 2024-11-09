@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SportEnthusiast;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -10,12 +12,69 @@ class HomeController extends Controller
     {
         return view('home');
     }
-    public function registSportEnthusiast()
+
+    public function informationPage($id)
     {
-        return view('auth/regist-enthusiast');
+        $user = User::findOrFail($id);
+        $sportEnthusiast = SportEnthusiast::where('user_id', $id)->first();
+
+        return view('information-page', [
+            'user' => $user,
+            'sportEnthusiast' => $sportEnthusiast,
+        ]);
     }
-    public function registSportOrganization()
+
+
+    public function submitInformationPage(Request $request, $id)
     {
-        return view('auth/regist-organization');
+        $request->validate([
+            'fullname' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|string|max:20',
+            'gender' => 'required|in:male,female',
+            'date_birth' => 'required|date',
+            'preferred_sport' => 'required|string',
+            'address' => 'required|string|max:300',
+        ]);
+
+        $user = User::findOrFail($id);
+        $user->email = $request->email;
+        $user->save();
+
+        SportEnthusiast::updateOrCreate(
+            ['user_id' => $id],
+            [
+                'fullname' => $request->fullname,
+                'gender' => $request->gender,
+                'date_birth' => $request->date_birth,
+                'preferred_sport' => $request->preferred_sport,
+                'address' => $request->address,
+            ]
+        );
+
+        session(['pending_verification_email' => $request->email]);
+
+        return redirect()->route('evaluation-profile')->with('success', 'Information updated successfully!');
+    }
+
+
+
+    public function evaluationProfile()
+    {
+        $email = session('pending_verification_email');
+
+        // Debug: Periksa apakah email ada di sesi
+        if (!$email) {
+            return redirect()->route('sign-in')->with('error', 'Please register first.');
+        }
+
+        $user = User::where('email', $email)->first();
+
+        if ($user && $user->verify === 'V') {
+            session()->forget('pending_verification_email');
+            return redirect()->route('login')->with('success', 'Your account has been verified. Please log in.');
+        }
+
+        return view('evaluation-profile', compact('user'));
     }
 }
