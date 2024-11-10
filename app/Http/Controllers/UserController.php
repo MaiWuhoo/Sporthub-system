@@ -54,7 +54,7 @@ class UserController extends Controller
         } elseif ($user->role === 'sport_organizer') {
             $userDetail = SportOrganizer::where('user_id', $user_id)->first();
         } else {
-            return redirect()->back()->with('error', 'Role tidak dikenali.');
+            return redirect()->back()->with('error', 'Unidentified Role');
         }
         $data = [
             'title' => 'User',
@@ -71,10 +71,10 @@ class UserController extends Controller
 
         if ($request->has('approve')) {
             $user->verify = 'V';
-            Alert::success('Success Title', 'Status verifikasi berhasil diperbarui.');
+            Alert::success('Success Title', 'Verification has been accepted');
         } elseif ($request->has('reject')) {
             $user->verify = 'R';
-            Alert::error('Rejected', 'Admin menolak verifikasi akun anda');
+            Alert::error('Rejected', 'Verification has been rejected');
         }
 
         $user->save();
