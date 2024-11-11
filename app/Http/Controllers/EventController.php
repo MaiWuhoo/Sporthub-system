@@ -30,4 +30,22 @@ class EventController extends Controller
     {
         return view('dashboard/events/add-event');
     }
+    public function eventVerify()
+    {
+        $data = [
+            'title' => 'Event',
+            'titlePage' => 'event',
+            'username' => 'Managers',
+        ];
+        return view('dashboard/manager/event', $data);
+    }
+    public function eventVerifyDetail($id)
+    {
+        $data = [
+            'title' => 'Event',
+            'titlePage' => 'event',
+            'username' => 'Managers',
+        ];
+        return view('dashboard/manager/verify-event-detail', $data);
+    }
 }

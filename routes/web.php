@@ -44,10 +44,14 @@ Route::middleware('auth')->group(function () {
     // Access for Community Managers
     Route::middleware(isCommunityManagers::class)->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        // user
         Route::get('/user', [UserController::class, 'index'])->name('user');
         Route::get('/user/verify/{id}', [UserController::class, 'verifyUser'])->name('verify-user');
-
         Route::post('/user/verify/{userId}', [UserController::class, 'updateVerificationStatus'])->name('update-verification-status');
+
+        // event
+        Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
+        Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
     });
 
     // Access for All Role
