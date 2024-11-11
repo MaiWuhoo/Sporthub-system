@@ -11,7 +11,7 @@
         <x-side-link href="{{ route('user') }}" :active="request()->is('user')">
             <span class="ml-3 text-lg">User</span>
         </x-side-link>
-        <x-side-link href="{{ route('user') }}" :active="request()->is('')">
+        <x-side-link href="{{ route('event-verify-view') }}" :active="request()->is('event')">
             <span class="ml-3 text-lg">Event</span>
         </x-side-link>
         {{-- Akses khusus admin --}}
