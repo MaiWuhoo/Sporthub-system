@@ -140,11 +140,11 @@
                     </div>
                 </section>
                 {{-- ADD EVENT --}}
-                <button
+                <a href="{{ route('dashboard-event-add-sport') }}"
                     class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-center items-center text-[#504C4C]">
                     <span class="text-[120px] font-bold opacity-50">+</span>
                     <span class="opacity-50">ADD EVENT</span>
-                </button>
+                </a>
 
             </div>
         </x-layout.box-temp>

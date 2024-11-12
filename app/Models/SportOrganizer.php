@@ -39,9 +39,9 @@ class SportOrganizer extends Model
     }
 
     // Relasi ke tabel events
-    public function events()
+    public function event()
     {
-        return $this->hasMany(Event::class, 'sport_organizer_id', 'id');
+        return $this->hasMany(Event::class);
     }
     
 }
