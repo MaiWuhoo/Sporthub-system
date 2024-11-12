@@ -24,7 +24,7 @@ class HomeController extends Controller
         ]);
     }
 
-    
+
     public function submitInformationPage(Request $request, $id)
     {
         $request->validate([
@@ -36,11 +36,11 @@ class HomeController extends Controller
             'preferred_sport' => 'required|string',
             'address' => 'required|string|max:300',
         ]);
-    
+
         $user = User::findOrFail($id);
         $user->email = $request->email;
         $user->save();
-    
+
         SportEnthusiast::updateOrCreate(
             ['user_id' => $id],
             [
@@ -51,18 +51,18 @@ class HomeController extends Controller
                 'address' => $request->address,
             ]
         );
-    
+
         session(['pending_verification_email' => $request->email]);
-    
+
         return redirect()->route('evaluation-profile')->with('success', 'Information updated successfully!');
     }
-    
-    
+
+
 
     public function evaluationProfile()
     {
         $email = session('pending_verification_email');
-        
+
         // Debug: Periksa apakah email ada di sesi
         if (!$email) {
             return redirect()->route('sign-in')->with('error', 'Please register first.');
@@ -77,5 +77,4 @@ class HomeController extends Controller
 
         return view('evaluation-profile', compact('user'));
     }
-
 }

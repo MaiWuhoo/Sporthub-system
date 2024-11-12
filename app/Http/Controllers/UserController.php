@@ -25,30 +25,36 @@ class UserController extends Controller
                 }
             ])
             ->get();
-    
+
         $data = [
             'title' => 'User',
             'titlePage' => 'user',
             'username' => 'Managers',
             'unverifiedUsers' => $unverifiedUsers,
         ];
-    
+
         return view('dashboard.manager.user', $data);
     }
-    
+
+    public function profile()
+    {
+        return view('dashboard/users/profile');
+    }
+
+
 
     public function verifyUser($user_id)
     {
         // Cari user berdasarkan ID yang diterima dari parameter
         $user = User::findOrFail($user_id);
-    
+
         // Cek role dan ambil data sesuai tabel terkait
         if ($user->role === 'sport_enthusiast') {
             $userDetail = SportEnthusiast::where('user_id', $user_id)->first();
         } elseif ($user->role === 'sport_organizer') {
             $userDetail = SportOrganizer::where('user_id', $user_id)->first();
         } else {
-            return redirect()->back()->with('error', 'Role tidak dikenali.');
+            return redirect()->back()->with('error', 'Unidentified Role');
         }
         $data = [
             'title' => 'User',
@@ -57,22 +63,21 @@ class UserController extends Controller
         ];
         return view('dashboard.manager.verify-user', $data, compact('user', 'userDetail'));
     }
-    
+
 
     public function updateVerificationStatus(Request $request, $userId)
-    {   
-    $user = User::findOrFail($userId);
+    {
+        $user = User::findOrFail($userId);
 
-    if ($request->has('approve')) {
-        $user->verify = 'V';
-        Alert::success('Success Title', 'Status verifikasi berhasil diperbarui.');
-    } elseif ($request->has('reject')) {
-        $user->verify = 'R';
-        Alert::error('Rejected', 'Admin menolak verifikasi akun anda');
+        if ($request->has('approve')) {
+            $user->verify = 'V';
+            Alert::success('Success Title', 'Verification has been accepted');
+        } elseif ($request->has('reject')) {
+            $user->verify = 'R';
+            Alert::error('Rejected', 'Verification has been rejected');
+        }
+
+        $user->save();
+        return redirect()->route('user');
     }
-    
-    $user->save();
-    return redirect()->route('user');
-    }
-    
 }
