@@ -13,7 +13,7 @@ class Event extends Model
 {
     use HasFactory, HasRoles, Notifiable;
 
-    protected $table = 'events';
+    // protected $table = 'events';
     protected $primaryKey = 'id';
     public $incrementing = false; // Menggunakan UUID sebagai primary key
     protected $keyType = 'string';
@@ -25,7 +25,7 @@ class Event extends Model
         'date_of_event',
         'start_time',
         'end_time',
-        'max_participants', // number of participants
+        'max_participants',
         'fee',
         'sport_type',
         'latitude',
@@ -43,14 +43,12 @@ class Event extends Model
             }
         });
     }
-    
-    // Relasi ke SportOrganizer
+
     public function organizer()
     {
         return $this->belongsTo(SportOrganizer::class, 'sport_organizer_id', 'id');
     }
 
-    // Relasi ke EventParticipant
     public function participants()
     {
         return $this->hasMany(EventParticipant::class, 'event_id', 'id');

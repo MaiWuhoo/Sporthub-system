@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 
 class EventController extends Controller
 {
@@ -69,61 +69,46 @@ class EventController extends Controller
     
     public function storeEvent(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $request->validate([
             'event_host' => 'required|string|max:255',
             'event_name' => 'required|string|max:255',
-            'day' => 'required|integer|between:1,31',
-            'month' => 'required|integer|between:1,12',
-            'year' => 'required|integer|between:' . now()->year . ',' . (now()->year + 10),
+            'date_of_event' => 'required|date', // Validasi untuk tanggal
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
             'max_participants' => 'required|integer|min:1',
             'fee' => 'required|numeric|min:0',
             'description' => 'required|string|max:1000',
             'event_photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Max file size 2MB
-        ], [
-            'event_host.required' => 'Event host is required.',
-            'event_name.required' => 'Event name is required.',
-            'start_time.date_format' => 'Start time must be in the format HH:MM.',
-            'end_time.after' => 'End time must be after start time.',
-            'event_photo.image' => 'Event photo must be an image file.',
         ]);
-    
-        if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput();
-        }
-    
-        // Mendapatkan sport_type dan koordinat dari session
+
+        // Dapatkan data tambahan dari session
         $sport_type = session('sport_type');
         $latitude = session('latitude');
         $longitude = session('longitude');
-    
-        // Membuat tanggal event dari year, month, dan day menggunakan Carbon
-        $date_of_event = Carbon::create($request->year, $request->month, $request->day)->format('Y-m-d');
-    
-        // Menyimpan file foto event ke storage
-        if ($request->hasFile('event_photo')) {
-            $photoPath = $request->file('event_photo')->store('event_photos', 'public');
-        }
-    
-        // Menyimpan data event ke database
+
+        // Simpan file foto event jika ada
+        $photoPath = $request->hasFile('event_photo') ? $request->file('event_photo')->store('event_photos', 'public') : null;
+
+        // Simpan data event ke database
         Event::create([
             'sport_organizer_id' => Auth::user()->id,
             'event_host' => $request->event_host,
             'event_name' => $request->event_name,
-            'date_of_event' => $date_of_event,
-            'time_of_event' => "{$request->start_time} - {$request->end_time}",
+            'date_of_event' => $request->date_of_event, 
+            'start_time' => $request->start_time,
+            'end_time' => $request->end_time,
             'max_participants' => $request->max_participants,
             'fee' => $request->fee,
             'description' => $request->description,
-            'event_photo' => $photoPath ?? null,
+            'event_photo' => $photoPath,
             'sport_type' => $sport_type,
             'latitude' => $latitude,
             'longitude' => $longitude,
         ]);
-    
-        return redirect()->route('dashboard.events')->with('success', 'Event successfully created!');
+
+        return redirect()->route('dashboard-event')->with('success', 'Event successfully created!');
     }
+
     
 
     public function eventVerify()
