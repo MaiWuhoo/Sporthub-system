@@ -39,10 +39,10 @@
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                 </div>
-                <div class="w-full">
+                {{-- <div class="w-full">
                     <input type="date" name="date_of_event" required>
-                </div>
-                {{-- <div class="flex w-full flex-col mdd:w-[65%] lgg:w-[60%] xll:w-[50%]">
+                </div> --}}
+                <div class="flex w-full flex-col mdd:w-[65%] lgg:w-[60%] xll:w-[50%]">
                     <label for="" class="text-[20px] leading-[25px]">DATE OF EVENT</label>
                     <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[14px] font-[400]">
                         <div class="flex flex-col">
@@ -84,9 +84,9 @@
                             @enderror
                         </div>
                     </div>
-                </div> --}}
+                </div>
 
-                <h3 text-[20px] leading-[25px]>DATE OF TIME</h3>
+                <h3 clas="text-[20px] leading-[25px]"">DATE OF TIME</h3>
                 <div class="flex w-full gap-5">
                     <div class="inline-flex flex-col">
                         <label for="eventhost" class="text-[18px] leading-[25px]">Start Time</label>
