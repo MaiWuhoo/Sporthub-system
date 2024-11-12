@@ -37,4 +37,11 @@ class SportOrganizer extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    // Relasi ke tabel events
+    public function event()
+    {
+        return $this->hasMany(Event::class);
+    }
+    
 }
