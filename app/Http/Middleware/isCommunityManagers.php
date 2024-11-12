@@ -22,6 +22,6 @@ class isCommunityManagers
             return $next($request); // Jika sesuai, lanjutkan request
         }
         
-        abort(404, 'PAGE NOT FOUND, KARNA NGANA BUKANG MANAGERS BAMPUKI');
+        abort(404, 'PAGE NOT FOUND');
     }
 }
