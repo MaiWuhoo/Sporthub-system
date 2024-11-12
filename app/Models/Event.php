@@ -25,13 +25,13 @@ class Event extends Model
         'date_of_event',
         'start_time',
         'end_time',
-        'participants_count', // number of participants
+        'max_participants', // number of participants
         'fee',
         'sport_type',
         'latitude',
         'longitude',
         'description',
-        'photo',
+        'event_photo',
     ];
 
     protected static function boot()

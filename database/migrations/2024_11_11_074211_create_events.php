@@ -19,13 +19,13 @@ return new class extends Migration
             $table->date('date_of_event');// Tanggal event dimulai
             $table->time('start_time'); // Waktu mulai event
             $table->time('end_time'); // Waktu selesai event
-            $table->integer('participants_count')->default(0); // Number of participants
+            $table->integer('max_participants')->default(0); // Number of participants
             $table->decimal('fee', 10, 2)->default(0.00); // Biaya event
             $table->string('sport_type', 100); // Jenis cabang olahraga
             $table->decimal('location_lat', 9, 6)->nullable(); // Koordinat latitude
             $table->decimal('location_lng', 9, 6)->nullable(); // Koordinat longitude
             $table->text('description')->nullable(); // Deskripsi event
-            $table->string('photo')->nullable(); // Path gambar/banner event
+            $table->string('event_photo')->nullable(); // Path gambar/banner event
             $table->timestamps();
 
             // Foreign key constraint

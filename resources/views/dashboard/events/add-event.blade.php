@@ -16,59 +16,122 @@
                     Include
                     details such as the event name, description, amenities, and any other relevant information.</p>
             </div>
+
+            <form action="{{ route('dashboard-event-add.post') }}" method="POST">
+                @csrf
             <div
                 class="xll::w-[85%] mb-[100px] mt-10 grid w-full grid-cols-1 gap-y-10 font-alatsi font-[400] sm:w-[95%] mdd:w-[90%] lgg:w-[85%]">
-                <div class="flex w-full flex-col">
+                <div class="flex flex-col w-full">
                     <label for="eventhost" class="text-[20px] leading-[25px]">EVENT HOST</label>
                     <input id="eventhost"
-                        class="mt-3 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                        class="mt-3 mb-4 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]" name="event_host"
                         type="text">
+                    @error('event_host')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                 </div>
-                <div class="flex w-full flex-col">
+                <div class="flex flex-col w-full">
                     <label for="eventname" class="text-[20px] leading-[25px]">EVENT NAME</label>
                     <input id="eventname"
-                        class="mt-3 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]" name="event_name"
                         type="text">
+                    @error('event_name')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                 </div>
                 <div class="flex w-full flex-col mdd:w-[65%] lgg:w-[60%] xll:w-[50%]">
                     <label for="" class="text-[20px] leading-[25px]">DATE OF EVENT</label>
                     <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[14px] font-[400]">
-                        <select name="" id="" class="mt-3 h-[60px] pl-2">
-                            <option value="">day</option>
-                        </select>
-                        <select name="" id="" class="mt-3 h-[60px] pl-2">
-                            <option value="">month</option>
-                        </select>
-                        <select name="" id="" class="mt-3 h-[60px] pl-2">
-                            <option value="">year</option>
-                        </select>
+                        <div class="flex flex-col">
+                            <select name="day" id="day" class="form-select mb-3 mt-3 h-[60px] pl-2">
+                                <option value="">Select Day</option>
+                                @for ($i = 1; $i <= 31; $i++)
+                                    <option value="{{ str_pad($i, 2, '0', STR_PAD_LEFT) }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+                            @error('day')
+                            <x-error-validation>{{ $message }}</x-error-validation>
+                            @enderror
+                        </div>
+                        <div class="flex flex-col">
+                            <select name="month" id="month" class="form-select mb-3 mt-3 h-[60px] pl-2">
+                                <option value="">Select Month</option>
+                                @foreach (['01' => 'January', '02' => 'February', '03' => 'March', '04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December'] as $monthNum => $monthName)
+                                    <option value="{{ $monthNum }}">{{ $monthName }}</option>
+                                @endforeach
+                            </select>
+                            @error('month')
+                            <x-error-validation>{{ $message }}</x-error-validation>
+                            @enderror
+                        </div>
+
+                        <div class="flex flex-col">
+                            <select name="year" id="year" class="form-select mb-3 mt-3 h-[60px] pl-2">
+                                <option value="">Select Year</option>
+                                @php
+                                    $currentYear = date('Y'); // Year now
+                                    $endYear = $currentYear + 10; // 10 year
+                                @endphp
+                                @for ($year = $currentYear; $year <= $endYear; $year++)
+                                    <option value="{{ $year }}">{{ $year }}</option>
+                                @endfor
+                            </select>
+                            @error('year')
+                            <x-error-validation>{{ $message }}</x-error-validation>
+                            @enderror
+                        </div>
                     </div>
                 </div>
-                <div class="flex w-full flex-col">
-                    <label for="eventhost" class="text-[20px] leading-[25px]">TIME OF EVENT</label>
-                    <input id="eventhost"
-                        class="mt-3 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="text">
-                </div>
-                <div class="flex w-full flex-col">
-                    <label for="eventname" class="text-[20px] leading-[25px]">NUMBER OF PARTICIPANTS</label>
-                    <input id="eventname"
-                        class="mt-3 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="text">
-                </div>
-                <div class="flex w-full flex-col">
-                    <label for="eventhost" class="text-[20px] leading-[25px]">FEE</label>
-                    <input id="eventhost"
-                        class="mt-3 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="text">
-                </div>
 
-                <div class="flex w-full flex-col">
+                <h3 text-[20px] leading-[25px]>DATE OF TIME</h3>
+                <div class="flex w-full gap-5">
+                    <div class="inline-flex flex-col">
+                        <label for="eventhost" class="text-[18px] leading-[25px]">Start Time</label>
+                        <input id="eventhost" name="star_time"
+                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                        type="time">
+                        @error('start_time')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+                    </div>
+                    <div class="inline-flex flex-col">
+                        <label for="eventhost" class="text-[18px] leading-[25px]">End Time</label>
+                        <input id="eventhost" name="end_time"
+                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                        type="time">
+                        @error('end_time')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+                    </div>
+                </div>
+                
+                <div class="flex flex-col w-full">
+                    <label for="eventname" class="text-[20px] leading-[25px]">NUMBER OF PARTICIPANTS</label>
+                    <input id="eventname" name="max_participants"
+                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                        type="number">
+                        @error('max_participants')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+                </div>
+                <div class="flex flex-col w-full">
+                    <label for="eventhost" class="text-[20px] leading-[25px]">FEE</label>
+                    <input id="eventhost" name="fee"
+                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                        type="number">
+                        @error('fee')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+                </div>
+                <div class="flex flex-col w-full">
                     <label for="eventname" class="text-[20px] leading-[25px]">DESCRIPTION</label>
-                    <input id="eventname" class="mt-3 h-[97px] bg-[#EAEAEA] pl-2 text-[20px]" type="text">
+                    <input id="eventname" name="description" class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px]" name="description" type="text">
+                    @error('description')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                 </div>
                 <div class="w-full">
-                    <label class="mb-4 block text-xl font-bold">ADD SOME PHOTO OF YOUR EVENT</label>
+                    <label class="block mb-4 text-xl font-bold">ADD SOME PHOTO OF YOUR EVENT</label>
                     <input type="file" class="hidden" name="event_photo" id="event_photo" accept="image/*"
                         onchange="handleFileUpload(event)">
                     <img id="preview-image" src="{{ asset('assets/img/soccer.png') }}"
@@ -77,7 +140,7 @@
                         onclick="document.getElementById('event_photo').click()" ondragover="event.preventDefault()"
                         ondrop="handleDrop(event)">
                         <div class="flex flex-col items-center">
-                            <img src="{{ asset('assets/img/soccer.png') }}" class="mx-auto object-contain"
+                            <img src="{{ asset('assets/img/soccer.png') }}" class="object-contain mx-auto"
                                 alt="Uploaded Image">
                             <p id="drop-text" class="mt-4 text-lg font-semibold">DRAG YOUR PHOTO HERE</p>
                         </div>
@@ -85,49 +148,72 @@
                     </div>
                     <p onclick="document.getElementById('event_photo').click()" ondragover="event.preventDefault()"
                         ondrop="handleDrop(event)" id="drop-area2"
-                        class="mx-auto mt-4 hidden cursor-pointer text-center font-dmsans font-[400] underline">Upload
+                        class="mx-auto mt-4 hidden cursor-pointer text-center mb-4 font-dmsans font-[400] underline">Upload
                         from your
                         device</p>
-
+                    <div class="mt-3">
+                        @error('event_photo')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+                    </div>
                 </div>
 
+         
+                <div class="flex justify-end w-full">
+                    <button type="submit" class="px-10 py-2.5 mt-4 text-2xl text-white bg-pink-500 rounded-full hover:bg-pink-600">Create</button>
+                </div>
+        
+
                 <script>
-                    function handleFileUpload(event) {
-                        const file = event.target.files[0];
-                        if (file) {
-                            displayImage(file);
+                    document.querySelector('form').addEventListener('submit', function (event) {
+                        // Mengambil nilai day, month, dan year
+                        const day = document.getElementById('day').value;
+                        const month = document.getElementById('month').value;
+                        const year = document.getElementById('year').value;
+                
+                        // Cek jika semua input sudah terisi
+                        if (day && month && year) {
+                            // Gabungkan day, month, year menjadi format Y-m-d
+                            const dateOfEvent = `${year}-${month}-${day}`;
+                            
+                            // Set input hidden untuk mengirimkan tanggal ke server
+                            const hiddenDateInput = document.createElement('input');
+                            hiddenDateInput.type = 'hidden';
+                            hiddenDateInput.name = 'date_of_event'; // Nama field di controller
+                            hiddenDateInput.value = dateOfEvent;
+                            this.appendChild(hiddenDateInput);
                         }
-                    }
-
-                    function handleDrop(event) {
-                        event.preventDefault();
-                        const file = event.dataTransfer.files[0];
-                        if (file) {
-                            document.getElementById('event_photo').files = event.dataTransfer.files; // Update the input field
-                            displayImage(file);
-                        }
-                    }
-
-                    function displayImage(file) {
-                        const previewImage = document.getElementById('preview-image');
-                        const dropArea = document.getElementById('drop-area');
-                        const dropArea2 = document.getElementById("drop-area2")
-
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-
-                            previewImage.src = e.target.result;
-                            previewImage.classList.remove('hidden');
-                            dropArea.classList.add('hidden');
-                            dropArea2.classList.remove("hidden")
-                        };
-
-                        reader.readAsDataURL(file);
-                    }
+                    });
                 </script>
+                
 
 
             </div>
+            </form>
+            {{-- convert to format Y-m-d --}}
+            <script>
+                // Fungsi untuk menggabungkan tanggal, bulan, dan tahun
+                function formatDate() {
+                    const day = document.getElementById('day').value;
+                    const month = document.getElementById('month').value;
+                    const year = document.getElementById('year').value;
+            
+                    // Pastikan semua nilai valid sebelum menggabungkannya
+                    if (day && month && year) {
+                        // Format menjadi Y-m-d
+                        const formattedDate = `${year}-${month}-${day}`;
+            
+                        // Set nilai input tersembunyi dengan tanggal yang sudah diformat
+                        document.getElementById('date_of_event').value = formattedDate;
+                    }
+                }
+            
+                // Event listener untuk menangani perubahan pada select day, month, dan year
+                document.getElementById('day').addEventListener('change', formatDate);
+                document.getElementById('month').addEventListener('change', formatDate);
+                document.getElementById('year').addEventListener('change', formatDate);
+            </script>
+            
         </div>
     </section>
 
