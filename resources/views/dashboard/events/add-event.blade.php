@@ -17,7 +17,7 @@
                     details such as the event name, description, amenities, and any other relevant information.</p>
             </div>
 
-            <form action="{{ route('dashboard-event-add.post') }}" method="POST">
+            <form action="{{ route('dashboard-event-add.post') }}" method="POST" enctype="multipart/form-data">
                 @csrf
             <div
                 class="xll::w-[85%] mb-[100px] mt-10 grid w-full grid-cols-1 gap-y-10 font-alatsi font-[400] sm:w-[95%] mdd:w-[90%] lgg:w-[85%]">
@@ -39,6 +39,9 @@
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                 </div>
+                {{-- <div class="w-full">
+                    <input type="date" name="date_of_event" required>
+                </div> --}}
                 <div class="flex w-full flex-col mdd:w-[65%] lgg:w-[60%] xll:w-[50%]">
                     <label for="" class="text-[20px] leading-[25px]">DATE OF EVENT</label>
                     <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[14px] font-[400]">
@@ -83,11 +86,11 @@
                     </div>
                 </div>
 
-                <h3 text-[20px] leading-[25px]>DATE OF TIME</h3>
+                <h3 clas="text-[20px] leading-[25px]"">DATE OF TIME</h3>
                 <div class="flex w-full gap-5">
                     <div class="inline-flex flex-col">
                         <label for="eventhost" class="text-[18px] leading-[25px]">Start Time</label>
-                        <input id="eventhost" name="star_time"
+                        <input id="eventhost" name="start_time"
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
                         type="time">
                         @error('start_time')
@@ -163,34 +166,46 @@
                     <button type="submit" class="px-10 py-2.5 mt-4 text-2xl text-white bg-pink-500 rounded-full hover:bg-pink-600">Create</button>
                 </div>
         
-
+                {{--  drag photo function --}}
                 <script>
-                    document.querySelector('form').addEventListener('submit', function (event) {
-                        // Mengambil nilai day, month, dan year
-                        const day = document.getElementById('day').value;
-                        const month = document.getElementById('month').value;
-                        const year = document.getElementById('year').value;
-                
-                        // Cek jika semua input sudah terisi
-                        if (day && month && year) {
-                            // Gabungkan day, month, year menjadi format Y-m-d
-                            const dateOfEvent = `${year}-${month}-${day}`;
-                            
-                            // Set input hidden untuk mengirimkan tanggal ke server
-                            const hiddenDateInput = document.createElement('input');
-                            hiddenDateInput.type = 'hidden';
-                            hiddenDateInput.name = 'date_of_event'; // Nama field di controller
-                            hiddenDateInput.value = dateOfEvent;
-                            this.appendChild(hiddenDateInput);
+                    function handleFileUpload(event) {
+                        const file = event.target.files[0];
+                        if (file) {
+                            displayImage(file);
                         }
-                    });
+                    }
+
+                    function handleDrop(event) {
+                        event.preventDefault();
+                        const file = event.dataTransfer.files[0];
+                        if (file) {
+                            document.getElementById('event_photo').files = event.dataTransfer.files; // Update the input field
+                            displayImage(file);
+                        }
+                    }
+
+                    function displayImage(file) {
+                        const previewImage = document.getElementById('preview-image');
+                        const dropArea = document.getElementById('drop-area');
+                        const dropArea2 = document.getElementById("drop-area2")
+
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+
+                            previewImage.src = e.target.result;
+                            previewImage.classList.remove('hidden');
+                            dropArea.classList.add('hidden');
+                            dropArea2.classList.remove("hidden")
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
                 </script>
-                
 
 
             </div>
             </form>
-            {{-- convert to format Y-m-d --}}
+            {{-- convert to format Y-m-d
             <script>
                 // Fungsi untuk menggabungkan tanggal, bulan, dan tahun
                 function formatDate() {
@@ -212,7 +227,7 @@
                 document.getElementById('day').addEventListener('change', formatDate);
                 document.getElementById('month').addEventListener('change', formatDate);
                 document.getElementById('year').addEventListener('change', formatDate);
-            </script>
+            </script> --}}
             
         </div>
     </section>
