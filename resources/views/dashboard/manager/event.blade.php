@@ -6,8 +6,7 @@
     <main class="w-full flex-grow p-6">
         {{-- <h1 class="pb-6 text-3xl text-black">{{ $title }}</h1> --}}
         <div class="h-screen w-full border border-slate-300 p-5">
-            <form action=""
-                class="mb-10 flex flex-col gap-3 xssm:flex-row sm:gap-0 md:items-center md:justify-between">
+            <form action="" class="xssm::flex mb-10 flex gap-3 sm:gap-0 md:items-center md:justify-between">
                 <div>
                     <input
                         class="border border-gray-400 bg-gray-200 px-1.5 py-1.5 text-base text-gray-600 placeholder:text-center placeholder:text-gray-600 lg:px-3"
@@ -23,8 +22,8 @@
                 </div>
             </form>
 
-            <div class="mt-16 overflow-auto bg-white">
-                <table class="min-w-full border-spacing-1 leading-normal">
+            <div class="mt-16 w-full overflow-auto bg-white">
+                <table class="w-full border-spacing-1 leading-normal">
                     <thead class="text-[20px] leading-[30px]">
                         <tr>
                             <th
