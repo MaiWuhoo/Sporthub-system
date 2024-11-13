@@ -16,6 +16,8 @@ class User extends Authenticatable
     public $incrementing = false;
     protected $keyType = 'string';
 
+    // protected $with = ['sportOrganizer', 'communityManager', 'sportEnthusiast'];
+
     protected $fillable = [
         'email',
         'password',

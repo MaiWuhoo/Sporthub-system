@@ -18,6 +18,8 @@ class Event extends Model
     public $incrementing = false; // Menggunakan UUID sebagai primary key
     protected $keyType = 'string';
 
+    protected $with = ['organizer', 'participants'];
+    
     protected $fillable = [
         'sport_organizer_id',
         'event_host',

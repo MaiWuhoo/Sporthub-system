@@ -8,7 +8,7 @@
     <section class="container mx-auto">
         <x-layout.box-temp title="EVENTS">
             {{-- content box temp --}}
-
+            @include('sweetalert::alert')
             <div
                 class="h-full flex-row flex flex-wrap gap-[4.5%] xl:gap-[5%] justify-between lg:justify-start px-5 pt-10">
 

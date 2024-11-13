@@ -16,6 +16,7 @@ class EventParticipant extends Model
     protected $primaryKey = 'id';
     public $incrementing = false; // Menggunakan UUID sebagai primary key
     protected $keyType = 'string';
+    protected $with = ['event', 'sportEnthusiast'];
 
     protected $fillable = [
         'event_id',
