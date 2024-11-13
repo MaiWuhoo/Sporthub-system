@@ -13,7 +13,7 @@ class SportOrganizer extends Model
 
     public $incrementing = false;
     protected $keyType = 'string';
-    protected $with = ['event', 'user'];
+    // protected $with = ['event', 'user'];
 
     protected $fillable = [
         'user_id',

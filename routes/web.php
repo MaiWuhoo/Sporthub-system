@@ -77,6 +77,10 @@ Route::middleware('auth')->group(function () {
 
         // View detail Event 
         Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
+
+        // View edit Event 
+        Route::get('/dash/event/edit/{id}', [EventController::class, 'editEvent'])->name('dashboard-event-edit');
+        Route::post('/dash/event/edit/{id}', [EventController::class, 'updateEvent'])->name('dashboard-event-edit.post');
         
         // Participants Event
         Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');

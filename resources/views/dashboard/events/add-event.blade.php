@@ -41,7 +41,7 @@
                 </div>
                 <div class="flex w-full flex-col mdd:w-[65%] lgg:w-[60%] xll:w-[50%]">
                     <label for="" class="text-[20px] leading-[25px]">DATE OF EVENT</label>
-                    <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[14px] font-[400]">
+                    <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[18px] font-[400]">
                         <div class="flex flex-col">
                             <select name="day" id="day" class="form-select mb-3 mt-3 h-[60px] pl-2">
                                 <option value="">Select Day</option>
