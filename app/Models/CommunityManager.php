@@ -12,6 +12,7 @@ class CommunityManager extends Model
 
     public $incrementing = false;
     protected $keyType = 'string';
+    protected $with = ['user'];
 
     protected $fillable = [
         'user_id',

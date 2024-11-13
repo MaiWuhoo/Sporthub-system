@@ -42,7 +42,6 @@ class EventController extends Controller
         return redirect()->route('dashboard-event-add-map');
     }
 
-
     public function addMap(Request $request)
     {
         if($request->ismethod('get')){
@@ -100,7 +99,7 @@ class EventController extends Controller
             $longitude = session('longitude');
     
             // Simpan data event ke database
-            Event::create([
+            $event = Event::create([
                 'sport_organizer_id' => $sportOrganizer->id,
                 'event_host' => $request->event_host,
                 'event_name' => $request->event_name,
@@ -116,8 +115,10 @@ class EventController extends Controller
                 'longitude' => $longitude,
             ]);
             
-            Alert::success('Success', 'Event has been successfully created!');
-            return redirect()->route('evaluation-event')->with('success', 'Event successfully created!');
+            // Alert::success('Success', 'Event has been successfully created!');
+            // return redirect()->route('evaluation-event')->with('success', 'Event successfully created!');
+            return redirect()->route('dashboard-event-detail', ['id' => $event->id]);
+
         } catch (\Exception $e) {
             return back()->with('error', 'Failed to create event: ' . $e->getMessage());
         }

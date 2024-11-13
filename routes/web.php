@@ -55,10 +55,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
     });
 
+
+    // Access for sport_oraganizer
     Route::middleware(isSportOrganizers::class)->group(function () {
         Route::get('/dash/event', [EventController::class, 'index'])->name('dashboard-event');
 
-        // Add Sport 
+        // Add Sport
         Route::get('/dash/event/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport');
         Route::post('/dash/event/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport.post');
 
@@ -73,8 +75,10 @@ Route::middleware('auth')->group(function () {
         // Evaluation Event
         Route::get('/evaluation-event', [EventController::class, 'evaluationEvent'])->name('evaluation-event');
 
-
+        // View detail Event 
         Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
+        
+        // Participants Event
         Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
     });
 
