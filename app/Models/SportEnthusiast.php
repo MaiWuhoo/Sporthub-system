@@ -37,4 +37,11 @@ class SportEnthusiast extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function event()
+    {
+        return $this->belongsToMany(Event::class, 'event_participants', 'sport_enthusiast_id', 'event_id')
+                    ->withPivot('status', 'joined_at')
+                    ->withTimestamps();
+    } 
 }
