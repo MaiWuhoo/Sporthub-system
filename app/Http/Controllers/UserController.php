@@ -13,7 +13,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        // Ambil pengguna yang belum terverifikasi dengan role "sport_organizer" atau "sport_enthusiast"
+        // Retrieve users who are unverified and have the role "sport_organizer" or "sport_enthusiast"
         $unverifiedUsers = User::where('verify', 'N')
             ->whereIn('role', ['sport_organizer', 'sport_enthusiast'])
             ->with([
@@ -41,14 +41,12 @@ class UserController extends Controller
         return view('dashboard/users/profile');
     }
 
-
-
     public function verifyUser($user_id)
     {
-        // Cari user berdasarkan ID yang diterima dari parameter
+        // Find the user based on the ID received from the parameter
         $user = User::findOrFail($user_id);
 
-        // Cek role dan ambil data sesuai tabel terkait
+        // Check the role and fetch related data accordingly
         if ($user->role === 'sport_enthusiast') {
             $userDetail = SportEnthusiast::where('user_id', $user_id)->first();
         } elseif ($user->role === 'sport_organizer') {
@@ -56,14 +54,15 @@ class UserController extends Controller
         } else {
             return redirect()->back()->with('error', 'Unidentified Role');
         }
+        
         $data = [
             'title' => 'User',
             'titlePage' => 'user',
             'username' => 'Managers',
         ];
+        
         return view('dashboard.manager.verify-user', $data, compact('user', 'userDetail'));
     }
-
 
     public function updateVerificationStatus(Request $request, $userId)
     {

@@ -14,7 +14,7 @@
 
         <div class="w-full mx-auto mt-24 mb-32 bg-white border-4 lg:w-[60%] rounded-xl border-slate-200">
             <h1 class="pt-8 text-3xl font-bold text-darkblue pb-7 md:text-4xl px-9 md:pt-14 md:px-14">Sign Up</h1>
-
+            <p class="pl-10 ml-4 text-sm text-darkblue">Already have an account? <a class="text-sm font-semibold text-blue-600 hover:underline" href="{{ route('sign-in') }}">Sign in</a></p>
             <form action="{{ route('registerSportEnthusiast') }}" method="POST">
                 @csrf
                 <div class="flex flex-col justify-center w-full gap-4 pb-4 px-9 pt-14 md:px-14">
@@ -32,28 +32,6 @@
                     @error('email')
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
-
-                    {{-- input gender --}}
-                    {{-- <div class="pl-2">
-                        <h5 class="mb-5 text-sm text-slate-400">Choice Gender</h5>
-
-                        <div class="flex items-center">
-                            <input class="" id="male" type="radio" name="gender" value="male">
-                            <label for="male" class="ml-3 text-sm text-slate-400">Male</label>
-                        </div>
-                        <div class="flex items-center">
-                            <input class="" id="Female" type="radio" name="gender" value="female">
-                            <label for="Female" class="ml-3 text-sm text-slate-400">Female</label>
-                        </div>
-                    </div>
-                    @error('gender')
-                    <x-error-validation>{{ $message }}</x-error-validation>
-                    @enderror --}}
-
-                    {{-- <input class="w-full px-5 pt-5 text-sm rounded-md text-slate-400 pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="date" placeholder="Date Birthday" name="date_birth" value="{{ old('date_birth') }}">
-                    @error('date_birth')
-                    <x-error-validation>{{ $message }}</x-error-validation>
-                    @enderror --}}
                 
                     <input class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue" type="password" placeholder="Password" name="password" value="{{ old('password') }}">
                     @error('password')

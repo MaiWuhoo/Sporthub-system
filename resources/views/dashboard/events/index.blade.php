@@ -11,27 +11,27 @@
             @include('sweetalert::alert')
             <div
                 class="h-full flex-row flex flex-wrap gap-[4.5%] xl:gap-[5%] justify-between lg:justify-start px-5 pt-10">
-
+                @foreach ($events as $event)
                 <section
                     class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
                     <button
                         class="text-['504C4C'] absolute mt-[-20px] ml-[-15px] xl:mt-[-25px] xl:ml-[-20px] text-[18px]">X</button>
                     <div class="mt-5 md:mt-0">
-                        <h4 class="text-[20px] font-bold">BADMINTON</h4>
-                        <p>WSC - PJ - AM</p>
+                        <h4 class="text-[20px] font-bold">{{ $event->sport_type }}</h4>
+                        <p>{{ $event->event_name }}</p>
                     </div>
                     <div class="flex items-center gap-5">
                         <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]" alt="icon-calender">
                         <div>
-                            <p>25 Apr 2024, Thursday</p>
-                            <p>8:00 am - 10:00 pm</p>
+                            <p>{{ \Carbon\Carbon::parse($event->date_of_event)->format('d F Y') }}</p>
+                            <p>{{ \Carbon\Carbon::parse($event->start_time)->format('h:i') }} am -{{ \Carbon\Carbon::parse($event->end_time)->format('h:i') }} pm</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-5">
                         <img src="{{ asset('assets/icons/Address.png') }}" class="w-[45px] h-[38px]"
                             alt="icon-calender">
                         <div>
-                            <p>IOI City Mall</p>
+                            <p>{{  $event->address }}</p>
                         </div>
                     </div>
                     <div class="flex justify-between">
@@ -43,102 +43,7 @@
                             Participants</button>
                     </div>
                 </section>
-                <section
-                    class="border  w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
-                    <button
-                        class="text-['504C4C'] absolute mt-[-20px] ml-[-15px] xl:mt-[-25px] xl:ml-[-20px] text-[18px]">X</button>
-                    <div>
-                        <h4 class="text-[20px] font-bold">BADMINTON</h4>
-                        <p>WSC - PJ - AM</p>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]"
-                            alt="icon-calender">
-                        <div>
-                            <p>25 Apr 2024, Thursday</p>
-                            <p>8:00 am - 10:00 pm</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <img src="{{ asset('assets/icons/Address.png') }}" class="w-[45px] h-[38px]"
-                            alt="icon-calender">
-                        <div>
-                            <p>IOI City Mall</p>
-                        </div>
-                    </div>
-                    <div class="flex justify-between">
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Game</button>
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Participants</button>
-                    </div>
-                </section>
-                <section
-                    class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
-                    <button
-                        class="text-['504C4C'] absolute mt-[-20px] ml-[-15px] xl:mt-[-25px] xl:ml-[-20px] text-[18px]">X</button>
-                    <div>
-                        <h4 class="text-[20px] font-bold">BADMINTON</h4>
-                        <p>WSC - PJ - AM</p>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]"
-                            alt="icon-calender">
-                        <div>
-                            <p>25 Apr 2024, Thursday</p>
-                            <p>8:00 am - 10:00 pm</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <img src="{{ asset('assets/icons/Address.png') }}" class="w-[45px] h-[38px]"
-                            alt="icon-calender">
-                        <div>
-                            <p>IOI City Mall</p>
-                        </div>
-                    </div>
-                    <div class="flex justify-between">
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Game</button>
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Participants</button>
-                    </div>
-                </section>
-                <section
-                    class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
-                    <button
-                        class="text-['504C4C'] absolute mt-[-20px] ml-[-15px] xl:mt-[-25px] xl:ml-[-20px] text-[18px]">X</button>
-                    <div>
-                        <h4 class="text-[20px] font-bold">BADMINTON</h4>
-                        <p>WSC - PJ - AM</p>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]"
-                            alt="icon-calender">
-                        <div>
-                            <p>25 Apr 2024, Thursday</p>
-                            <p>8:00 am - 10:00 pm</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <img src="{{ asset('assets/icons/Address.png') }}" class="w-[45px] h-[38px]"
-                            alt="icon-calender">
-                        <div>
-                            <p>IOI City Mall</p>
-                        </div>
-                    </div>
-                    <div class="flex justify-between">
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Game</button>
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Participants</button>
-                    </div>
-                </section>
+                @endforeach
                 {{-- ADD EVENT --}}
                 <a href="{{ route('dashboard-event-add-sport') }}"
                     class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-center items-center text-[#504C4C]">

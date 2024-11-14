@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\SportOrganizer;
 use Illuminate\Support\Facades\Auth;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Carbon;
@@ -12,15 +13,22 @@ use Illuminate\Support\Carbon;
 class EventController extends Controller
 {
     // Show the list of events on the dashboard
-    public function index()
+    public function index($organizerId)
     {
-        return view('dashboard/events/index');
+        // $organizer = SportOrganizer::where('id', $organizerId);
+        $events = Event::where('sport_organizer_id', $organizerId)->get();
+        return view('dashboard.events.index', compact('events'));
     }
 
     // Display event details based on a specific event ID
     public function detail($id)
     {
         $event = Event::where('id', $id)->first();
+         // Check if the event is unverified
+        if ($event->event_verify === 'N') {
+            // Redirect to the 'dash/event' route if the event is not verified
+            return redirect('dashboard-event')->with('error', 'Event is not verified.');
+        }
         return view('dashboard.events.detail', [
             'event' => $event,
         ]);
@@ -60,11 +68,17 @@ class EventController extends Controller
 
         // Validate latitude and longitude inputs
         $request->validate([
+            'address' => 'required|string',
             'latitude' => 'required|string',
             'longitude' => 'required|string',
+        ],[
+            'address.required' => 'Fill in the location name',
+            'latitude.required' => 'Please mark the location first.',
+            'longitude.required' => 'Please mark the location first.'
         ]);
 
         // Temporarily save latitude and longitude in session
+        session(['address' => $request->address]);
         session(['latitude' => $request->latitude]);
         session(['longitude' => $request->longitude]);
 
@@ -108,6 +122,7 @@ class EventController extends Controller
     
             // Retrieve additional data from session (sport type, latitude, and longitude)
             $sport_type = session('sport_type');
+            $address = session('address');
             $latitude = session('latitude');
             $longitude = session('longitude');
     
@@ -124,15 +139,19 @@ class EventController extends Controller
                 'description' => $request->description,
                 'event_photo' => $photoPath,
                 'sport_type' => $sport_type,
+                'address' => $address,
                 'latitude' => $latitude,
                 'longitude' => $longitude,
+                'event_verify' => 'N'
             ]);
 
-            // Alert::success('Success', 'Event has been successfully created!');
-            // return redirect()->route('evaluation-event')->with('success', 'Event successfully created!');
+            session(['pending_verification_event' => $event->id]);
+
+            Alert::success('Success', 'Event has been successfully created!');
+            return redirect()->route('evaluation-event');
 
             // Redirect to the event detail page upon successful creation
-            return redirect()->route('dashboard-event-detail', ['id' => $event->id]);
+            // return redirect()->route('dashboard-event-detail', ['id' => $event->id]);
 
         } catch (\Exception $e) {
             // Return back with an error message if event creation fails
@@ -147,6 +166,12 @@ class EventController extends Controller
         $event->year = $date->format('Y');
         $event->month = $date->format('m');
         $event->day = $date->format('d');
+
+        // Check if the event is unverified
+        if ($event->event_verify === 'N') {
+            // Redirect to the 'dash/event' route if the event is not verified
+            return redirect('dashboard-event')->with('error', 'Event is not verified.');
+        }
 
         return view('dashboard.events.edit-event', compact('event'));
     }
@@ -227,10 +252,14 @@ class EventController extends Controller
     // Display the verification page for events
     public function eventVerify()
     {
+        $unverifyEvent = Event::where('event_verify', 'N')
+        ->with(['organizer.user']) 
+        ->get();
         $data = [
             'title' => 'Event',
             'titlePage' => 'event',
             'username' => 'Managers',
+            'unverifyEvent' => $unverifyEvent,
         ];
         return view('dashboard/manager/event', $data);
     }
@@ -238,11 +267,41 @@ class EventController extends Controller
     // Display detailed verification page for a specific event
     public function eventVerifyDetail($id)
     {
+        $event = Event::where('id', $id)->first();
         $data = [
             'title' => 'Event',
             'titlePage' => 'event',
             'username' => 'Managers',
+            'event' => $event,
         ];
         return view('dashboard/manager/verify-event-detail', $data);
     }
+
+    public function updateEventVerifyStatus(Request $request, $id)
+    {
+        $event = Event::findOrFail($id);
+        if ($request->has('approve')) {
+            $event->event_verify = 'V';
+            Alert::success('Success', 'Verification has been accepted');
+        } elseif ($request->has('reject')) {
+            $event->event_verify = 'R';
+            Alert::error('Rejected', 'Verification has been rejected');
+        }
+
+        $event->save();
+        return redirect()->route('event-verify-view');
+    }
+
+    public function checkEventVerificationStatus()
+    {
+        $eventId = session('pending_verification_event');
+        $event = Event::find($eventId);
+
+        if ($event && $event->event_verify === 'V') {
+            return response()->json(['verified' => true]);
+        }
+
+        return response()->json(['verified' => false]);
+    }
+
 }

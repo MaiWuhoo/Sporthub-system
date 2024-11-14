@@ -19,6 +19,11 @@
     <!-- Leaflet JS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-
+    
+    <!-- Leaflet plugin zoombar -->
+    <link rel="stylesheet" href="{{ asset('assets/zoombar-plugin/src/leaflet.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.css') }}">
+    <script src="{{ asset('assets/zoombar-plugin/src/leaflet.js') }}"></script>
+    <script src="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.js') }}"></script>
 </head>
 <body>

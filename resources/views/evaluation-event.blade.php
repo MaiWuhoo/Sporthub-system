@@ -7,11 +7,22 @@
             <p class="w-3/4 mb-10 text-center text-gray-600 lg:w-1/2">
                 Thank you for your interest in joining our team! Your application is pending approval, and we're excited to have you on board. Please be patient as we review your submission. We'll reach out to you soon with further details. Thank you for your understanding!
             </p>
-            {{-- @if ($user && $user->verify === 'N')
-                <p class="px-5 font-semibold text-center">Your account is currently under review. Please wait for admin verification.</p>
-            @elseif ($user && $user->verify === 'R')
-                <p class="px-5 font-semibold text-center">Your registration has been rejected. Please contact support for more details.</p>
-            @endif --}}
         </div>
     </section>
+    <script>
+        function checkEventStatus() {
+            fetch("{{ route('check-event-status') }}")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.verified) {
+                        window.location.href = "{{ route('dashboard-event-detail', ['id' => session('pending_verification_event')]) }}";
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    
+        // Cek status verifikasi setiap 5 detik
+        setInterval(checkEventStatus, 5000);
+    </script>
+    
 </x-home.layout>

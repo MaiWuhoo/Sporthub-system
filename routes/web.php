@@ -53,15 +53,17 @@ Route::middleware('auth')->group(function () {
         Route::get('/user/verify/{id}', [UserController::class, 'verifyUser'])->name('verify-user');
         Route::post('/user/verify/{userId}', [UserController::class, 'updateVerificationStatus'])->name('update-verification-status');
 
-        // event
+        // event verify
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
+        Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
+
     });
 
 
     // Access for sport_oraganizer
     Route::middleware(isSportOrganizers::class)->group(function () {
-        Route::get('/dash/event', [EventController::class, 'index'])->name('dashboard-event');
+        Route::get('/dash/event/{organizerId}', [EventController::class, 'index'])->name('dashboard-event');
 
         // Add Sport
         Route::get('/dash/event/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport');
@@ -87,6 +89,9 @@ Route::middleware('auth')->group(function () {
 
         // Participants Event
         Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
+
+        // Check verify event
+        Route::get('/dash/event/status', [EventController::class, 'checkEventVerificationStatus'])->name('check-event-status');
     });
 
     // Access for All Role
