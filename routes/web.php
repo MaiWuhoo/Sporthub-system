@@ -91,7 +91,7 @@ Route::middleware('auth')->group(function () {
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/home', [HomeController::class, 'index'])->name('home');
+        Route::get('/home', [HomeController::class, 'index']);
     });
 
     // Routes accessible by all authenticated users
