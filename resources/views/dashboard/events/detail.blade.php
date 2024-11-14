@@ -9,52 +9,60 @@
         <x-layout.box-temp title="EVENT DETAIL" class="">
             {{-- content box temp --}}
             <div class="w-full p-2 sm:p-5">
-                <img src={{ asset('assets/img/detailpage.png') }}
-                    class="mx-auto w-[90%] sm:w-[80%] lg:w-[50%] object-contain" alt="">
+                <img src="{{ asset('storage/' . $event->event_photo) }}" class="mx-auto h-[20%] w-[90%] sm:w-[80%] lg:w-[50%] object-contain" alt="Uploaded Image">
             </div>
             <div class="mx-auto mt-32 w-[90%]">
                 <div class="">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">EVENT HOUSE</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">Royal Malaysian Badminton</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->event_host }}</p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">EVENT NAME</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">TGIF Badminton Beginner</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->event_name }}</p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">DATE & TIME</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">26 Apr 2024, Friday</p>
-                    <p class="font-dmsans text-[15px] font-[500]">9:00 am - 10:20 pm</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->date_of_event }}</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->start_time . "-" .$event->end_time }}</p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">LOCATION</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">X Park Sunway South Quay</p>
+                    <p id="place-name" class="font-dmsans text-[15px] font-[500]"></p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">FEE</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">RM 11</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->fee }}</p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">NUMBER OF PARTICIPANT</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">20</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->max_participants }}</p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">DESCRIPTION</h1>
-                    <p class="w-[90%] font-dmsans text-[15px] font-[500] leading-10 mdd:w-[50%]">💥 INTERMEDIATE players
-                        are most
-                        welcome  💥Please
-                        WHATAPPS 6017-6696665 (Vyner) or 6011-39305273 (Kiwi) to double confirm your slot
-                        availability.  Gentle Reminder:  🔊REST after each 1 game ‼️(to be FAIR for others who still
-                        waiting for game)  🔊 1 NEW SHUTTLE ONLY 🏸per game‼️(considerate in changing shuttle to avoid
-                        wastage)   📛 DONT JOIN if feel SICK/FLU🤧/ COUGH🤒/ FEVER🥶/ CLOSE CONTACT  🟥Any cancellation
-                        after 12am you have to pay or else will be blacklist  </p>
+                    <p class="w-[90%] font-dmsans text-[15px] font-[500] leading-10 mdd:w-[50%]">{{ $event->description }}</p>
                 </div>
             </div>
+            <a href="{{ route('dashboard-event-edit', ['id' => $event->id]) }}">
             <div
                 class="mx-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full bg-[#4C4D8B] font-dmsans font-[400] text-white">
                 <button class="w-full p-4 text-[12px] sm:text-[16px]">EDIT EVENTS DETAILS</button>
             </div>
+            </a>    
         </x-layout.box-temp>
     </section>
 
+    {{-- request API for search place by coordinat --}}
+    <script>
+        // API Reverse Geocoding
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${{ $event->latitude }}&lon=${{ $event->longitude }}&format=json`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('place-name').textContent = data.display_name || "Tidak ditemukan nama tempat";
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('place-name').textContent = "Error mendapatkan nama tempat";
+            });
+    </script>
+    
 </x-home.layout>
