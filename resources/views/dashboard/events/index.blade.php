@@ -23,8 +23,14 @@
                     <div class="flex items-center gap-5">
                         <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]" alt="icon-calender">
                         <div>
-                            <p>{{ \Carbon\Carbon::parse($event->date_of_event)->format('d F Y') }}</p>
-                            <p>{{ \Carbon\Carbon::parse($event->start_time)->format('h:i') }} am -{{ \Carbon\Carbon::parse($event->end_time)->format('h:i') }} pm</p>
+                            <p>
+                                {{ \Carbon\Carbon::parse($event->date_of_event)->format('d F Y') }}
+                            </p>
+                            <p>
+                                {{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} - 
+                                {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}
+                            </p>
+                            
                         </div>
                     </div>
                     <div class="flex items-center gap-5">

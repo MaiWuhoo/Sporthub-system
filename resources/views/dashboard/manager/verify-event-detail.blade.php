@@ -40,8 +40,8 @@
                         <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Date : 
                             {{ \Carbon\Carbon::parse($event->date_of_event)->format('d F Y') }}
                         </h1>
-                        <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Time : {{ \Carbon\Carbon::parse($event->start_time)->format('h:i') }} pm -
-                            {{ \Carbon\Carbon::parse($event->end_time)->format('h:i') }} pm</h1>
+                        <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Time : {{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
+                            {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}</h1>
                         <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Location :
                             {{ $event->address }}</h1>
                         <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Number of
