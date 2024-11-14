@@ -18,6 +18,10 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
+    public function sign_in_manager()
+    {
+        return view('auth.login-manager');
+    }
 
     public function registSportEnthusiast()
     {

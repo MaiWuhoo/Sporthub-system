@@ -26,6 +26,9 @@ Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard
 
 // Authentication Routes (Guest only)
 Route::middleware('guest')->group(function () {
+    // manager login
+    Route::get('/manager/sign-in', [AuthController::class, 'sign_in_manager'])->name('sign-in-manager');
+
     Route::get('/sign-in', [AuthController::class, 'sign_in'])->name('sign-in');
     Route::post('/sign-in', [AuthController::class, 'login'])->name('login');
     Route::get('/sign-up/sport-enthusiast', [AuthController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
@@ -81,7 +84,7 @@ Route::middleware('auth')->group(function () {
         // View edit Event 
         Route::get('/dash/event/edit/{id}', [EventController::class, 'editEvent'])->name('dashboard-event-edit');
         Route::post('/dash/event/edit/{id}', [EventController::class, 'updateEvent'])->name('dashboard-event-edit.post');
-        
+
         // Participants Event
         Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
     });
