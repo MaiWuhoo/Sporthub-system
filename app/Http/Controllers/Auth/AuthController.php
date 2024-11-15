@@ -71,8 +71,9 @@ class AuthController extends Controller
 
             // Check Role and redirect based on user role
             if ($user->role == 'sport_organizer')
-            // dd($user->sportOrganizer->id);
-                return redirect()->route('dashboard-event', ['organizerId' => $user->sportOrganizer->id])->with('success', 'Login successful as Sport Organizer!');
+                // dd($user->sportOrganizer->id);
+                return redirect()->route('view-event', ['organizerId' => $user->sportOrganizer->id])->with('success', 'Login successful as Sport Organizer!');
+                // return redirect()->route('home');
 
             if ($user->role == 'sport_enthusiast')
                 return redirect()->route('home')->with('success', 'Login successful as Sport Enthusiast!');

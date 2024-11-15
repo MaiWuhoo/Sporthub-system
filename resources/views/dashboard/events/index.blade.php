@@ -8,10 +8,10 @@
     <section class="container mx-auto">
         <x-layout.box-temp title="EVENTS">
             {{-- content box temp --}}
-            @include('sweetalert::alert')
+            {{-- @include('sweetalert::alert') --}}
             <div
                 class="h-full flex-row flex flex-wrap gap-[4.5%] xl:gap-[5%] justify-between lg:justify-start px-5 pt-10">
-                @foreach ($events as $event)
+                @foreach ($event_data as $event)
                 <section
                     class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
                     <button

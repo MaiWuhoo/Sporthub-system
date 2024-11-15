@@ -15,16 +15,17 @@ class EventController extends Controller
     // Show the list of events on the dashboard
     public function index($organizerId)
     {
-        // $organizer = SportOrganizer::where('id', $organizerId);
-        $events = Event::where('sport_organizer_id', $organizerId)->get();
-        return view('dashboard.events.index', compact('events'));
+        $organizer = SportOrganizer::where('id', $organizerId);
+        $event_data = Event::where('sport_organizer_id', $organizerId)->get();
+        $data=['event_data'=>$event_data];
+        return view('dashboard.events.index', $data);
     }
 
     // Display event details based on a specific event ID
     public function detail($id)
     {
         $event = Event::where('id', $id)->first();
-         // Check if the event is unverified
+        //  Check if the event is unverified
         if ($event->event_verify === 'N') {
             // Redirect to the 'dash/event' route if the event is not verified
             return redirect('dashboard-event')->with('error', 'Event is not verified.');
@@ -62,34 +63,45 @@ class EventController extends Controller
     // Render the add map form, or handle the map data submission
     public function addMap(Request $request)
     {
-        if ($request->ismethod('get')) {
+        if ($request->isMethod('get')) {
             return view('dashboard/events/add-map');
         }
 
-        // Validate latitude and longitude inputs
-        $request->validate([
-            'address' => 'required|string',
-            'latitude' => 'required|string',
-            'longitude' => 'required|string',
-        ],[
-            'address.required' => 'Fill in the location name',
-            'latitude.required' => 'Please mark the location first.',
-            'longitude.required' => 'Please mark the location first.'
-        ]);
+        try {
+            // Validate latitude and longitude inputs
+            $request->validate([
+                'address' => 'required|string',
+                'latitude' => 'required|string',
+                'longitude' => 'required|string',
+            ],[
+                'address.required' => 'Fill in the location name',
+                'latitude.required' => 'Please mark the location first.',
+                'longitude.required' => 'Please mark the location first.'
+            ]);
 
-        // Temporarily save latitude and longitude in session
-        session(['address' => $request->address]);
-        session(['latitude' => $request->latitude]);
-        session(['longitude' => $request->longitude]);
+            // Temporarily save latitude and longitude in session
+            session(['address' => $request->address]);
+            session(['latitude' => $request->latitude]);
+            session(['longitude' => $request->longitude]);
 
-        // Redirect to the final event creation form
-        return redirect()->route('dashboard-event-add');
+            // Redirect to the final event creation form
+            return redirect()->route('event-add');
+
+        } catch (\Exception $e) {
+            // Handle the exception and return an error response
+            return redirect()->back()->withErrors([
+                'error' => 'An error occurred while processing your request. Please try again.',
+                'exception' => $e->getMessage() // Optional: To show the exception message (useful for debugging)
+            ]);
+        }
     }
+
 
     // Render the form to add a new event
     public function addEvent()
     {
-        return view('dashboard/events/add-event');
+        // dd(session('sport_type'));
+        return view('dashboard.events.add-event');
     }
     
     // Handle event creation and save it in the database
@@ -167,7 +179,7 @@ class EventController extends Controller
         $event->month = $date->format('m');
         $event->day = $date->format('d');
 
-        // Check if the event is unverified
+        // // Check if the event is unverified
         if ($event->event_verify === 'N') {
             // Redirect to the 'dash/event' route if the event is not verified
             return redirect('dashboard-event')->with('error', 'Event is not verified.');
@@ -211,11 +223,6 @@ class EventController extends Controller
             // Get the sport organizer associated with the currently authenticated user
             $sportOrganizer = Auth::user()->sportOrganizer;
 
-            // Retrieve additional data from session (sport type, latitude, and longitude)
-            #$sport_type = session('sport_type');
-            #$latitude = session('latitude');
-            #$longitude = session('longitude');
-
             // Find the event by its ID and update its data
             $event = Event::findOrFail($id);
             $event->update([
@@ -233,7 +240,7 @@ class EventController extends Controller
 
             // Redirect to the event detail page after successful update
             Alert::success('Success', 'Event successfully updated!');
-            return redirect()->route('dashboard-event');
+            return redirect()->route('dashboard-event-detail', ['id'=> $event->id]);
 
         } catch (\Exception $e) {
             // Return back with an error message if event update fails
