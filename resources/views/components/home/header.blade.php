@@ -1,3 +1,4 @@
+@include('sweetalert::alert')
 <header id="header"
     class="fixed top-0 left-0 z-30 w-full bg-gradient-to-r from-pink-400 to-purple-700 h-[78px] flex flex-col justify-center">
     <div class="container mx-auto">
@@ -8,7 +9,7 @@
                 <img class="inline-flex w-24 h-5 lg:h-7 lg:w-36" src="{{ asset('assets/img/sporthub.png') }}"
                     alt="icon">
             </div>
-            <nav class="hidden md:block">
+            <nav class="hidden md:flex flex-1 justify-end mr-5">
                 <ul class="flex gap-6 text-sm justify-evenly">
                     <li class="text-white group"><a class="group-hover:underline" href="#explore">Explore</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#about">About Us</a></li>
@@ -18,13 +19,40 @@
                 </ul>
             </nav>
 
+            <div x-data="{ isOpen: false }" class="relative flex justify-end w-auto gap-5">
+                @if (auth()->user())
+                    <button @click="isOpen = !isOpen"
+                        class="relative z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full hover:border-gray-300 focus:border-gray-300 focus:outline-none">
+                        <img src="{{ asset('assets/img/user-lego.jpg') }}" alt="Profile Image">
+                    </button>
+                    <!-- Button to close the dropdown by clicking outside -->
+                    <button x-show="isOpen" @click="isOpen = false"
+                        class="fixed inset-0 w-full h-full cursor-default"></button>
 
-            {{-- Nav mobile screen --}}
-            <button class="p-1 md:hidden" type="button" id="hamburger" name="hamburger">
-                <span class="transition duration-300 ease-in-out hamburger-line"></span>
-                <span class="transition duration-300 ease-in-out hamburger-line"></span>
-                <span class="transition duration-300 ease-in-out hamburger-line"></span>
-            </button>
+                    <!-- Dropdown menu -->
+                    <div x-show="isOpen" class="absolute z-10 py-2 mt-16 bg-white rounded-lg shadow-lg w-44">
+                        <a href="#" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
+                        <a href="#" class="block px-4 py-2 account-link hover:text-white">Update Password</a>
+
+                        <!-- Sign Out button with confirmation alert -->
+                        <a href="{{ route('logout') }}"
+                            onclick="event.preventDefault(); confirmLogout('{{ route('logout') }}');"
+                            class="block px-4 py-2 account-link hover:text-white">
+                            Sign Out
+                        </a>
+                    </div>
+                @endif
+
+                {{-- Nav mobile screen --}}
+                <button class="p-1 md:hidden" type="button" id="hamburger" name="hamburger">
+                    <span class="transition duration-300 ease-in-out hamburger-line"></span>
+                    <span class="transition duration-300 ease-in-out hamburger-line"></span>
+                    <span class="transition duration-300 ease-in-out hamburger-line"></span>
+                </button>
+            </div>
+
+
+
 
             {{-- Navlink mobile --}}
             <nav id="nav-menu"
@@ -33,7 +61,8 @@
                     <li class="text-white group"><a class="group-hover:underline" href="#explore">Explore</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#about">About Us</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#help">Help</a></li>
-                    <li class="text-white group"><a class="group-hover:underline" href="#refer">Refer a Centre to us</a></li>
+                    <li class="text-white group"><a class="group-hover:underline" href="#refer">Refer a Centre to
+                            us</a></li>
                 </ul>
             </nav>
 
