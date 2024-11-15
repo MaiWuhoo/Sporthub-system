@@ -41,9 +41,9 @@
                         </div>
                     </div>
                     <div class="flex justify-between">
-                        <button
-                            class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                            Game</button>
+                        <a href="{{ route('dashboard-event-detail', ['id' => $event->id]) }}"
+                            class="h-[50px] shadow bg-[#070942] text-white flex items-center justify-center rounded-md text-[12px] w-[110px] xl:w-[130px]">View
+                            Game</a>
                         <button
                             class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
                             Participants</button>

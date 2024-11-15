@@ -15,7 +15,7 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.verified) {
-                        window.location.href = "{{ route('dashboard-event-detail', ['id' => session('pending_verification_event')]) }}";
+                        window.location.href = "{{ route('view-event') }}";
                     }
                 })
                 .catch(error => console.error('Error:', error));

@@ -13,13 +13,27 @@ use Illuminate\Support\Carbon;
 class EventController extends Controller
 {
     // Show the list of events on the dashboard
-    public function index($organizerId)
+    public function index()
     {
-        $organizer = SportOrganizer::where('id', $organizerId);
-        $event_data = Event::where('sport_organizer_id', $organizerId)->get();
-        $data=['event_data'=>$event_data];
-        return view('dashboard.events.index', $data);
+        // Ambil ID pengguna yang sedang login
+        $userId = Auth::user()->id;
+
+        // Cari sport organizer yang terkait dengan user_id
+        $organizer = SportOrganizer::where('user_id', $userId)->first();
+
+        // Cek jika organizer ditemukan
+        if ($organizer) {
+            // Ambil event berdasarkan sport_organizer_id
+            $event_data = Event::where('sport_organizer_id', $organizer->id)->get();
+
+            // Kirim data event ke view
+            return view('dashboard.events.index', ['event_data' => $event_data]);
+        } else {
+            // Jika sport organizer tidak ditemukan
+            return redirect()->route('home')->with('error', 'Sport Organizer not found.');
+        }
     }
+
 
     // Display event details based on a specific event ID
     public function detail($id)
@@ -217,7 +231,8 @@ class EventController extends Controller
                 $photoPath = $request->file('event_photo')->store('event_photos', 'public');
             } else {
                 // If no new photo is uploaded, retain the existing photo path
-                $photoPath = $request->input('current_event_photo');
+                $event = Event::findOrFail($id);
+                $photoPath = $event->event_photo; // Use the current photo if no new one is uploaded
             }
 
             // Get the sport organizer associated with the currently authenticated user
@@ -247,6 +262,7 @@ class EventController extends Controller
             return back()->with('error', 'Failed to update event: ' . $e->getMessage());
         }
     }
+
 
 
     // Display the event evaluation page
