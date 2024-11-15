@@ -15,24 +15,27 @@ class EventController extends Controller
     // Show the list of events on the dashboard
     public function index()
     {
-        // Ambil ID pengguna yang sedang login
+        // Get the ID of the currently logged-in user
         $userId = Auth::user()->id;
 
-        // Cari sport organizer yang terkait dengan user_id
+        // Find the sport organizer associated with the logged-in user
         $organizer = SportOrganizer::where('user_id', $userId)->first();
 
-        // Cek jika organizer ditemukan
+        // Check if the organizer is found
         if ($organizer) {
-            // Ambil event berdasarkan sport_organizer_id
-            $event_data = Event::where('sport_organizer_id', $organizer->id)->get();
+            // Get the events related to the sport organizer's ID
+            $event_data = Event::where('sport_organizer_id', $organizer->id)
+                            ->where('is_delete', false) // Make sure only events that are not deleted are retrieved
+                            ->get();
 
-            // Kirim data event ke view
+            // Pass the event data to the view
             return view('dashboard.events.index', ['event_data' => $event_data]);
         } else {
-            // Jika sport organizer tidak ditemukan
+            // If no sport organizer is found for the user, redirect to the home page with an error message
             return redirect()->route('home')->with('error', 'Sport Organizer not found.');
         }
     }
+
 
 
     // Display event details based on a specific event ID
@@ -263,8 +266,6 @@ class EventController extends Controller
         }
     }
 
-
-
     // Display the event evaluation page
     public function evaluationEvent()
     {
@@ -325,6 +326,19 @@ class EventController extends Controller
         }
 
         return response()->json(['verified' => false]);
+    }
+
+    public function softDeleteEvent($id)
+    {
+        try {
+            $event = Event::findOrFail($id);
+            $event->is_delete = true; // Change status is_delete = true
+            $event->save();
+            // Alert::success('Success', 'Event has been successfully deleted.');
+            return response()->json(['success' => 'Event successfully deleted.']);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to delete event.']);
+        }
     }
 
 }

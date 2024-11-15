@@ -25,6 +25,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('event_photo')->nullable();
             $table->char('event_verify', 1)->default('N'); // ('V' untuk verify, 'N' untuk not verify, dan 'R' untuk rejected).
+            $table->boolean('is_delete')->default(false);
             $table->timestamps();
 
             $table->foreign('sport_organizer_id')->references('id')->on('sport_organizers')->onDelete('cascade');

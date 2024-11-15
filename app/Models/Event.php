@@ -36,6 +36,7 @@ class Event extends Model
         'description',
         'event_photo',
         'event_verify',
+        'is_delete',
     ];
 
     protected static function boot()

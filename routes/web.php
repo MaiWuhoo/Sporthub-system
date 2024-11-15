@@ -92,6 +92,9 @@ Route::middleware('auth')->group(function () {
 
         // Check verify event
         Route::get('/dash/event/status', [EventController::class, 'checkEventVerificationStatus'])->name('check-event-status');
+        
+        // Soft delete
+        Route::post('/event/soft-delete/{id}', [EventController::class, 'softDeleteEvent'])->name('soft.delete');
     });
 
     // Access for All Role
