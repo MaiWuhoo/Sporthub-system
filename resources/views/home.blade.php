@@ -42,9 +42,9 @@
                 <div
                     class="mt-8 flex flex-col justify-center gap-4 font-dmsans text-[16px] font-[700] md:flex-row md:justify-start md:text-[16px] lg:text-[18px] lgg:mt-32">
                     <a href="{{ route('registSportOrganization') }}"
-                        class="rounded-full bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Sign Up As
-                        Sport Organizer
-                        Today</a>
+                        class="rounded-full border-2 border-white bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Sign
+                        Up As
+                        Sport Organizer</a>
                     <button class="rounded-full border-2 border-white px-8 py-3 text-white md:py-4">Learn More</button>
                 </div>
             </div>

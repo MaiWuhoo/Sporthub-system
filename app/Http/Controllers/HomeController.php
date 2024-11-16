@@ -12,6 +12,10 @@ class HomeController extends Controller
     {
         return view('home');
     }
+    public function homeDash()
+    {
+        return view('dashboard/home');
+    }
 
     public function informationPage($id)
     {

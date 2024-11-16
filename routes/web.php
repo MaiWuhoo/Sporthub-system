@@ -57,7 +57,6 @@ Route::middleware('auth')->group(function () {
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
         Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
-
     });
 
 
@@ -92,14 +91,14 @@ Route::middleware('auth')->group(function () {
 
         // Check verify event
         Route::get('/dash/event/status', [EventController::class, 'checkEventVerificationStatus'])->name('check-event-status');
-        
+
         // Soft delete
         Route::post('/event/soft-delete/{id}', [EventController::class, 'softDeleteEvent'])->name('soft.delete');
     });
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/home', [HomeController::class, 'index']);
+        Route::get('/dash', [HomeController::class, 'homeDash'])->name("homeDash");
     });
 
     // Routes accessible by all authenticated users
