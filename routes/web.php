@@ -26,6 +26,9 @@ Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard
 
 // Authentication Routes (Guest only)
 Route::middleware('guest')->group(function () {
+    // manager login
+    Route::get('/manager/sign-in', [AuthController::class, 'sign_in_manager'])->name('sign-in-manager');
+
     Route::get('/sign-in', [AuthController::class, 'sign_in'])->name('sign-in');
     Route::post('/sign-in', [AuthController::class, 'login'])->name('login');
     Route::get('/sign-up/sport-enthusiast', [AuthController::class, 'registSportEnthusiast'])->name('registSportEnthusiast');
@@ -50,15 +53,18 @@ Route::middleware('auth')->group(function () {
         Route::get('/user/verify/{id}', [UserController::class, 'verifyUser'])->name('verify-user');
         Route::post('/user/verify/{userId}', [UserController::class, 'updateVerificationStatus'])->name('update-verification-status');
 
-        // event
+        // event verify
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
+        Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
     });
 
-    Route::middleware(isSportOrganizers::class)->group(function () {
-        Route::get('/dash/event', [EventController::class, 'index'])->name('dashboard-event');
 
-        // Add Sport 
+    // Access for sport_oraganizer
+    Route::middleware(isSportOrganizers::class)->group(function () {
+        Route::get('/dash/event', [EventController::class, 'index'])->name('view-event');
+
+        // Add Sport
         Route::get('/dash/event/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport');
         Route::post('/dash/event/add/sport', [EventController::class, 'addSport'])->name('dashboard-event-add-sport.post');
 
@@ -67,20 +73,32 @@ Route::middleware('auth')->group(function () {
         Route::post('/dash/event/add/map', [EventController::class, 'addMap'])->name('dashboard-event-add-map.post');
 
         // Add Event
-        Route::get('/dash/event/add', [EventController::class, 'addEvent'])->name('dashboard-event-add');
+        Route::get('/dash/event/add', [EventController::class, 'addEvent'])->name('event-add');
         Route::post('/dash/event/add', [EventController::class, 'storeEvent'])->name('dashboard-event-add.post');
 
         // Evaluation Event
         Route::get('/evaluation-event', [EventController::class, 'evaluationEvent'])->name('evaluation-event');
 
-
+        // View detail Event 
         Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
+
+        // View edit Event 
+        Route::get('/dash/event/edit/{id}', [EventController::class, 'editEvent'])->name('dashboard-event-edit');
+        Route::post('/dash/event/edit/{id}', [EventController::class, 'updateEvent'])->name('dashboard-event-edit.post');
+
+        // Participants Event
         Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
+
+        // Check verify event
+        Route::get('/dash/event/status', [EventController::class, 'checkEventVerificationStatus'])->name('check-event-status');
+
+        // Soft delete
+        Route::post('/event/soft-delete/{id}', [EventController::class, 'softDeleteEvent'])->name('soft.delete');
     });
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/home', [HomeController::class, 'index'])->name('home');
+        Route::get('/dash', [HomeController::class, 'homeDash'])->name("homeDash");
     });
 
     // Routes accessible by all authenticated users

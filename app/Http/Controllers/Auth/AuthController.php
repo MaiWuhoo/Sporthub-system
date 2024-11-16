@@ -18,6 +18,10 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
+    public function sign_in_manager()
+    {
+        return view('auth.login-manager');
+    }
 
     public function registSportEnthusiast()
     {
@@ -55,8 +59,6 @@ class AuthController extends Controller
                 return redirect()->route('evaluation-profile')->with('success', 'Information updated successfully!');
             }
 
-
-
             // Check if email and password are correct
             if (!Auth::attempt($infoLogin)) {
                 // Redirect back with an error if login fails
@@ -67,14 +69,13 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $user = Auth::user();
 
-
-
             // Check Role and redirect based on user role
             if ($user->role == 'sport_organizer')
-                return redirect()->route('home')->with('success', 'Login successful as Sport Organizer!');
+                // dd($user->sportOrganizer->id);
+                return redirect()->route('homeDash')->with('success', 'Login successful as Sport Organizer!');
 
             if ($user->role == 'sport_enthusiast')
-                return redirect()->route('home')->with('success', 'Login successful as Sport Enthusiast!');
+                return redirect()->route('homeDash')->with('success', 'Login successful as Sport Enthusiast!');
 
             if ($user->role == 'community_manager')
                 return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');

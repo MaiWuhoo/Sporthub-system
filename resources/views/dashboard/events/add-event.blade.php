@@ -25,7 +25,7 @@
                     <label for="eventhost" class="text-[20px] leading-[25px]">EVENT HOST</label>
                     <input id="eventhost"
                         class="mt-3 mb-4 h-[97px] bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]" name="event_host"
-                        type="text">
+                        type="text" value="{{ old('event_host') }}">
                     @error('event_host')
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
@@ -34,17 +34,14 @@
                     <label for="eventname" class="text-[20px] leading-[25px]">EVENT NAME</label>
                     <input id="eventname"
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]" name="event_name"
-                        type="text">
+                        type="text" value="{{ old('event_name') }}">
                     @error('event_name')
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                 </div>
-                {{-- <div class="w-full">
-                    <input type="date" name="date_of_event" required>
-                </div> --}}
                 <div class="flex w-full flex-col mdd:w-[65%] lgg:w-[60%] xll:w-[50%]">
                     <label for="" class="text-[20px] leading-[25px]">DATE OF EVENT</label>
-                    <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[14px] font-[400]">
+                    <div class="grid grid-cols-3 justify-start gap-x-5 font-dmsans text-[18px] font-[400]">
                         <div class="flex flex-col">
                             <select name="day" id="day" class="form-select mb-3 mt-3 h-[60px] pl-2">
                                 <option value="">Select Day</option>
@@ -92,7 +89,7 @@
                         <label for="eventhost" class="text-[18px] leading-[25px]">Start Time</label>
                         <input id="eventhost" name="start_time"
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="time">
+                        type="time" value="{{ old('start_time') }}">
                         @error('start_time')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
@@ -101,7 +98,7 @@
                         <label for="eventhost" class="text-[18px] leading-[25px]">End Time</label>
                         <input id="eventhost" name="end_time"
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="time">
+                        type="time" value="{{ old('end_time') }}">
                         @error('end_time')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
@@ -112,7 +109,7 @@
                     <label for="eventname" class="text-[20px] leading-[25px]">NUMBER OF PARTICIPANTS</label>
                     <input id="eventname" name="max_participants"
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="number">
+                        type="number" value="{{ old('max_participants') }}">
                         @error('max_participants')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
@@ -121,14 +118,14 @@
                     <label for="eventhost" class="text-[20px] leading-[25px]">FEE</label>
                     <input id="eventhost" name="fee"
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="number">
+                        type="number" value="{{ old('fee') }}">
                         @error('fee')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                 </div>
                 <div class="flex flex-col w-full">
                     <label for="eventname" class="text-[20px] leading-[25px]">DESCRIPTION</label>
-                    <input id="eventname" name="description" class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px]" name="description" type="text">
+                    <input id="eventname" name="description" class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px]" name="description" type="text" value="{{ old('description') }}">
                     @error('description')
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
@@ -161,7 +158,6 @@
                     </div>
                 </div>
 
-         
                 <div class="flex justify-end w-full">
                     <button type="submit" class="px-10 py-2.5 mt-4 text-2xl text-white bg-pink-500 rounded-full hover:bg-pink-600">Create</button>
                 </div>
