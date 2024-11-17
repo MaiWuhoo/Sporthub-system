@@ -20,8 +20,7 @@ Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'
 // games
 Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
 Route::get('/game/join', [GamesController::class, 'join'])->name('dashboard-game-join');
-// users
-Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
+
 
 
 // Authentication Routes (Guest only)
@@ -57,6 +56,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
         Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
+        // comunity profile
+        Route::get('/manager/profile', [UserController::class, 'profileManager'])->name('manager-profile');
+        Route::get('/manager/edit-password', [UserController::class, 'editPasswordManager'])->name('manager-edit-password');
     });
 
 
@@ -99,6 +101,10 @@ Route::middleware('auth')->group(function () {
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/dash', [HomeController::class, 'homeDash'])->name("homeDash");
+        // users
+        Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
+        Route::get('/user/myprofile', [UserController::class, 'myProfile'])->name('dashboard-user-myprofile');
+        Route::get('/user/edit-password', [UserController::class, 'editPassword'])->name('dashboard-user-edit-password');
     });
 
     // Routes accessible by all authenticated users

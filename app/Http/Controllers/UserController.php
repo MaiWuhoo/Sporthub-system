@@ -40,6 +40,32 @@ class UserController extends Controller
     {
         return view('dashboard/users/profile');
     }
+    public function myProfile()
+    {
+        return view('dashboard/users/myprofile');
+    }
+    public function editPassword()
+    {
+        return view('dashboard/users/edit-password');
+    }
+    public function profileManager()
+    {
+        $data = [
+            'title' => 'User',
+            'titlePage' => 'user',
+            'username' => 'Managers',
+        ];
+        return view('dashboard/manager/profile', $data);
+    }
+    public function editPasswordManager()
+    {
+        $data = [
+            'title' => 'User',
+            'titlePage' => 'user',
+            'username' => 'Managers',
+        ];
+        return view('dashboard/manager/edit-password', $data);
+    }
 
     public function verifyUser($user_id)
     {
@@ -54,13 +80,13 @@ class UserController extends Controller
         } else {
             return redirect()->back()->with('error', 'Unidentified Role');
         }
-        
+
         $data = [
             'title' => 'User',
             'titlePage' => 'user',
             'username' => 'Managers',
         ];
-        
+
         return view('dashboard.manager.verify-user', $data, compact('user', 'userDetail'));
     }
 
