@@ -19,10 +19,13 @@ return new class extends Migration
             $table->integer('max_participants')->default(0);
             $table->decimal('fee', 10, 2)->default(0.00);
             $table->string('sport_type', 100);
+            $table->string('address');
             $table->decimal('latitude', 9, 6)->nullable();
             $table->decimal('longitude', 9, 6)->nullable();
             $table->text('description')->nullable();
             $table->string('event_photo')->nullable();
+            $table->char('event_verify', 1)->default('N'); // ('V' untuk verify, 'N' untuk not verify, dan 'R' untuk rejected).
+            $table->boolean('is_delete')->default(false);
             $table->timestamps();
 
             $table->foreign('sport_organizer_id')->references('id')->on('sport_organizers')->onDelete('cascade');

@@ -2,7 +2,7 @@
 <div class="min-h-[100vh] flex flex-col border">
     {{-- Header --}}
     <x-home.header></x-home.header>
-    <div class="border flex-1 pt-[78px]">
+    <div class="flex-1 pt-[78px]">
         {{ $slot }}
     </div>
     {{-- Footer --}}

@@ -69,7 +69,7 @@
                     @error('company_logo')
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
-                    
+                    <p class="mt-3 text-sm text-darkblue">Already have an account? <a class="text-sm font-semibold text-blue-600 hover:underline" href="{{ route('sign-in') }}">Sign in</a></p>
                     <button class="w-full p-4 mt-20 mb-8 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105" type="submit">Create Account</button>
                 </div> 
             </form>

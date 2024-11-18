@@ -3,48 +3,68 @@
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\CommunityManager;
+use App\Models\SportOrganizer;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $data = [
-            'email' => 'sporthub2024@example.com',
-            'phone' => '+0 12345678',
-            'organizer_name' => 'sport-hub',
-            'gender' => 'unknown',
-            'date_birth' => '0000-00-00',
-            'role' => 'community_manager',
-            'avatar' => 'managers.jpg',
-            'cover_profile' => 'no found',
-            'password' => Hash::make('123'),
+        // User data array
+        $users = [
+            [
+                'email' => 'sporthub2024@example.com',
+                'password' => Hash::make('123'),
+                'role' => 'community_manager',
+                'avatar' => 'managers.jpg',
+                'cover_profile' => 'no found',
+                'verify' => 'V',
+                'extra_data' => [
+                    'phone' => '+0 12345678',
+                    'organizer_name' => 'sport-hub',
+                    'gender' => 'unknown',
+                    'date_birth' => '0000-00-00',
+                ],
+            ],
+            [
+                'email' => 'organizer2024@example.com',
+                'password' => Hash::make('123'),
+                'role' => 'sport_organizer',
+                'avatar' => 'organizer.jpg',
+                'cover_profile' => 'no found',
+                'verify' => 'V',
+                'extra_data' => [
+                    'company_name' => 'sport-hub',
+                    'company_phone' => '+0 12345678',
+                    'company_ssm' => '222222',
+                    'company_logo' => 'no-logo',
+                    'preferred_sport' => 'anything',
+                ],
+            ]
         ];
 
-        // Data untuk tabel users
-        $data_user = [
-            'email' => $data['email'],
-            'password' => $data['password'],
-            'role' => $data['role'],
-            'avatar' => $data['avatar'],
-            'cover_profile' => $data['cover_profile'],
-            'cover_profile' => $data['cover_profile'],
-            'verify' => 'V'
-        ];
+        // Loop through and create users with associated data
+        foreach ($users as $userData) {
+            // Create user
+            $user = User::create([
+                'email' => $userData['email'],
+                'password' => $userData['password'],
+                'role' => $userData['role'],
+                'avatar' => $userData['avatar'],
+                'cover_profile' => $userData['cover_profile'],
+                'verify' => $userData['verify'],
+            ]);
 
-        // Simpan data ke tabel users
-        $user = User::create($data_user);
+            // Add additional data to CommunityManager if the role is community_manager
+            if ($userData['role'] === 'community_manager') {
+                CommunityManager::create(array_merge(['user_id' => $user->id], $userData['extra_data']));
+            }
 
-        // Data untuk tabel community_managers
-        $data_community_manager = [
-            'user_id' => $user->id,  // Hubungkan dengan ID user
-            'phone' => $data['phone'],
-            'organizer_name' => $data['organizer_name'],
-            'gender' => $data['gender'],
-            'date_birth' => $data['date_birth'],
-        ];
-
-        // Simpan data ke tabel community_managers
-        CommunityManager::create($data_community_manager);
+            // Add additional data to SportOrganizer if the role is sport_organizer
+            if ($userData['role'] === 'sport_organizer') {
+                // Assuming there's a SportOrganizer model and table
+                SportOrganizer::create(array_merge(['user_id' => $user->id], $userData['extra_data']));
+            }
+        }
     }
 }

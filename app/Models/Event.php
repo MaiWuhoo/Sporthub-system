@@ -30,10 +30,13 @@ class Event extends Model
         'max_participants',
         'fee',
         'sport_type',
+        'address',
         'latitude',
         'longitude',
         'description',
         'event_photo',
+        'event_verify',
+        'is_delete',
     ];
 
     protected static function boot()
