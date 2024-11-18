@@ -12,36 +12,48 @@
             <div
                 class="h-full flex-row flex flex-wrap gap-[4.5%] xl:gap-[5%] justify-between lg:justify-start px-5 pt-10">
                 @foreach ($event_data as $event)
-                    <section id="event-{{ $event->id }}" class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
+                    <section id="event-{{ $event->id }}"
+                        class="border w-full md:w-[45%] lg:w-[30%] shadow h-[365px] mb-10 p-5 xl:p-7 bg-[#EAEAEA] rounded-md flex flex-col justify-between">
                         <!-- Soft Delete Button -->
-                        <button class="group text-['504C4C'] absolute mt-[-20px] ml-[-15px] xl:mt-[-25px] xl:ml-[-20px] text-[18px]" onclick="confirmDelete('{{ $event->id }}')"><i class="fa-solid fa-close text-md group-hover:text-red-700"></i></button>
-                        
+                        <button
+                            class="group text-['504C4C'] absolute mt-[-20px] ml-[-15px] xl:mt-[-25px] xl:ml-[-20px] text-[18px]"
+                            onclick="confirmDelete('{{ $event->id }}')"><i
+                                class="fa-solid fa-close text-md group-hover:text-red-700"></i></button>
+
                         <div class="mt-5 md:mt-0">
                             <h4 class="text-[20px] font-bold">{{ $event->sport_type }}</h4>
                             <p>{{ $event->event_name }}</p>
                         </div>
                         <div class="flex items-center gap-5">
-                            <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]" alt="icon-calender">
+                            <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]"
+                                alt="icon-calender">
                             <div>
                                 <p>{{ \Carbon\Carbon::parse($event->date_of_event)->format('d F Y') }}</p>
-                                <p>{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} - 
+                                <p>{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
                                     {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}
                                 </p>
                             </div>
                         </div>
                         <div class="flex items-center gap-5">
-                            <img src="{{ asset('assets/icons/Address.png') }}" class="w-[45px] h-[38px]" alt="icon-address">
+                            <img src="{{ asset('assets/icons/Address.png') }}" class="w-[45px] h-[38px]"
+                                alt="icon-address">
                             <div>
-                                <p>{{  $event->address }}</p>
+                                <p>{{ $event->address }}</p>
                             </div>
                         </div>
-                        <div class="flex justify-between">
-                            <a href="{{ route('dashboard-event-detail', ['id' => $event->id]) }}"
-                                class="h-[50px] shadow bg-[#070942] text-white flex items-center justify-center rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                                Game</a>
-                            <button class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                                Participants</button>
-                        </div>
+                        @if ($event->event_verify === 'V')
+                            <div class="flex justify-between">
+                                <a href="{{ route('dashboard-event-detail', ['id' => $event->id]) }}"
+                                    class="h-[50px] shadow bg-[#070942] text-white flex items-center justify-center rounded-md text-[12px] w-[110px] xl:w-[130px]">View
+                                    Game</a>
+                                <button
+                                    class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
+                                    Participants</button>
+                            </div>
+                        @else
+                            <p class="p-2 bg-yellow-300 text-yellow-600 shadow rounded-xl text-center">
+                                waiting for verification</p>
+                        @endif
                     </section>
                 @endforeach
 
