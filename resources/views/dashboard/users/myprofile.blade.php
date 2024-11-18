@@ -12,7 +12,7 @@
                 <div class="">
                     <h1>Avatar</h1>
                     <div
-                        class="mt-3 flex h-[155px] w-[14%] cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA]">
+                        class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%]">
                         <label class="mx-auto" for="avatar">
                             <div class="">
                                 <img src={{ asset('assets/icons/cameralogo.svg') }} class="mx-auto" alt="">
@@ -26,7 +26,7 @@
                 <div class="mb-10 mt-16">
                     <h1>Cover Image</h1>
                     <div
-                        class="mt-3 flex h-[242px] w-[44%] cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA]">
+                        class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[60%] lg:w-[44%]">
                         <label class="mx-auto" for="avatar">
                             <div class="">
                                 <img src={{ asset('assets/icons/cameralogo.svg') }} class="mx-auto" alt="">
