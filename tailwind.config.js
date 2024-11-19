@@ -16,6 +16,7 @@ export default {
                 acme: ["Acme", "sans-serif"], // Nama font
                 dmsans: ["DM Sans", "sans-serif"],
                 alatsi: ["Alatsi", "sans-serif"],
+                akshar: ["Akshar", "sans-serif"],
             },
             colors: {
                 darkblue: "#0a075f",
