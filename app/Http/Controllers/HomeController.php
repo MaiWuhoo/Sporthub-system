@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use App\Models\SportEnthusiast;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -12,10 +14,17 @@ class HomeController extends Controller
     {
         return view('home');
     }
+
     public function homeDash()
     {
-        return view('dashboard/home');
+        // Mengambil semua event
+        $events = Event::all();
+        // dd($events);
+        // Kirim data ke view
+        return view('dashboard.home', compact('events'));
     }
+
+    
 
     public function informationPage($id)
     {

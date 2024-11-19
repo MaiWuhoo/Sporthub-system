@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Providers\Traits\HasRoles;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -58,4 +59,10 @@ class Event extends Model
     {
         return $this->hasMany(EventParticipant::class, 'event_id', 'id');
     }
+
+    public function getFormattedDateAttribute()
+    {
+        return Carbon::parse($this->data_of_event)->format('F d, Y');
+    }
+
 }
