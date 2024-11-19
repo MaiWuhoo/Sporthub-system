@@ -58,30 +58,31 @@
 
 
 
-    <div
-        class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
+    <form action="{{ route('homeDash') }}" method="GET" class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
         <!-- Search Event -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="search-event">Search Event</label>
-            <input id="search-event" type="text" placeholder="Badminton"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" />
+            <input id="search-event" name="search_event" type="text" placeholder="Badminton"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('search_event') }}" />
         </div>
-
+    
         <!-- Place -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="place">Place</label>
-            <input id="place" type="text" placeholder="Kuala Lumpur"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" />
+            <input id="place" name="place" type="text" placeholder="Kuala Lumpur"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('place') }}" />
         </div>
-
+    
         <!-- Time -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="time">Time</label>
-            <input id="place" type="text" placeholder="Any Time"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" />
+            <input id="time" name="time" type="time" placeholder="Any Time"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('time') }}" />
         </div>
-
-    </div>
+    
+        <button type="submit" class="px-6 py-2 text-white bg-[#F5167E] rounded-lg active:scale-105">Search</button>
+    </form>
+    
 
     <div id="game"
         class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
@@ -105,7 +106,11 @@
     {{-- EVENT --}}
     <div class="grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 mx-auto font-dmsans md:grid-cols-3">
         <!-- Card 1 -->
-
+        @if(isset($message) && $message)
+            <div class="flex justify-center mt-4 font-semibold text-red-500">
+                {{ $message }}
+            </div>
+        @endif
 
         @foreach ($events as $event)
         @php
