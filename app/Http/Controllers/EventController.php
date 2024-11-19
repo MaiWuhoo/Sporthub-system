@@ -45,7 +45,7 @@ class EventController extends Controller
         //  Check if the event is unverified
         if ($event->event_verify === 'N') {
             // Redirect to the 'dash/event' route if the event is not verified
-            return redirect('dashboard-event')->with('error', 'Event is not verified.');
+            return redirect()->route('homeDash')->with('error', 'Event is not verified.');
         }
         return view('dashboard.events.detail', [
             'event' => $event,

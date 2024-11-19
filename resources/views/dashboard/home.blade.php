@@ -130,7 +130,7 @@
                     </div>
                 </div>
                 <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900 capitalize">{{ $event->event_name }}</h3>
+                    <a href="{{ route('dashboard-event-detail', ['id' => $event->id ]) }}" class="text-lg font-[700] text-gray-900 capitalize hover:underline">{{ $event->event_name }}</a>
                     <div class="text-black">
                         <div class="flex font-[400]">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}
