@@ -13,7 +13,7 @@ return new class extends Migration
             $table->uuid('sport_organizer_id');
             $table->string('event_host', 255);
             $table->string('event_name', 255);
-            $table->string('date_of_event')->nullable();
+            $table->date('date_of_event')->nullable();
             $table->time('start_time');
             $table->time('end_time');
             $table->integer('max_participants')->default(0);

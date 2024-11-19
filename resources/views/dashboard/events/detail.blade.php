@@ -48,11 +48,18 @@
                         <p class="w-[90%] font-dmsans text-[15px] font-[500] leading-10 mdd:w-[50%]">{{ $event->description }}</p>
                     </div>
                 </div>
+                @if (auth()->user()->isSportOrganizer())
                 <a href="{{ route('dashboard-event-edit', ['id' => $event->id]) }}">
                     <div class="mx-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full bg-[#4C4D8B] font-dmsans font-[400] text-white">
                         <button class="w-full p-4 text-[12px] sm:text-[16px]">EDIT EVENTS DETAILS</button>
                     </div>
-                </a>    
+                </a>
+                @endif
+                <a href="{{ route('game-join', ['eventId' => $event->id]) }}">
+                    <div class="ml-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full border border-slate-900 bg-[#F5167E] font-dmsans font-[400] text-white active:scale-105">
+                        <button class="w-full p-4 text-[12px] sm:text-[16px]">JOIN NOW</button>
+                    </div>
+                </a>
             </x-layout.box-temp>
         </section>
 

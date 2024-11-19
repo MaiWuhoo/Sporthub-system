@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use App\Models\SportEnthusiast;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -12,10 +14,48 @@ class HomeController extends Controller
     {
         return view('home');
     }
-    public function homeDash()
+
+    public function homeDash(Request $request)
     {
-        return view('dashboard/home');
+        // Menangkap parameter pencarian
+        $searchTerm = $request->input('search_event');
+        $place = $request->input('place');
+        $time = $request->input('time');
+
+        // Query dasar untuk event yang belum dimulai
+        $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
+
+        // Jika ada pencarian berdasarkan nama event
+        if ($searchTerm) {
+            $eventsQuery = $eventsQuery->where('event_name', 'like', '%' . $searchTerm . '%');
+        }
+
+        // Jika ada pencarian berdasarkan tempat
+        if ($place) {
+            $eventsQuery = $eventsQuery->where('address', 'like', '%' . $place . '%');
+        }
+
+        // Jika ada pencarian berdasarkan waktu
+        if ($time) {
+            $eventsQuery = $eventsQuery->where('start_time', 'like', '%' . $time . '%');
+        }
+
+        // Ambil hasil pencarian
+        $events = $eventsQuery->get();
+
+        // Cek jika tidak ada event yang ditemukan
+        $message = '';
+        if ($events->isEmpty()) {
+            $message = 'Event not found. Please try again with different search criteria.';
+        }
+
+        // Kirim data ke view
+        return view('dashboard.home', compact('events', 'message'));
     }
+
+
+
+    
 
     public function informationPage($id)
     {

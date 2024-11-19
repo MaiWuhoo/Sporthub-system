@@ -96,7 +96,7 @@ class UserController extends Controller
 
         if ($request->has('approve')) {
             $user->verify = 'V';
-            Alert::success('Success Title', 'Verification has been accepted');
+            Alert::success('Success', 'Verification has been accepted');
         } elseif ($request->has('reject')) {
             $user->verify = 'R';
             Alert::error('Rejected', 'Verification has been rejected');

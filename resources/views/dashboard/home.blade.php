@@ -1,3 +1,6 @@
+        @php
+            use Carbon\Carbon;
+        @endphp
 <x-home.layout>
     {{-- main content start --}}
     {{-- menu user after login --}}
@@ -5,11 +8,11 @@
     {{-- box wrapper for content --}}
     <div class="relative mx-auto -mt-5 h-[78vh] w-full">
         <!-- Background Images -->
-        <div class="relative mx-auto w-full">
+        <div class="relative w-full mx-auto">
             <img src="{{ asset('assets/img/bgjumbotron.png') }}"
                 class="absolute -z-10 mx-auto h-[80vh] w-full object-cover sm:h-[85vh] md:h-[85vh]" alt="">
         </div>
-        <div class="relative mx-auto w-full">
+        <div class="relative w-full mx-auto">
             <img src="{{ asset('assets/img/opacity80.png') }}"
                 class="absolute -z-10 mx-auto h-[80vh] w-full sm:h-[85vh] md:h-[85vh]" alt="">
         </div>
@@ -42,11 +45,11 @@
                             class="rounded-full border-2 border-white bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Create
                             Now</a>
                     @else
-                        <a href="{{ route('game') }}"
+                        <a href="#game"
                             class="rounded-full border-2 border-white bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Join
                             Now</a>
                     @endif
-                    <button class="rounded-full border-2 border-white px-8 py-3 text-white md:py-4">Learn More</button>
+                    <button class="px-8 py-3 text-white border-2 border-white rounded-full md:py-4">Learn More</button>
                 </div>
             </div>
 
@@ -55,33 +58,34 @@
 
 
 
-    <div
-        class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
+    <form action="{{ route('homeDash') }}" method="GET" class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
         <!-- Search Event -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="search-event">Search Event</label>
-            <input id="search-event" type="text" placeholder="Badminton"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" />
+            <input id="search-event" name="search_event" type="text" placeholder="Badminton"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('search_event') }}" />
         </div>
-
+    
         <!-- Place -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="place">Place</label>
-            <input id="place" type="text" placeholder="Kuala Lumpur"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" />
+            <input id="place" name="place" type="text" placeholder="Kuala Lumpur"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('place') }}" />
         </div>
-
+    
         <!-- Time -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="time">Time</label>
-            <input id="place" type="text" placeholder="Any Time"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" />
+            <input id="time" name="time" type="time" placeholder="Any Time"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('time') }}" />
         </div>
+    
+        <button type="submit" class="px-6 py-2 text-white bg-[#F5167E] rounded-lg active:scale-105">Search</button>
+    </form>
+    
 
-    </div>
-
-    <div
-        class="mx-auto mt-10 block max-w-5xl justify-center py-6 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
+    <div id="game"
+        class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
         <h1 class="text-center font-acme text-[20px] font-[400] sm:text-[25px] md:text-[29px] lg:text-[40px]">Upcoming
             Events</h1>
         <div
@@ -99,39 +103,53 @@
     </div>
 
 
-    <div class="mx-auto grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 font-dmsans md:grid-cols-3">
+    {{-- EVENT --}}
+    <div class="grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 mx-auto font-dmsans md:grid-cols-3">
         <!-- Card 1 -->
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
-            <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+        @if(isset($message) && $message)
+            <div class="flex justify-center mt-4 font-semibold text-red-500">
+                {{ $message }}
+            </div>
+        @endif
+
+        @foreach ($events as $event)
+        @php
+            // dd($event->data_of_event);
+            $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
+        @endphp
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+            <img src="{{ asset('storage/' . $event['event_photo'] ) }}" alt="Piala Suka Suki 2024"
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
-                    <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">APR</h1>
-                        <p class="text-3xl font-bold text-gray-900">14</p>
+                    <span class="text-xs text-blue-500 capitalize">{{ $event['sport_type'] }}</span>
+                    <div class="items-center mt-2 mb-4 text-center">
+                        <h1 class="text-sm font-bold text-indigo-600">{{ $date->format('F') }}</h1>
+                        <p class="text-3xl font-bold text-gray-900">{{ $date->day }}</p>
+                        <p class="text-sm font-bold text-indigo-600">{{ $date->year }}</p>
                     </div>
                 </div>
                 <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900">Piala Suka Suki 2024</h3>
+                    <a href="{{ route('dashboard-event-detail', ['id' => $event->id ]) }}" class="text-lg font-[700] text-gray-900 capitalize hover:underline">{{ $event->event_name }}</a>
                     <div class="text-black">
                         <div class="flex font-[400]">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}
                                 alt="">
                             <div class="">
-                                <h1 class="text-[12px]">Sunday</h1>
-                                <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
+                                <h1 class="text-[12px]">{{ $date->format('l') }}</h1>
+                                <p class="text-[10px]">{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
+                                    {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardlocation.png') }}
                                 alt="">
                             <div class="">
-                                <h1 class="text-[12px]">X Park Sunway Court</h1>
-                                <p class="text-[10px]"> Booked: Court 8, Court 6</p>
+                                <h1 class="text-[12px]">{{ $event->address }}</h1>
+                                <p class="place-name-{{ $loop->index }} text-[10px]"></p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">
@@ -144,236 +162,25 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
-            <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
-            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                <div class="font-[700]">
-                    <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">APR</h1>
-                        <p class="text-3xl font-bold text-gray-900">14</p>
-                    </div>
-                </div>
-                <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900">Piala Suka Suki 2024</h3>
-                    <div class="text-black">
-                        <div class="flex font-[400]">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardcalender.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Sunday</h1>
-                                <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardlocation.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">X Park Sunway Court</h1>
-                                <p class="text-[10px]"> Booked: Court 8, Court 6</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Game is on! 3 Joined</h1>
-                                <p class="text-[10px]"> Booking for another 2 players to join</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
-            <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
-            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                <div class="font-[700]">
-                    <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">APR</h1>
-                        <p class="text-3xl font-bold text-gray-900">14</p>
-                    </div>
-                </div>
-                <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900">Piala Suka Suki 2024</h3>
-                    <div class="text-black">
-                        <div class="flex font-[400]">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardcalender.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Sunday</h1>
-                                <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardlocation.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">X Park Sunway Court</h1>
-                                <p class="text-[10px]"> Booked: Court 8, Court 6</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Game is on! 3 Joined</h1>
-                                <p class="text-[10px]"> Booking for another 2 players to join</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
-            <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
-            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                <div class="font-[700]">
-                    <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">APR</h1>
-                        <p class="text-3xl font-bold text-gray-900">14</p>
-                    </div>
-                </div>
-                <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900">Piala Suka Suki 2024</h3>
-                    <div class="text-black">
-                        <div class="flex font-[400]">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardcalender.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Sunday</h1>
-                                <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardlocation.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">X Park Sunway Court</h1>
-                                <p class="text-[10px]"> Booked: Court 8, Court 6</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Game is on! 3 Joined</h1>
-                                <p class="text-[10px]"> Booking for another 2 players to join</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
-            <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
-            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                <div class="font-[700]">
-                    <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">APR</h1>
-                        <p class="text-3xl font-bold text-gray-900">14</p>
-                    </div>
-                </div>
-                <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900">Piala Suka Suki 2024</h3>
-                    <div class="text-black">
-                        <div class="flex font-[400]">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardcalender.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Sunday</h1>
-                                <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardlocation.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">X Park Sunway Court</h1>
-                                <p class="text-[10px]"> Booked: Court 8, Court 6</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Game is on! 3 Joined</h1>
-                                <p class="text-[10px]"> Booking for another 2 players to join</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
-            <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
-            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                <div class="font-[700]">
-                    <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">APR</h1>
-                        <p class="text-3xl font-bold text-gray-900">14</p>
-                    </div>
-                </div>
-                <div class="px-4">
-                    <h3 class="text-lg font-[700] text-gray-900">Piala Suka Suki 2024</h3>
-                    <div class="text-black">
-                        <div class="flex font-[400]">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardcalender.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Sunday</h1>
-                                <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain"
-                                src={{ asset('assets/img/cardlocation.png') }} alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">X Park Sunway Court</h1>
-                                <p class="text-[10px]"> Booked: Court 8, Court 6</p>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Game is on! 3 Joined</h1>
-                                <p class="text-[10px]"> Booking for another 2 players to join</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-
-
-
-
-
+        {{-- found address by coordinat with API  --}}
+        <script>
+            // Reverse geocoding untuk setiap event
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat={{ $event->latitude }}&lon={{ $event->longitude }}&format=json`)
+                .then(response => response.json())
+                .then(data => {
+                    document.querySelector('.place-name-{{ $loop->index }}').textContent = data.display_name || "address not found";
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.querySelector('.place-name-{{ $loop->index }}').textContent = "Error mendapatkan nama tempat";
+                });
+        </script>
+        @endforeach
     </div>
 
     <div class="mx-auto mb-12 mt-7 w-[50%] font-dmsans font-[700] smm:w-[35%] mdd:w-[22%] lgg:w-[19%] xll:w-[15%]">
         <button class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1]">Load
             More</button>
     </div>
-
-
-
 
 </x-home.layout>
