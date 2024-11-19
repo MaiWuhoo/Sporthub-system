@@ -49,9 +49,16 @@ class HomeController extends Controller
             $message = 'Event not found. Please try again with different search criteria.';
         }
 
+        // Menambahkan jumlah peserta ke setiap event
+        foreach ($events as $event) {
+            // Menghitung jumlah peserta yang sudah bergabung di event
+            $event->participants_count = $event->participants()->count();
+        }
+
         // Kirim data ke view
         return view('dashboard.home', compact('events', 'message'));
     }
+
 
 
 

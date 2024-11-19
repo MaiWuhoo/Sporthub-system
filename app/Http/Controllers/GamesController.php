@@ -19,19 +19,6 @@ class GamesController extends Controller
         return view('dashboard/games/success-join');
     }
 
-    public function join($eventId)
-    {
-        // Mengambil ID user yang sedang login
-        $userId = Auth::user()->id;
-    
-        // Mengambil data dari tabel sport_enthusiasts berdasarkan user_id
-        $enthusiast = SportEnthusiast::where('user_id', $userId)->first();
-    
-        // Pastikan data dikirim ke view
-        return view('dashboard.games.join', compact('enthusiast', 'eventId'));
-    }
-    
-
     public function joinGame($eventId)
     {
         $user = Auth::user();
@@ -56,7 +43,7 @@ class GamesController extends Controller
             'event_id' => $eventId, // Gunakan $id dari route
             'sport_enthusiast_id' => $enthusiast->id,
             'joined_at' => now(),
-            'status' => 'pending',
+            // 'status' => 'pending',
         ]);
 
         Alert::success('Success', 'Successfully joined the event!');

@@ -22,7 +22,7 @@ class EventParticipant extends Model
         'event_id',
         'sport_enthusiast_id',
         'joined_at',
-        'status',
+        // 'status',
     ];
 
     protected static function boot()

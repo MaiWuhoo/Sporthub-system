@@ -21,8 +21,8 @@
                                 class="fa-solid fa-close text-md group-hover:text-red-700"></i></button>
 
                         <div class="mt-5 md:mt-0">
-                            <h4 class="text-[20px] font-bold">{{ $event->sport_type }}</h4>
-                            <p>{{ $event->event_name }}</p>
+                            <h4 class="text-[20px] font-bold uppercase">{{ $event->sport_type }}</h4>
+                            <p class="capitalize">{{ $event->event_name }}</p>
                         </div>
                         <div class="flex items-center gap-5">
                             <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]"
