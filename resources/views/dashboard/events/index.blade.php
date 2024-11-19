@@ -46,12 +46,12 @@
                                 <a href="{{ route('dashboard-event-detail', ['id' => $event->id]) }}"
                                     class="h-[50px] shadow bg-[#070942] text-white flex items-center justify-center rounded-md text-[12px] w-[110px] xl:w-[130px]">View
                                     Game</a>
-                                <button
-                                    class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                                    Participants</button>
+                                <a href="{{ route('dashboard-event-participant', ['id' => $event->id]) }}"
+                                    class="h-[50px] shadow bg-[#070942] text-white rounded-md flex items-center justify-center text-[12px] w-[110px] xl:w-[130px]">View
+                                    Participants</a>
                             </div>
                         @else
-                            <p class="p-2 bg-yellow-300 text-yellow-600 shadow rounded-xl text-center">
+                            <p class="p-2 text-center text-yellow-600 bg-yellow-300 shadow rounded-xl">
                                 waiting for verification</p>
                         @endif
                     </section>

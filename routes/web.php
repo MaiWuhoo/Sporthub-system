@@ -81,7 +81,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/dash/event/edit/{id}', [EventController::class, 'updateEvent'])->name('dashboard-event-edit.post');
 
         // Participants Event
-        Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
+        Route::get('/dash/event/participant/{id}', [EventController::class, 'participants'])->name('dashboard-event-participant');
 
         // Check verify event
         Route::get('/dash/event/status', [EventController::class, 'checkEventVerificationStatus'])->name('check-event-status');
