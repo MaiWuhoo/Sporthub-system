@@ -156,6 +156,8 @@
                 </div>
             </div>
         </div>
+
+        {{-- found address by coordinat with API  --}}
         <script>
             // Reverse geocoding untuk setiap event
             fetch(`https://nominatim.openstreetmap.org/reverse?lat={{ $event->latitude }}&lon={{ $event->longitude }}&format=json`)

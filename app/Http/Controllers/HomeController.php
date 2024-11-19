@@ -17,8 +17,7 @@ class HomeController extends Controller
 
     public function homeDash()
     {
-        // Mengambil semua event
-        $events = Event::all();
+        $events = Event::where('date_of_event', '>', Carbon::now())->get();
         // dd($events);
         // Kirim data ke view
         return view('dashboard.home', compact('events'));
