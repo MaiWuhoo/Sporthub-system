@@ -117,7 +117,7 @@
             // dd($event->data_of_event);
             $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
         @endphp
-        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+        <a href="{{ route('dashboard-event-detail', ['id' => $event->id ]) }}" class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src="{{ asset('storage/' . $event['event_photo'] ) }}" alt="Piala Suka Suki 2024"
                 class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
@@ -130,7 +130,7 @@
                     </div>
                 </div>
                 <div class="px-4">
-                    <a href="{{ route('dashboard-event-detail', ['id' => $event->id ]) }}" class="text-lg font-[700] text-gray-900 capitalize hover:underline">{{ $event->event_name }}</a>
+                    <h2 class="text-lg font-[700] text-gray-900 capitalize hover:underline">{{ $event->event_name }}</h2>
                     <div class="text-black">
                         <div class="flex font-[400]">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}
@@ -152,16 +152,15 @@
                         <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">Game is on! 3 Joined</h1>
-                                <p class="text-[10px]"> Booking for another 2 players to join</p>
-                            </div>
+                                <div class="">
+                                    <h1 class="text-[12px]">Game is on! {{ $event->participants_count }} Joined</h1>
+                                    <p class="text-[10px]">Booking for another {{ $event->max_participants - $event->participants_count }} players to join</p>
+                                </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-
+        </a>
         {{-- found address by coordinat with API  --}}
         <script>
             // Reverse geocoding untuk setiap event
@@ -179,7 +178,7 @@
     </div>
 
     <div class="mx-auto mb-12 mt-7 w-[50%] font-dmsans font-[700] smm:w-[35%] mdd:w-[22%] lgg:w-[19%] xll:w-[15%]">
-        <button class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1]">Load
+        <button class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1] hover:text-white hover:bg-[#3D37F1]">Load
             More</button>
     </div>
 

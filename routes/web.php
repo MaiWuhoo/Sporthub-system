@@ -103,7 +103,7 @@ Route::middleware('auth')->group(function () {
 
         // games
         Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
-        Route::get('/game/join/{eventId}', [GamesController::class, 'join'])->name('game-join');
+        // Route::get('/game/join/{eventId}', [GamesController::class, 'join'])->name('game-join');
         Route::post('/game/join/participant/{eventId}', [GamesController::class, 'joinGame'])->name('join-game.post');
 
         // Success page join game

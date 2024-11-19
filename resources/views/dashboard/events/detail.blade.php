@@ -55,11 +55,14 @@
                     </div>
                 </a>
                 @endif
-                <a href="{{ route('game-join', ['eventId' => $event->id]) }}">
+                @if (auth()->user()->isSportEnthusiast())
+                <form action="{{ route('join-game.post', ['eventId' => $event->id]) }}" method="POST">
+                    @csrf
                     <div class="ml-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full border border-slate-900 bg-[#F5167E] font-dmsans font-[400] text-white active:scale-105">
                         <button class="w-full p-4 text-[12px] sm:text-[16px]">JOIN NOW</button>
                     </div>
-                </a>
+                </form>
+                @endif
             </x-layout.box-temp>
         </section>
 
