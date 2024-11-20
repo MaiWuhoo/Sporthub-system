@@ -169,7 +169,7 @@ class AuthController extends Controller
 
         // Handle logo file upload
         if ($request->hasFile('company_logo')) {
-            $data['company_logo'] = $request->file('company_logo')->store('logos', 'public');
+            $data['company_logo'] = $request->file('company_logo')->store('company_logo', 'public');
         }
 
         // Proses registrasi

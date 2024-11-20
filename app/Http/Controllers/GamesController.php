@@ -12,8 +12,25 @@ class GamesController extends Controller
 {
     public function index()
     {
-        return view('dashboard/games/index');
+        $user = Auth::user();
+    
+        // Cari sport_enthusiast berdasarkan user_id
+        $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+    
+        if (!$enthusiast) {
+            abort(404, 'Sport Enthusiast not found');
+        }
+    
+        // Ambil event-event yang diikuti user ini
+        $games = EventParticipant::where('sport_enthusiast_id', $enthusiast->id)
+            ->with('event') // Load relasi event
+            ->get();
+    
+        return view('dashboard.games.index', [
+            'games' => $games,
+        ]);
     }
+    
     public function successJoin()
     {
         return view('dashboard/games/success-join');
