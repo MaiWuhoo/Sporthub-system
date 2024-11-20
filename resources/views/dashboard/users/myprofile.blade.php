@@ -5,99 +5,202 @@
     <x-layout.menu-user />
 
     {{-- box wrapper for content --}}
-    <section class="container mx-auto">
-        <x-layout.box-temp title="MY PROFILE">
-            {{-- content box temp --}}
-            <div class="mx-auto w-[98%] font-alatsi text-[15px] font-[400] leading-[20px]">
-                <div class="">
-                    <h1>Avatar</h1>
-                    <div
-                        class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%]">
-                        <label class="mx-auto" for="avatar">
-                            <div class="">
-                                <img src={{ asset('assets/icons/cameralogo.svg') }} class="mx-auto" alt="">
-                                <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
-                                    UPLOAD</p>
-                            </div>
-                        </label>
+    @if (auth()->user()->isSportEnthusiast())
+        <form action="{{ route('save-profile-enthusiast', ['id' => $enthusiast->user->id ] ) }}" method="POST" enctype="multipart/form-data"> 
+    @elseif (auth()->user()->isSportOrganizer())
+        <form action="{{ route('save-profile-organizer', ['id' => $organizer->user->id ] ) }}" method="POST" enctype="multipart/form-data"> 
+    @endif
+    @csrf
+        <section class="container mx-auto">
+            <x-layout.box-temp title="MY PROFILE">
+                {{-- content box temp --}}
+                <div class="mx-auto w-[98%] font-alatsi text-[15px] font-[400] leading-[20px]">
+                    <div class="">
+                        <h1>Avatar</h1>
+                        <div
+                            class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%]">
+                            <label class="mx-auto" for="avatar">
+                                <div class="">
+                                    <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}" class="mx-auto" alt="photo profile">
+                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
+                                        UPLOAD</p>
+                                </div>
+                            </label>
+                        </div>
+                        <input id="avatar" type="file" class="hidden" name="avatar">
+                        @error('avatar')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
                     </div>
-                    <input id="avatar" type="file" class="hidden">
+                    <div class="mb-10 mt-16">
+                        <h1>Cover Image</h1>
+                        <div
+                            class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[60%] lg:w-[44%]">
+                            <label class="mx-auto" for="cover_profile">
+                                <div class="">
+                                    <img src={{ asset('storage/' . ($enthusiast->user->cover_profile ?? $organizer->user->cover_profile ?? 'default-avatar.png') ) }} class="mx-auto" alt="Cover">
+                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
+                                        UPLOAD</p>
+                                </div>
+                            </label>
+                        </div>
+                        <input id="cover_profile" type="file" class="hidden" name="cover_profile">
+                        @error('cover_profile')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+                    </div>
                 </div>
-                <div class="mb-10 mt-16">
-                    <h1>Cover Image</h1>
-                    <div
-                        class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[60%] lg:w-[44%]">
-                        <label class="mx-auto" for="avatar">
-                            <div class="">
-                                <img src={{ asset('assets/icons/cameralogo.svg') }} class="mx-auto" alt="">
-                                <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
-                                    UPLOAD</p>
-                            </div>
-                        </label>
+            </x-layout.box-temp>
+        </section>
+
+        <div class="mx-autojustify-between mx-auto mb-10 mt-32 block w-[91%] gap-8 p-[1px] font-alatsi lg:flex lg:gap-16">
+            <div class="mb-5 w-full shadow-xl lg:mb-16 lg:w-1/2">
+                <div class="mb w-full border-[1px] p-5">
+                    <h1>Profile</h1>
+                </div>
+                <hr class="w-full bg-black">
+                <div class="mb-12 p-5 lg:mb-36">
+
+                    <div class="w-full">
+                        <label for="fullname" class="text-[15px] font-[400]">Name</label>
+                        <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
+                            name="fullname" id="fullname" value="{{ ($enthusiast->fullname ?? $organizer->company_name) }}">
                     </div>
-                    <input id="avatar" type="file" class="hidden">
+                    @error('fullname')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
+
+                    <div class="mt-10 w-full">
+                        <label for="email" class="text-[15px] font-[400]">Email</label>
+                        <input type="email" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
+                            placeholder="Enter Your Email" name="email" id="email" value="{{ ($enthusiast->user->email ?? $organizer->user->email) }}">
+                    </div>
+                    @error('email')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
+
+                    <div class="mt-10 w-full">
+                        <label for="phone" class="text-[15px] font-[400]">Phone Number</label>
+                        <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
+                            name="phone" id="phone" value="{{ ($enthusiast->phone ?? $organizer->company_phone) }}">
+                    </div>
+                    @error('phone')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
+                        
+                    @if ($enthusiast)
+                        <div class="mt-10 w-full">
+                            <label for="address" class="text-[15px] font-[400]">Adress</label>
+                            <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" 
+                                name="address" id="address" value="{{ $enthusiast->address }}">
+                        </div>
+                        @error('address')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+
+                        <div class="mt-10 w-full">
+                            <label for="" class="text-[15px] font-[400]">Gender</label>
+                            <select name="gender" id="gender" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
+                                <option class="text-white bg-blue-600" value="">Select Gender</option>
+                                <option class="capitalize" value="male" {{ $enthusiast->gender === 'male' ? 'selected' : '' }}>male</option>
+                                <option class="capitalize" value="female" {{ $enthusiast->gender === 'female' ? 'selected' : '' }}>female</option>
+                            </select>
+                        </div>
+                        @error('gender')
+                        <x-error-validation>{{ $message }}</x-error-validation>
+                        @enderror
+
+                        <h2 class="mt-10 text-[15px] font-[400]">Date Birthday</h2>
+                        <div class="grid grid-cols-3 justify-start gap-x-5">
+                            <div class="w-full">
+                                <select name="day" id="gender" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
+                                    <option class="text-white bg-blue-600" value="">Select Day</option>
+                                    @for ($i = 1; $i <= 31; $i++)
+                                    <option value="{{ str_pad($i, 2, '0', STR_PAD_LEFT) }}" 
+                                        {{ old('day', $enthusiast->day) == str_pad($i, 2, '0', STR_PAD_LEFT) ? 'selected' : '' }}>
+                                        {{ $i }}
+                                    </option>
+                                @endfor
+                                </select>
+                                @error('day')
+                                <x-error-validation>{{ $message }}</x-error-validation>
+                                @enderror
+                            </div>
+                            <div class="w-full">
+                                <select name="month" id="gender" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
+                                    <option class="text-white bg-blue-600" value="">Select Month</option>
+                                    @foreach (['01' => 'January', '02' => 'February', '03' => 'March', '04' => 'April', '05' => 'May', '06' => 'June', '07' => 'July', '08' => 'August', '09' => 'September', '10' => 'October', '11' => 'November', '12' => 'December'] as $monthNum => $monthName)
+                                    <option value="{{ $monthNum }}" 
+                                        {{ old('month', $enthusiast->month) == $monthNum ? 'selected' : '' }}>
+                                        {{ $monthName }}
+                                    </option>
+                                @endforeach
+                                </select>
+                                @error('month')
+                                <x-error-validation>{{ $message }}</x-error-validation>
+                                @enderror
+                            </div>
+                            <div class="w-full">
+                                <select name="year" id="gender" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
+                                    <option class="text-white bg-blue-600" value="">Select Year</option>
+                                    @php
+                                    $startYear = 1970;  // Tahun mulai
+                                    $currentYear = date('Y');  // Tahun sekarang
+                                @endphp
+                                
+                                @for ($year = $startYear; $year <= $currentYear; $year++)
+                                    <option value="{{ $year }}" 
+                                        {{ old('year', $enthusiast->year) == $year ? 'selected' : '' }}>
+                                        {{ $year }}
+                                    </option>
+                                @endfor
+                                
+                                </select>
+                                @error('year')
+                                <x-error-validation>{{ $message }}</x-error-validation>
+                                @enderror
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
 
-
-
-        </x-layout.box-temp>
-    </section>
-
-    <div class="mx-autojustify-between mx-auto mb-10 mt-32 block w-[91%] gap-8 p-[1px] font-alatsi lg:flex lg:gap-16">
-        <div class="mb-5 w-full shadow-xl lg:mb-16 lg:w-1/2">
-            <div class="mb w-full border-[1px] p-5">
-                <h1>Profile</h1>
-            </div>
-            <hr class="w-full bg-black">
-            <div class="mb-12 p-5 lg:mb-36">
-                <div class="w-full">
-                    <label for="" class="text-[15px] font-[400]">Name</label>
-                    <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" placeholder=""
-                        name="" id="">
+            <div class="mb-16 w-full shadow-xl lg:w-1/2">
+                <div class="mb w-full border-[1px] p-5">
+                    <h1>Profile</h1>
                 </div>
-                <div class="mt-10 w-full">
-                    <label for="" class="text-[15px] font-[400]">Email</label>
-                    <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
-                        placeholder="Enter Your Email" name="" id="">
-                </div>
-                <div class="mt-10 w-full">
-                    <label for="" class="text-[15px] font-[400]">Phone Number</label>
-                    <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
-                        placeholder="+601-23456789" name="" id="">
-                </div>
-                <div class="mb-36 mt-10 w-full">
-                    <label for="" class="text-[15px] font-[400]">Buisness Adress</label>
-                    <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" placeholder=""
-                        name="" id="">
+                <hr class="w-full bg-black">
+                <div class="mb-16 p-5">
+                    <div class="mb-28 w-full">
+                        <label for="" class="text-[15px] font-[400]">Preffered Sports</label>
+                        <select name="preferred_sport" id="preferred_sport" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
+                            <option class="text-white bg-blue-600" value="">Select Preffered Sports</option>
+                            <option class="capitalize" value="basketball" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'basketball' ? 'selected' : '' }}>basketball</option>
+                            <option class="capitalize" value="football" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'football' ? 'selected' : '' }}>football</option>
+                            <option class="capitalize" value="tennis" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'tennis' ? 'selected' : '' }}>tennis</option>
+                            <option class="capitalize" value="badminton" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'badminton' ? 'selected' : '' }}>badminton</option>
+                            <option class="capitalize" value="martial arts" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'martial_arts' ? 'selected' : '' }}>martial arts</option>
+                            <option class="capitalize" value="squash" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'squash' ? 'selected' : '' }}>squash</option>
+                            <option class="capitalize" value="futsal" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'futsal' ? 'selected' : '' }}>futsal</option>
+                            <option class="capitalize" value="rugby" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'rugby' ? 'selected' : '' }}>rugby</option>
+                            <option class="capitalize" value="baseball" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'baseball' ? 'selected' : '' }}>baseball</option>
+                            <option class="capitalize" value="volleyball" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'volleyball' ? 'selected' : '' }}>volleyball</option>
+                            <option class="capitalize" value="swimming" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'swimming' ? 'selected' : '' }}>swimming</option>
+                            <option class="capitalize" value="running" {{ ($enthusiast->preferred_sport ?? $organizer->preferred_sport) == 'running' ? 'selected' : '' }}>running</option>
+                        </select>
+                    </div>
+                    @error('preferred_sport')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                 </div>
             </div>
         </div>
 
-        <div class="mb-16 w-full shadow-xl lg:w-1/2">
-            <div class="mb w-full border-[1px] p-5">
-                <h1>Profile</h1>
-            </div>
-            <hr class="w-full bg-black">
-            <div class="mb-16 p-5">
-                <div class="mb-28 w-full">
-                    <label for="" class="text-[15px] font-[400]">Preffered Sports</label>
-                    <select name="" id="" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
-                        <option value="">Select Preffered Sport</option>
-                    </select>
-                </div>
-
-            </div>
+        <div
+            class="mx-auto mb-44 mt-5 w-full rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%]">
+            <button type="submit">Save Profile</button>
         </div>
-
-
-    </div>
-
-    <div
-        class="mx-auto mb-44 mt-5 w-full rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%]">
-        <button>Save Profile</button>
-    </div>
-
+    </form>
 
 
 </x-home.layout>

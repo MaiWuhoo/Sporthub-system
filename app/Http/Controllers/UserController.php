@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\SportEnthusiast;
 use App\Models\SportOrganizer;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
@@ -38,16 +41,84 @@ class UserController extends Controller
 
     public function profile()
     {
-        return view('dashboard/users/profile');
+        $user = Auth::user();
+        $organizer = null;
+        $enthusiast = null;
+
+        if($user->role === 'sport_organizer'){
+            $organizer = sportOrganizer::where('user_id', $user->id)->first();
+        }elseif($user->role === 'sport_enthusiast'){
+            $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+        }
+        return view('dashboard/users/profile', [
+            'organizer' => $organizer,
+            'enthusiast' => $enthusiast,
+        ]);
     }
+
     public function myProfile()
     {
-        return view('dashboard/users/myprofile');
+        $user = Auth::user();
+        $organizer = null;
+        $enthusiast = null;
+
+        if($user->role === 'sport_organizer'){
+            $organizer = sportOrganizer::where('user_id', $user->id)->first();
+        }elseif($user->role === 'sport_enthusiast'){
+            $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+            $date = Carbon::createFromFormat('Y-m-d', $enthusiast->date_birth);
+            $enthusiast->year = $date->format('Y');
+            $enthusiast->month = $date->format('m');
+            $enthusiast->day = $date->format('d');
+        }
+        return view('dashboard.users.myprofile', [
+            'organizer' => $organizer,
+            'enthusiast' => $enthusiast,
+        ]);
     }
+
     public function editPassword()
     {
-        return view('dashboard/users/edit-password');
+        $user = Auth::user();
+        $organizer = null;
+        $enthusiast = null;
+
+        if($user->role === 'sport_organizer'){
+            $organizer = sportOrganizer::where('user_id', $user->id)->first();
+        }elseif($user->role === 'sport_enthusiast'){
+            $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+        }
+        return view('dashboard.users.edit-password', [
+            'enthusiast' => $enthusiast,
+            'organizer' => $organizer,
+        ]);
     }
+
+    public function updatePassword(Request $request, $id)
+    {
+        // Validasi input
+        $request->validate([
+            'password' => 'required|string|min:8|confirmed', // Konfirmasi password
+        ]);
+
+        // Ambil user berdasarkan ID
+        $user = User::findOrFail($id);
+
+        // Cek apakah password baru sama dengan password lama
+        if (Hash::check($request->password, $user->password)) {
+            return redirect()->back()->withErrors(['password' => 'Password baru tidak boleh sama dengan password lama.']);
+        }
+
+        // Hash dan simpan password baru
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        // Redirect atau beri response setelah pembaruan
+        Alert::success('success', 'Password updated successfully!');
+        return redirect()->route('dashboard-user-profile');
+    }
+
+
     public function profileManager()
     {
         $data = [
@@ -57,6 +128,127 @@ class UserController extends Controller
         ];
         return view('dashboard/manager/profile', $data);
     }
+
+    public function saveProfileOrganizer(Request $request, $id)
+    {
+        // dd($request->all());
+        // Validasi data
+        $request->validate([
+            'fullname' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|nullable|string|max:15',
+            'preferred_sport' => 'required|nullable|string',
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
+        ]);
+
+        // Ambil data user berdasarkan ID
+        $user = User::findOrFail($id);
+
+        // Menyimpan email
+        $user->email = $request->email;
+        // dd('tes');
+        // Cek apakah ada file avatar yang diupload
+        if ($request->hasFile('avatar')) {
+            // Jika ada, simpan gambar baru
+            $user->avatar = $request->file('avatar')->store('avatars', 'public');
+        } else {
+            // Jika tidak ada file avatar, gunakan gambar lama
+            $user->avatar = $user->avatar ?? null;
+        }
+
+        // Cek apakah ada file cover_profile yang diupload
+        if ($request->hasFile('cover_profile')) {
+            // Jika ada, simpan gambar baru
+            $user->cover_profile = $request->file('cover_profile')->store('cover_profiles', 'public');
+        } else {
+            // Jika tidak ada file cover_profile, gunakan cover lama
+            $user->cover_profile = $user->cover_profile ?? null;
+        }
+
+        // Simpan perubahan pada tabel users
+        $user->save();
+
+        // Update atau buat entri baru pada tabel sport_enthusiasts
+        SportOrganizer::updateOrCreate(
+            ['user_id' => $id],
+            [
+                'company_name' => $request->fullname,
+                'preferred_sport' => $request->preferred_sport,
+                'company_phone' => $request->phone, // pastikan phone juga diupdate
+            ]
+        );
+
+        // Redirect atau beri response setelah pembaruan
+        Alert::success('success', 'Profile updated successfully!');
+        return redirect()->route('dashboard-user-profile');
+    }
+
+    public function saveProfileEnthusiast(Request $request, $id)
+    {
+        // dd($request->all());
+        // Validasi data
+        $request->validate([
+            'fullname' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|nullable|string|max:15',
+            'address' => 'required|nullable|string|max:255',
+            'gender' => 'required|in:male,female',
+            'day' => 'required|numeric|between:1,31',
+            'month' => 'required|numeric|between:1,12',
+            'year' => 'required|numeric|between:1970,' . date('Y'),
+            'preferred_sport' => 'required|nullable|string',
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
+        ]);
+
+        $date_birth = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
+
+        // Ambil data user berdasarkan ID
+        $user = User::findOrFail($id);
+
+        // Menyimpan email
+        $user->email = $request->email;
+        // dd('tes');
+        // Cek apakah ada file avatar yang diupload
+        if ($request->hasFile('avatar')) {
+            // Jika ada, simpan gambar baru
+            $user->avatar = $request->file('avatar')->store('avatars', 'public');
+        } else {
+            // Jika tidak ada file avatar, gunakan gambar lama
+            $user->avatar = $user->avatar ?? null;
+        }
+
+        // Cek apakah ada file cover_profile yang diupload
+        if ($request->hasFile('cover_profile')) {
+            // Jika ada, simpan gambar baru
+            $user->cover_profile = $request->file('cover_profile')->store('cover_profiles', 'public');
+        } else {
+            // Jika tidak ada file cover_profile, gunakan cover lama
+            $user->cover_profile = $user->cover_profile ?? null;
+        }
+
+        // Simpan perubahan pada tabel users
+        $user->save();
+
+        // Update atau buat entri baru pada tabel sport_enthusiasts
+        SportEnthusiast::updateOrCreate(
+            ['user_id' => $id],
+            [
+                'fullname' => $request->fullname,
+                'preferred_sport' => $request->preferred_sport,
+                'address' => $request->address,
+                'date_birth' => $date_birth,
+                'gender' => $request->gender,
+                'phone' => $request->phone, // pastikan phone juga diupdate
+            ]
+        );
+
+        // Redirect atau beri response setelah pembaruan
+        Alert::success('success', 'Profile updated successfully!');
+        return redirect()->route('dashboard-user-profile');
+    }
+
     public function editPasswordManager()
     {
         $data = [

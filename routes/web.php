@@ -97,6 +97,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
         Route::get('/user/myprofile', [UserController::class, 'myProfile'])->name('dashboard-user-myprofile');
         Route::get('/user/edit-password', [UserController::class, 'editPassword'])->name('dashboard-user-edit-password');
+        Route::post('/user/edit-password/{id}', [UserController::class, 'updatePassword'])->name('update-password');
+
+        Route::post('/user/save-profile-enthusiast/{id}', [UserController::class, 'saveProfileEnthusiast'])->name('save-profile-enthusiast');
+
+        Route::post('/user/save-profile/{id}', [UserController::class, 'saveProfileOrganizer'])->name('save-profile-organizer');
 
         // View detail Event 
         Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
