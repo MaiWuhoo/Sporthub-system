@@ -105,7 +105,7 @@
 
 
     {{-- EVENT --}}
-    <div class="grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 mx-auto font-dmsans md:grid-cols-3">
+    <div id="event-container" class="grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 mx-auto font-dmsans md:grid-cols-3">
         <!-- Card 1 -->
         @if(isset($message) && $message)
             <div class="flex justify-center mt-4 font-semibold text-red-500">
@@ -114,75 +114,148 @@
         @endif
 
         @foreach ($events as $event)
-        @php
-            // dd($event->data_of_event);
-            $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
-        @endphp
-        <a 
-        href="{{ auth()->user()->role === 'sport_organizer' ? '#' : route('dashboard-event-detail', ['id' => $event->id]) }}" 
-        class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
-            <img src="{{ asset('storage/' . $event['event_photo'] ) }}" alt="Piala Suka Suki 2024"
-                class="object-cover w-full h-48 rounded-lg">
-            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                <div class="font-[700]">
-                    <span class="text-xs text-blue-500 capitalize">{{ $event['sport_type'] }}</span>
-                    <div class="items-center mt-2 mb-4 text-center">
-                        <h1 class="text-sm font-bold text-indigo-600">{{ $date->format('F') }}</h1>
-                        <p class="text-3xl font-bold text-gray-900">{{ $date->day }}</p>
-                        <p class="text-sm font-bold text-indigo-600">{{ $date->year }}</p>
+            @php
+                // dd($event->data_of_event);
+                $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
+            @endphp
+            <a href="{{ auth()->user()->role === 'sport_organizer' ? '#' : route('dashboard-event-detail', ['id' => $event->id]) }}" 
+            class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+                <img src="{{ asset('storage/' . $event['event_photo'] ) }}" alt="Piala Suka Suki 2024"
+                    class="object-cover w-full h-48 rounded-lg">
+                <div class="flex justify-between px-8 md:px-0 lg:p-2">
+                    <div class="font-[700]">
+                        <span class="text-xs text-blue-500 capitalize">{{ $event['sport_type'] }}</span>
+                        <div class="items-center mt-2 mb-4 text-center">
+                            <h1 class="text-sm font-bold text-indigo-600">{{ $date->format('F') }}</h1>
+                            <p class="text-3xl font-bold text-gray-900">{{ $date->day }}</p>
+                            <p class="text-sm font-bold text-indigo-600">{{ $date->year }}</p>
+                        </div>
                     </div>
-                </div>
-                <div class="px-4">
-                    <h2 class="text-lg font-[700] text-gray-900 capitalize">{{ $event->event_name }}</h2>
-                    <div class="text-black">
-                        <div class="flex font-[400]">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">{{ $date->format('l') }}</h1>
-                                <p class="text-[10px]">{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
-                                    {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}</p>
-                            </div>
-                        </div>
-                        <div class="flex mt-4">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardlocation.png') }}
-                                alt="">
-                            <div class="">
-                                <h1 class="text-[12px]">{{ $event->address }}</h1>
-                                <p class="place-name-{{ $loop->index }} text-[10px]"></p>
-                            </div>
-                        </div>
-                        <div class="flex mt-4">
-                            <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
-                                alt="">
+                    <div class="px-4">
+                        <h2 class="text-lg font-[700] text-gray-900 capitalize">{{ $event->event_name }}</h2>
+                        <div class="text-black">
+                            <div class="flex font-[400]">
+                                <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}
+                                    alt="">
                                 <div class="">
-                                    <h1 class="text-[12px]">Game is on! {{ $event->participants_count }} Joined</h1>
-                                    <p class="text-[10px]">Booking for another {{ $event->max_participants - $event->participants_count }} players to join</p>
+                                    <h1 class="text-[12px]">{{ $date->format('l') }}</h1>
+                                    <p class="text-[10px]">{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
+                                        {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}</p>
                                 </div>
+                            </div>
+                            <div class="flex mt-4">
+                                <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardlocation.png') }}
+                                    alt="">
+                                <div class="">
+                                    <h1 class="text-[12px]">{{ $event->address }}</h1>
+                                    <p class="place-name-{{ $loop->index }} text-[10px]"></p>
+                                </div>
+                            </div>
+                            <div class="flex mt-4">
+                                <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
+                                    alt="">
+                                    <div class="">
+                                        <h1 class="text-[12px]">Game is on! {{ $event->participants_count }} Joined</h1>
+                                        <p class="text-[10px]">Booking for another {{ $event->max_participants - $event->participants_count }} players to join</p>
+                                    </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </a>
-        {{-- found address by coordinat with API  --}}
-        <script>
-            // Reverse geocoding untuk setiap event
-            fetch(`https://nominatim.openstreetmap.org/reverse?lat={{ $event->latitude }}&lon={{ $event->longitude }}&format=json`)
-                .then(response => response.json())
-                .then(data => {
-                    document.querySelector('.place-name-{{ $loop->index }}').textContent = data.display_name || "address not found";
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    document.querySelector('.place-name-{{ $loop->index }}').textContent = "Error mendapatkan nama tempat";
-                });
-        </script>
+            </a>
+            {{-- found address by coordinat with API  --}}
+            <script>
+                // Reverse geocoding untuk setiap event
+                fetch(`https://nominatim.openstreetmap.org/reverse?lat={{ $event->latitude }}&lon={{ $event->longitude }}&format=json`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.querySelector('.place-name-{{ $loop->index }}').textContent = data.display_name || "address not found";
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        document.querySelector('.place-name-{{ $loop->index }}').textContent = "Error mendapatkan nama tempat";
+                    });
+            </script>
         @endforeach
     </div>
 
+    <div id="loading-indicator" class="hidden mt-4 text-center">
+        <p class="text-gray-500">Loading...</p>
+    </div>
+    
     <div class="mx-auto mb-12 mt-7 w-[50%] font-dmsans font-[700] smm:w-[35%] mdd:w-[22%] lgg:w-[19%] xll:w-[15%]">
-        <button class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1] hover:text-white hover:bg-[#3D37F1]">Load
+        <button id="load-more-btn" data-offset="3" 
+        class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1] hover:text-white hover:bg-[#3D37F1]">Load
             More</button>
     </div>
 
+    <script>
+        document.getElementById('load-more-btn').addEventListener('click', function () {
+            const btn = this;
+            const offset = parseInt(btn.dataset.offset, 10); // Ambil offset dari atribut tombol
+            const limit = 3; // Jumlah event yang ingin di-load setiap klik
+            const loadingIndicator = document.getElementById('loading-indicator');
+
+            // Tampilkan loading indicator
+            loadingIndicator.classList.remove('hidden');
+            btn.disabled = true; // Nonaktifkan tombol selama proses
+
+            // Kirim permintaan AJAX
+            fetch(`/dash?offset=${offset}&limit=${limit}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const eventContainer = document.getElementById('event-container');
+                    const events = data.events;
+
+                    if (events.length > 0) {
+                        // Tambahkan event baru ke container
+                        events.forEach(event => {
+                            const eventCard = `
+                                <a href="#" class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+                                    <img src="/storage/${event.event_photo}" alt="${event.event_name}"
+                                        class="object-cover w-full h-48 rounded-lg">
+                                    <div class="flex justify-between px-8 md:px-0 lg:p-2">
+                                        <div class="font-[700]">
+                                            <span class="text-xs text-blue-500 capitalize">${event.sport_type}</span>
+                                            <div class="items-center mt-2 mb-4 text-center">
+                                                <h1 class="text-sm font-bold text-indigo-600">${new Date(event.date_of_event).toLocaleString('default', { month: 'long' })}</h1>
+                                                <p class="text-3xl font-bold text-gray-900">${new Date(event.date_of_event).getDate()}</p>
+                                                <p class="text-sm font-bold text-indigo-600">${new Date(event.date_of_event).getFullYear()}</p>
+                                            </div>
+                                        </div>
+                                        <div class="px-4">
+                                            <h2 class="text-lg font-[700] text-gray-900 capitalize">${event.event_name}</h2>
+                                            <div class="text-black">
+                                                <div class="flex font-[400]">
+                                                    <p class="text-[12px]">${event.participants_count} Joined</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            `;
+                            eventContainer.innerHTML += eventCard;
+                        });
+
+                        // Perbarui offset untuk klik berikutnya
+                        btn.dataset.offset = offset + limit;
+                    } else {
+                        // Sembunyikan tombol jika tidak ada lagi event
+                        btn.style.display = 'none';
+                    }
+                })
+                .catch(error => console.error('Error:', error))
+                .finally(() => {
+                    // Sembunyikan loading indicator
+                    loadingIndicator.classList.add('hidden');
+                    btn.disabled = false; // Aktifkan kembali tombol
+                });
+        });
+
+    </script>
 </x-home.layout>
