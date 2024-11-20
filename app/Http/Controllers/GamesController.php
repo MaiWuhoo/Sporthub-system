@@ -23,7 +23,12 @@ class GamesController extends Controller
     {
         $user = Auth::user();
         $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
-
+        
+        if($user->role == 'sport_organizer'){
+            Alert::info('Info', 'Access denied. Your account does not have the required permissions to view this page.');
+            return back();
+        }
+        
         if (!$enthusiast) {
             return back()->withErrors('Sport Enthusiast not found.');
         }

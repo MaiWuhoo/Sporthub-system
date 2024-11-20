@@ -38,8 +38,21 @@ class UserController extends Controller
 
     public function profile()
     {
-        return view('dashboard/users/profile');
+        $user = Auth::user();
+        $organizer = null;
+        $enthusiast = null;
+        
+        if($user->role === 'sport_organizer'){
+            $organizer = sportOrganizer::where('user_id', $user->id)->first();
+        }elseif($user->role === 'sport_enthusiast'){
+            $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+        }
+        return view('dashboard/users/profile', [
+            'organizer' => $organizer,
+            'enthusiast' => $enthusiast,
+        ]);
     }
+
     public function myProfile()
     {
         return view('dashboard/users/myprofile');

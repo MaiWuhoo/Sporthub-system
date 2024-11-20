@@ -2,6 +2,7 @@
             use Carbon\Carbon;
         @endphp
 <x-home.layout>
+    @include('sweetalert::alert')
     {{-- main content start --}}
     {{-- menu user after login --}}
     {{-- <x-layout.menu-user /> --}}
@@ -117,7 +118,9 @@
             // dd($event->data_of_event);
             $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
         @endphp
-        <a href="{{ route('dashboard-event-detail', ['id' => $event->id ]) }}" class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+        <a 
+        href="{{ auth()->user()->role === 'sport_organizer' ? '#' : route('dashboard-event-detail', ['id' => $event->id]) }}" 
+        class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src="{{ asset('storage/' . $event['event_photo'] ) }}" alt="Piala Suka Suki 2024"
                 class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
@@ -130,7 +133,7 @@
                     </div>
                 </div>
                 <div class="px-4">
-                    <h2 class="text-lg font-[700] text-gray-900 capitalize hover:underline">{{ $event->event_name }}</h2>
+                    <h2 class="text-lg font-[700] text-gray-900 capitalize">{{ $event->event_name }}</h2>
                     <div class="text-black">
                         <div class="flex font-[400]">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}

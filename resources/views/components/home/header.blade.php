@@ -47,8 +47,8 @@
 
                     <!-- Dropdown menu -->
                     <div x-show="isOpen" class="absolute z-10 py-2 mt-16 bg-white rounded-lg shadow-lg w-44">
-                        <a href="#" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
-                        <a href="#" class="block px-4 py-2 account-link hover:text-white">Update Password</a>
+                        <a href="{{ route('dashboard-user-profile') }}" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
+                        <a href="{{ route('dashboard-user-edit-password') }}" class="block px-4 py-2 account-link hover:text-white">Update Password</a>
 
                         <!-- Sign Out button with confirmation alert -->
                         <a href="{{ route('logout') }}"
