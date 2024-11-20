@@ -195,11 +195,11 @@
             const offset = parseInt(btn.dataset.offset, 10); // Ambil offset dari atribut tombol
             const limit = 3; // Jumlah event yang ingin di-load setiap klik
             const loadingIndicator = document.getElementById('loading-indicator');
-
+    
             // Tampilkan loading indicator
             loadingIndicator.classList.remove('hidden');
             btn.disabled = true; // Nonaktifkan tombol selama proses
-
+    
             // Kirim permintaan AJAX
             fetch(`/dash?offset=${offset}&limit=${limit}`, {
                 method: 'GET',
@@ -211,28 +211,48 @@
                 .then(data => {
                     const eventContainer = document.getElementById('event-container');
                     const events = data.events;
-
+    
                     if (events.length > 0) {
                         // Tambahkan event baru ke container
-                        events.forEach(event => {
+                        events.forEach((event, index) => {
+                            const date = new Date(event.date_of_event);
+                            const startTime = new Date(event.start_time);
+                            const endTime = new Date(event.end_time);
+    
                             const eventCard = `
-                                <a href="#" class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
-                                    <img src="/storage/${event.event_photo}" alt="${event.event_name}"
-                                        class="object-cover w-full h-48 rounded-lg">
+                                <a href="${event.event_organizer_role === 'sport_organizer' ? '#' : '/event-detail/' + event.id}" class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+                                    <img src="/storage/${event.event_photo}" alt="${event.event_name}" class="object-cover w-full h-48 rounded-lg">
                                     <div class="flex justify-between px-8 md:px-0 lg:p-2">
                                         <div class="font-[700]">
                                             <span class="text-xs text-blue-500 capitalize">${event.sport_type}</span>
                                             <div class="items-center mt-2 mb-4 text-center">
-                                                <h1 class="text-sm font-bold text-indigo-600">${new Date(event.date_of_event).toLocaleString('default', { month: 'long' })}</h1>
-                                                <p class="text-3xl font-bold text-gray-900">${new Date(event.date_of_event).getDate()}</p>
-                                                <p class="text-sm font-bold text-indigo-600">${new Date(event.date_of_event).getFullYear()}</p>
+                                                <h1 class="text-sm font-bold text-indigo-600">${date.toLocaleString('default', { month: 'long' })}</h1>
+                                                <p class="text-3xl font-bold text-gray-900">${date.getDate()}</p>
+                                                <p class="text-sm font-bold text-indigo-600">${date.getFullYear()}</p>
                                             </div>
                                         </div>
                                         <div class="px-4">
                                             <h2 class="text-lg font-[700] text-gray-900 capitalize">${event.event_name}</h2>
                                             <div class="text-black">
                                                 <div class="flex font-[400]">
-                                                    <p class="text-[12px]">${event.participants_count} Joined</p>
+                                                    <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardcalender.png" alt="">
+                                                    <div>
+                                                        <h1 class="text-[12px]">${date.toLocaleString('default', { weekday: 'long' })}</h1>
+                                                        <p class="text-[10px]">${startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex mt-4">
+                                                    <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardlocation.png" alt="">
+                                                    <div>
+                                                        <h1 class="text-[12px]" id="event-address-${index}">Loading address...</h1>
+                                                    </div>
+                                                </div>
+                                                <div class="flex mt-4">
+                                                    <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardpeople.png" alt="">
+                                                    <div>
+                                                        <h1 class="text-[12px]">Game is on! ${event.participants_count} Joined</h1>
+                                                        <p class="text-[10px]">Booking for another ${event.max_participants - event.participants_count} players to join</p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -240,8 +260,23 @@
                                 </a>
                             `;
                             eventContainer.innerHTML += eventCard;
+    
+                            // Lakukan reverse geocoding setelah event card ditambahkan
+                            if (event.latitude && event.longitude) {
+                                fetch(`https://nominatim.openstreetmap.org/reverse?lat=${event.latitude}&lon=${event.longitude}&format=json`)
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        const addressElement = document.getElementById(`event-address-${index}`);
+                                        addressElement.textContent = data.display_name || "Address not found";
+                                    })
+                                    .catch(error => {
+                                        console.error('Error:', error);
+                                        const addressElement = document.getElementById(`event-address-${index}`);
+                                        addressElement.textContent = "Error retrieving address";
+                                    });
+                            }
                         });
-
+    
                         // Perbarui offset untuk klik berikutnya
                         btn.dataset.offset = offset + limit;
                     } else {
@@ -256,6 +291,7 @@
                     btn.disabled = false; // Aktifkan kembali tombol
                 });
         });
-
     </script>
+    
+    
 </x-home.layout>

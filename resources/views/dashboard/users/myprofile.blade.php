@@ -17,28 +17,28 @@
                 <div class="mx-auto w-[98%] font-alatsi text-[15px] font-[400] leading-[20px]">
                     <div class="">
                         <h1>Avatar</h1>
-                        <div
-                            class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%]">
+                        <div class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%]">
                             <label class="mx-auto" for="avatar">
-                                <div class="">
-                                    <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}" class="mx-auto" alt="photo profile">
-                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
-                                        UPLOAD</p>
+                                <div class="flex flex-col items-center justify-center w-full h-full px-5">
+                                    <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}"
+                                        class="object-contain w-[80%] h-[80%] mx-auto" alt="photo profile">
+                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO UPLOAD</p>
                                 </div>
                             </label>
                         </div>
+                        
                         <input id="avatar" type="file" class="hidden" name="avatar">
                         @error('avatar')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                     </div>
-                    <div class="mb-10 mt-16">
+                    <div class="mt-16 mb-10">
                         <h1>Cover Image</h1>
                         <div
                             class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[60%] lg:w-[44%]">
                             <label class="mx-auto" for="cover_profile">
                                 <div class="">
-                                    <img src={{ asset('storage/' . ($enthusiast->user->cover_profile ?? $organizer->user->cover_profile ?? 'default-avatar.png') ) }} class="mx-auto" alt="Cover">
+                                    <img src={{ asset('storage/' . ($enthusiast->user->cover_profile ?? $organizer->user->cover_profile ?? 'default-avatar.png') ) }} class="mx-auto w-[60%] h-[10%]" alt="Cover">
                                     <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
                                         UPLOAD</p>
                                 </div>
@@ -54,12 +54,12 @@
         </section>
 
         <div class="mx-autojustify-between mx-auto mb-10 mt-32 block w-[91%] gap-8 p-[1px] font-alatsi lg:flex lg:gap-16">
-            <div class="mb-5 w-full shadow-xl lg:mb-16 lg:w-1/2">
+            <div class="w-full mb-5 shadow-xl lg:mb-16 lg:w-1/2">
                 <div class="mb w-full border-[1px] p-5">
                     <h1>Profile</h1>
                 </div>
                 <hr class="w-full bg-black">
-                <div class="mb-12 p-5 lg:mb-36">
+                <div class="p-5 mb-12 lg:mb-36">
 
                     <div class="w-full">
                         <label for="fullname" class="text-[15px] font-[400]">Name</label>
@@ -70,7 +70,7 @@
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
-                    <div class="mt-10 w-full">
+                    <div class="w-full mt-10">
                         <label for="email" class="text-[15px] font-[400]">Email</label>
                         <input type="email" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
                             placeholder="Enter Your Email" name="email" id="email" value="{{ ($enthusiast->user->email ?? $organizer->user->email) }}">
@@ -79,7 +79,7 @@
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
-                    <div class="mt-10 w-full">
+                    <div class="w-full mt-10">
                         <label for="phone" class="text-[15px] font-[400]">Phone Number</label>
                         <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
                             name="phone" id="phone" value="{{ ($enthusiast->phone ?? $organizer->company_phone) }}">
@@ -88,17 +88,17 @@
                     <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                         
+                    <div class="w-full mt-10">
+                        <label for="address" class="text-[15px] font-[400]">{{ ($organizer ? 'Business Address' : 'Address') }}</label>
+                        <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" 
+                            name="address" id="address" value="{{ ($enthusiast->address ?? $organizer->company_address) }}">
+                    </div>
+                    @error('address')
+                    <x-error-validation>{{ $message }}</x-error-validation>
+                    @enderror
                     @if ($enthusiast)
-                        <div class="mt-10 w-full">
-                            <label for="address" class="text-[15px] font-[400]">Adress</label>
-                            <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" 
-                                name="address" id="address" value="{{ $enthusiast->address }}">
-                        </div>
-                        @error('address')
-                        <x-error-validation>{{ $message }}</x-error-validation>
-                        @enderror
 
-                        <div class="mt-10 w-full">
+                        <div class="w-full mt-10">
                             <label for="" class="text-[15px] font-[400]">Gender</label>
                             <select name="gender" id="gender" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
                                 <option class="text-white bg-blue-600" value="">Select Gender</option>
@@ -111,7 +111,7 @@
                         @enderror
 
                         <h2 class="mt-10 text-[15px] font-[400]">Date Birthday</h2>
-                        <div class="grid grid-cols-3 justify-start gap-x-5">
+                        <div class="grid justify-start grid-cols-3 gap-x-5">
                             <div class="w-full">
                                 <select name="day" id="gender" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
                                     <option class="text-white bg-blue-600" value="">Select Day</option>
@@ -165,13 +165,13 @@
                 </div>
             </div>
 
-            <div class="mb-16 w-full shadow-xl lg:w-1/2">
+            <div class="w-full mb-16 shadow-xl lg:w-1/2">
                 <div class="mb w-full border-[1px] p-5">
                     <h1>Profile</h1>
                 </div>
                 <hr class="w-full bg-black">
-                <div class="mb-16 p-5">
-                    <div class="mb-28 w-full">
+                <div class="p-5 mb-16">
+                    <div class="w-full mb-28">
                         <label for="" class="text-[15px] font-[400]">Preffered Sports</label>
                         <select name="preferred_sport" id="preferred_sport" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] px-3">
                             <option class="text-white bg-blue-600" value="">Select Preffered Sports</option>
