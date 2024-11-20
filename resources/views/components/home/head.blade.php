@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,5 +30,8 @@
     <link rel="stylesheet" href="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.css') }}">
     <script src="{{ asset('assets/zoombar-plugin/src/leaflet.js') }}"></script>
     <script src="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.js') }}"></script>
+
+    @livewireStyles
 </head>
 <body>
+    @yield('content')

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\EventParticipant;
 use App\Models\SportOrganizer;
 use Illuminate\Support\Facades\Auth;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -45,7 +46,7 @@ class EventController extends Controller
         //  Check if the event is unverified
         if ($event->event_verify === 'N') {
             // Redirect to the 'dash/event' route if the event is not verified
-            return redirect('dashboard-event')->with('error', 'Event is not verified.');
+            return redirect()->route('homeDash')->with('error', 'Event is not verified.');
         }
         return view('dashboard.events.detail', [
             'event' => $event,
@@ -53,9 +54,20 @@ class EventController extends Controller
     }
 
     // Show the participants view for an event
-    public function participants()
+    public function participants($id)
     {
-        return view('dashboard/events/view-participants');
+        $event = Event::where('id', $id)->first();
+
+         // Ambil semua peserta untuk event ini
+        $participants = EventParticipant::where('event_id', $id)
+        ->with('sportEnthusiast.user') // Pastikan relasi sudah benar
+        ->get();
+
+        foreach ($participants as $participant) {
+            $participant->joined_at_human = Carbon::parse($participant->joined_at)->diffForHumans();
+        }
+
+        return view('dashboard.events.view-participants', compact('event', 'participants'));
     }
 
     // Render the add sport form, or handle the sport type submission

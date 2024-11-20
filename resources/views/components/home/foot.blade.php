@@ -71,7 +71,7 @@
     </script>
 
 
-
+    @livewireScripts
     </body>
 
     </html>

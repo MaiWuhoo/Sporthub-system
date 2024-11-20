@@ -16,13 +16,13 @@ class EventParticipant extends Model
     protected $primaryKey = 'id';
     public $incrementing = false; // Menggunakan UUID sebagai primary key
     protected $keyType = 'string';
-    protected $with = ['event', 'sportEnthusiast'];
+    // protected $with = ['event', 'sportEnthusiast'];
 
     protected $fillable = [
         'event_id',
         'sport_enthusiast_id',
         'joined_at',
-        'status',
+        // 'status',
     ];
 
     protected static function boot()

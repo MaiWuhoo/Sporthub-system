@@ -13,8 +13,8 @@
         </x-layout.box-temp> --}}
 
         <div class="mx-auto mb-32 mt-24 w-full rounded-xl border-4 border-slate-200 bg-white lg:w-[60%]">
-            <h1 class="px-9 pt-8 text-3xl font-bold text-darkblue md:px-14 md:pt-14 md:text-4xl">Sign In</h1>
-            <div class="px-9 pb-2 pt-2 text-sm md:px-14">
+            <h1 class="pt-8 text-3xl font-bold px-9 text-darkblue md:px-14 md:pt-14 md:text-4xl">Sign In</h1>
+            <div class="pt-2 pb-2 text-sm px-9 md:px-14">
                 <p class="inline-flex">
                     Don't have a SportHub account yet?
                 </p>
@@ -24,19 +24,19 @@
 
             <form action="{{ route('login') }}" method="POST">
                 @csrf
-                <div class="flex w-full flex-col justify-center gap-4 px-9 pb-4 pt-14 md:px-14">
+                <div class="flex flex-col justify-center w-full gap-4 pb-4 px-9 pt-14 md:px-14">
                     {{-- show all error --}}
-                    @if ($errors->any())
+                    {{-- @if ($errors->any())
                         <div class="flex flex-row items-center">
                             @foreach ($errors->all() as $error)
                                 <p class="error-icon"><span>!</span></p>
                                 <p class="ml-1 text-sm font-medium text-red-500">{{ $error }}</p>
                             @endforeach
                         </div>
-                    @endif
+                    @endif --}}
 
                     <input
-                        class="w-full rounded-md bg-zinc-100 px-5 pb-7 pt-5 text-black placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
+                        class="w-full px-5 pt-5 text-black rounded-md bg-zinc-100 pb-7 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
                         type="email" placeholder="Email Address" name="email" value="{{ old('email') }}">
                     @error('email')
                         <x-error-validation>{{ $message }}</x-error-validation>
@@ -44,11 +44,11 @@
 
                     <div class="relative flex items-center">
                         <input
-                            class="w-full rounded-md bg-zinc-100 px-5 pb-7 pt-5 text-black placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
+                            class="w-full px-5 pt-5 text-black rounded-md bg-zinc-100 pb-7 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
                             type="password" placeholder="Password" name="password">
 
                         {{-- hide/show password --}}
-                        <button type="button" class="toggle-password absolute right-8 p-2">
+                        <button type="button" class="absolute p-2 toggle-password right-8">
                             <i class="text-md fa-regular fa-eye-slash text-slate-400 sm:text-2xl"></i>
                         </button>
                     </div>
@@ -56,23 +56,23 @@
                         <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                     <span class="text-center uppercase text-slate-700">or</span>
-                    <fieldset class="border-t border-gray-300 text-center">
-                        <legend class="text-md px-2 font-semibold text-slate-700">Sign Up using</legend>
+                    <fieldset class="text-center border-t border-gray-300">
+                        <legend class="px-2 font-semibold text-md text-slate-700">Sign Up using</legend>
                     </fieldset>
 
-                    <div class="mb-5 flex items-center justify-center gap-7">
-                        <img class="h-10 w-10 hover:scale-90 lg:h-14 lg:w-14" src="{{ asset('assets/img/apple.png') }}"
+                    <div class="flex items-center justify-center mb-5 gap-7">
+                        <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14" src="{{ asset('assets/img/apple.png') }}"
                             alt="apple-icon">
-                        <img class="h-10 w-10 hover:scale-90 lg:h-14 lg:w-14" src="{{ asset('assets/img/google.png') }}"
+                        <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14" src="{{ asset('assets/img/google.png') }}"
                             alt="apple-icon">
-                        <img class="h-10 w-10 hover:scale-90 lg:h-14 lg:w-14"
+                        <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14"
                             src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
                     </div>
 
-                    <button class="w-full bg-darkblue p-4 font-semibold text-white hover:bg-blue-950 active:scale-105"
+                    <button class="w-full p-4 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105"
                         type="submit">Sign In</button>
 
-                    <div class="mb-10 mt-5 text-sm">
+                    <div class="mt-5 mb-10 text-sm">
                         <p class="inline-flex">
                             Need An Account?
                         </p>

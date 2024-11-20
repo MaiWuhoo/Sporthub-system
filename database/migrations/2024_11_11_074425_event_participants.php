@@ -16,7 +16,7 @@ return new class extends Migration
             $table->uuid('event_id');                       // Relasi ke tabel events
             $table->uuid('sport_enthusiast_id');            // Relasi ke user dengan role sport_enthusiast
             $table->timestamp('joined_at')->nullable();     // Tanggal dan waktu saat bergabung
-            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending'); // Status partisipasi
+            // $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending'); // Status partisipasi
             $table->timestamps();
         
             // Foreign key constraints
