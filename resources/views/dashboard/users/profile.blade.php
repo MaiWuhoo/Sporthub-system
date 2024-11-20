@@ -30,14 +30,14 @@
             </div>
             <div class="mt-16 flex flex-col">
                 <h1 class="font-alatsi text-[32px] leading-[40px] text-[#3D37F1]">Account Settings</h1>
-                <div class="relative mt-5 h-[94px] w-full bg-[#Fff] p-6 shadow-sm">
-                    <a href="{{  route('dashboard-user-myprofile') }}" class="cursor-pointer font-alatsi text-[24px] font-[400] leading-[30px]">My Profile</a>
+                <a href="{{  route('dashboard-user-myprofile') }}" class="relative mt-5 h-[94px] w-full bg-[#Fff] p-6 shadow-sm">
+                    <h3 class="cursor-pointer font-alatsi text-[24px] font-[400] leading-[30px]">My Profile</h3>
                     <img src="{{ asset('assets/img/_.png') }}" class="absolute right-9 top-9" alt="">
-                </div>
-                <div class="relative mt-5 h-[94px] w-full bg-[#Fff] p-6 shadow-sm">
+                </a>
+                <a href="{{ route('dashboard-user-edit-password') }}" class="relative mt-5 h-[94px] w-full bg-[#Fff] p-6 shadow-sm">
                     <h1 class="cursor-pointer font-alatsi text-[24px] font-[400] leading-[30px]">Update Password</h1>
                     <img src="{{ asset('assets/img/_.png') }}" class="absolute right-9 top-9" alt="">
-                </div>
+                </a>
             </div>
         </div>
     </section>
