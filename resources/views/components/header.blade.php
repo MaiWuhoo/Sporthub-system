@@ -15,7 +15,7 @@
     
         <!-- Dropdown menu -->
         <div x-show="isOpen" class="absolute z-10 py-2 mt-16 bg-white rounded-lg shadow-lg w-44">
-            <a href="#" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
+            <a href="" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
             <a href="#" class="block px-4 py-2 account-link hover:text-white">Update Password</a>
             
             <!-- Sign Out button with confirmation alert -->
@@ -40,11 +40,11 @@
 
     {{-- Drodown nav --}}
     <nav :class="isOpen ? 'flex': 'hidden'" class="flex flex-col pt-4">
-        <x-head-link href="{{ route('dashboard') }}" :active="request()->is('/')">Dashboard</x-head-link>
+        <x-head-link href="{{ route('dashboard') }}" :active="request()->is('dashboard')">Dashboard</x-head-link>
         <x-head-link href="{{ route('user') }}" :active="request()->is('user')">User</x-head-link>
-        <x-head-link href="{{ route('user') }}" :active="request()->is('user')">Event</x-head-link>
-        <x-head-link href="{{ route('user') }}" :active="request()->is('user')">My Profile</x-head-link>
-        <x-head-link href="{{ route('user') }}" :active="request()->is('user')">Update Password</x-head-link>
-        <x-head-link href="{{ route('user') }}" :active="request()->is('user')">Sign Out</x-head-link>
+        <x-head-link href="{{ route('event-verify-view') }}" :active="request()->is('event')">Event</x-head-link>
+        <x-head-link href="{{ route('manager-profile') }}" :active="request()->is('manager/profile')">My Profile</x-head-link>
+        <x-head-link href="{{ route('manager-edit-password') }}" :active="request()->is('manager/edit-password')">Update Password</x-head-link>
+        <x-head-link href="{{ route('logout') }}" onclick="event.preventDefault(); confirmLogout('{{ route('logout') }}');" >Sign Out</x-head-link>
     </nav>
 </header>
