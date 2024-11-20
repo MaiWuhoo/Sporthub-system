@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('company_name');
             $table->string('company_phone');
             $table->string('company_ssm');
+            $table->text('company_address')->nullable();
             $table->string('company_logo')->nullable();
             $table->string('preferred_sport')->nullable();
             $table->timestamps();

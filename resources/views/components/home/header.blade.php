@@ -9,20 +9,20 @@
                 <img class="inline-flex w-24 h-5 lg:h-7 lg:w-36" src="{{ asset('assets/img/sporthub.png') }}"
                     alt="icon">
             </a>
-            <nav class="hidden lg:flex flex-1 justify-end mr-5">
-                <ul class="flex gap-6 text-sm justify-evenly items-center">
-                    <li class="text-white group"><a class="group-hover:underline" href="#explore">Explore</a></li>
+            <nav class="justify-end flex-1 hidden mr-5 lg:flex">
+                <ul class="flex items-center gap-6 text-sm justify-evenly">
+                    <li class="text-white group"><a class="group-hover:underline" href="{{ route('homeDash') }}">Explore</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#about">About Us</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#help">Help</a></li>
                     <li class="text-white group"><a class="group-hover:underline" href="#refer">Refer a Centre to
                             us</a></li>
                     @if (!auth()->user())
                         <li
-                            class="text-white group border-2 border-white px-3 p-2 rounded-full hover:bg-white duration-500 hover:text-purple-700">
+                            class="p-2 px-3 text-white duration-500 border-2 border-white rounded-full group hover:bg-white hover:text-purple-700">
                             <a href={{ route('sign-in') }}>Login</a>
                         </li>
                         <li
-                            class="text-white group border-2 border-white px-3 p-2 rounded-full hover:bg-white duration-500 hover:text-purple-700">
+                            class="p-2 px-3 text-white duration-500 border-2 border-white rounded-full group hover:bg-white hover:text-purple-700">
                             <a href={{ route('registSportEnthusiast') }}>Sign
                                 Up</a>
                         </li>
@@ -82,11 +82,11 @@
 
                     @if (!auth()->user())
                         <li
-                            class="text-white group border-2 border-white px-3 p-2 rounded-full hover:bg-white duration-500 hover:text-purple-700">
+                            class="p-2 px-3 text-white duration-500 border-2 border-white rounded-full group hover:bg-white hover:text-purple-700">
                             <a href={{ route('sign-in') }}>Login</a>
                         </li>
                         <li
-                            class="text-white group border-2 border-white px-3 p-2 rounded-full hover:bg-white duration-500 hover:text-purple-700">
+                            class="p-2 px-3 text-white duration-500 border-2 border-white rounded-full group hover:bg-white hover:text-purple-700">
                             <a href={{ route('registSportEnthusiast') }}>Sign
                                 Up</a>
                         </li>

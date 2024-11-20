@@ -113,6 +113,10 @@ Route::middleware('auth')->group(function () {
 
         // Success page join game
         Route::get('/game/success-join', [GamesController::class, 'successJoin'])->name('success-join');
+
+        // Load More
+        // Route::get('/events/load-more', [EventController::class, 'loadMoreEvents'])->name('events.load-more');
+
     });
 
     // Routes accessible by all authenticated users

@@ -5,13 +5,13 @@
     <x-layout.menu-user />
     @include('sweetalert::alert')
     {{-- box wrapper for content --}}
-    <section class="container mx-auto flex items-center justify-center">
+    <section class="container flex items-center justify-center mx-auto">
         <div
             class="mt:[50px] mx-auto mb-[200px] w-full bg-slate-100 p-11 mdd:mt-[150px] mdd:w-[75%] lgg:w-[70%] xll:w-[65%]">
             <div class="flex">
                 <div
                     class="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-transparent text-center font-alatsi text-[40px] font-[400] smm:h-[100px] smm:w-[100px] mdd:h-[140px] mdd:w-[140px] mdd:text-[90px] lgg:h-[160px] lgg:w-[160px] lgg:text-[110px] xll:h-[198px] xll:w-[198px] xll:text-[128px]">
-                    <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}" class="mx-auto w-full h-full" alt="photo profile">
+                    <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}" class="w-full h-full mx-auto" alt="">
                 </div>
 
                 <div class="my-auto ml-5">
@@ -26,7 +26,7 @@
 
             </div>
 
-            <div class="mt-24 flex flex-col">
+            <div class="flex flex-col mt-24">
                 <h1 class="font-alatsi text-[32px] leading-[40px] text-[#3D37F1]">Activity</h1>
                 @if (auth()->user()->isSportOrganizer())
                     <a href="{{ route('view-event') }}" class="relative mt-5 h-[94px] w-full cursor-pointer bg-[#Fff] p-6 shadow-sm">
@@ -40,7 +40,7 @@
                     </a>
                 @endif
             </div>
-            <div class="mt-16 flex flex-col">
+            <div class="flex flex-col mt-16">
                 <h1 class="font-alatsi text-[32px] leading-[40px] text-[#3D37F1]">Account Settings</h1>
                 <a href="{{  route('dashboard-user-myprofile') }}" class="relative mt-5 h-[94px] w-full bg-[#Fff] p-6 shadow-sm">
                     <h3 class="cursor-pointer font-alatsi text-[24px] font-[400] leading-[30px]">My Profile</h3>

@@ -138,6 +138,7 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email,' . $id,
             'phone' => 'required|nullable|string|max:15',
             'preferred_sport' => 'required|nullable|string',
+            'address' => 'required|nullable|string|max:255',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
             'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
         ]);
@@ -176,6 +177,7 @@ class UserController extends Controller
                 'company_name' => $request->fullname,
                 'preferred_sport' => $request->preferred_sport,
                 'company_phone' => $request->phone, // pastikan phone juga diupdate
+                'company_address' => $request->address, // pastikan phone juga diupdate
             ]
         );
 
