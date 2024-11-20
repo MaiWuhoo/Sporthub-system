@@ -10,7 +10,7 @@
             class="mt:[50px] mx-auto mb-[200px] w-full bg-slate-100 p-11 mdd:mt-[150px] mdd:w-[75%] lgg:w-[70%] xll:w-[65%]">
             <div class="flex">
                 <div
-                    class="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-[#ED46908C] text-center font-alatsi text-[40px] font-[400] smm:h-[100px] smm:w-[100px] mdd:h-[140px] mdd:w-[140px] mdd:text-[90px] lgg:h-[160px] lgg:w-[160px] lgg:text-[110px] xll:h-[198px] xll:w-[198px] xll:text-[128px]">
+                    class="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-transparent text-center font-alatsi text-[40px] font-[400] smm:h-[100px] smm:w-[100px] mdd:h-[140px] mdd:w-[140px] mdd:text-[90px] lgg:h-[160px] lgg:w-[160px] lgg:text-[110px] xll:h-[198px] xll:w-[198px] xll:text-[128px]">
                     <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}" class="mx-auto w-full h-full" alt="photo profile">
                 </div>
 
