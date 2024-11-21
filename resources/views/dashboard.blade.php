@@ -1,7 +1,7 @@
 <x-layout>
     <x-slot:title>{{ $title }}</x-slot:title>{{-- share data $title to layout --}}
     <x-slot:username>{{ $username }}</x-slot:username>{{-- share data $title to layout --}}
-    
+    @include('sweetalert::alert')
     {{-- main content --}}
     <main class="flex-grow w-full p-6">
         <h1 class="pb-6 text-3xl text-black">{{ $title }}</h1>
