@@ -5,59 +5,23 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\SportEnthusiast;
 use App\Models\User;
+use App\Providers\Traits\HasProfileImage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    use HasProfileImage;
+
+    public function __construct()
+    {
+        $this->setProfileImage();
+    }
+
     public function index()
     {
         return view('home');
     }
-
-    // public function homeDash(Request $request)
-    // {
-    //     // Menangkap parameter pencarian
-    //     $searchTerm = $request->input('search_event');
-    //     $place = $request->input('place');
-    //     $time = $request->input('time');
-
-    //     // Query dasar untuk event yang belum dimulai
-    //     $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
-
-    //     // Jika ada pencarian berdasarkan nama event
-    //     if ($searchTerm) {
-    //         $eventsQuery = $eventsQuery->where('event_name', 'like', '%' . $searchTerm . '%');
-    //     }
-
-    //     // Jika ada pencarian berdasarkan tempat
-    //     if ($place) {
-    //         $eventsQuery = $eventsQuery->where('address', 'like', '%' . $place . '%');
-    //     }
-
-    //     // Jika ada pencarian berdasarkan waktu
-    //     if ($time) {
-    //         $eventsQuery = $eventsQuery->where('start_time', 'like', '%' . $time . '%');
-    //     }
-
-    //     // Ambil hasil pencarian
-    //     $events = $eventsQuery->get();
-
-    //     // Cek jika tidak ada event yang ditemukan
-    //     $message = '';
-    //     if ($events->isEmpty()) {
-    //         $message = 'Event not found. Please try again with different search criteria.';
-    //     }
-
-    //     // Menambahkan jumlah peserta ke setiap event
-    //     foreach ($events as $event) {
-    //         // Menghitung jumlah peserta yang sudah bergabung di event
-    //         $event->participants_count = $event->participants()->count();
-    //     }
-
-    //     // Kirim data ke view
-    //     return view('dashboard.home', compact('events', 'message'));
-    // }
 
     public function homeDash(Request $request)
     {
