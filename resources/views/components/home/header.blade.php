@@ -39,7 +39,7 @@
                 @if (auth()->user())
                     <button @click="isOpen = !isOpen"
                         class="relative z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full hover:border-gray-300 focus:border-gray-300 focus:outline-none">
-                        <img src="{{ asset('storage/' . $profileImage ) }}" alt="Profile Image">
+                        <img src="{{ asset('assets/img/user-lego.jpg') }}" alt="Profile Image">
                     </button>
                     <!-- Button to close the dropdown by clicking outside -->
                     <button x-show="isOpen" @click="isOpen = false"

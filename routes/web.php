@@ -96,7 +96,7 @@ Route::middleware('auth')->group(function () {
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/dash', [HomeController::class, 'homeDash'])->name("homeDash");
+        Route::get('/dash', [HomeController::class, 'homeDash'])->name('homeDash');
         // users
         Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
         Route::get('/user/myprofile', [UserController::class, 'myProfile'])->name('dashboard-user-myprofile');
