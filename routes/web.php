@@ -51,9 +51,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
         Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
+
         // comunity profile
         Route::get('/manager/profile', [UserController::class, 'profileManager'])->name('manager-profile');
+        Route::post('/manager/save-profile-manager/{id}', [UserController::class, 'saveProfileManager'])->name('save-profile-manager');
+
         Route::get('/manager/edit-password', [UserController::class, 'editPasswordManager'])->name('manager-edit-password');
+        // Route::post('/manager/update-password/{id}', [UserController::class, 'updatePasswordManager'])->name('manager-update-password');
     });
 
 

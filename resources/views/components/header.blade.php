@@ -8,15 +8,15 @@
         </div>
         
         <button @click="isOpen = !isOpen" class="relative z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full hover:border-gray-300 focus:border-gray-300 focus:outline-none">
-            <img src="{{ asset('assets/img/user-lego.jpg') }}" alt="Profile Image">
+            <img src="{{ asset('storage/' . $profileImage ) }}" alt="Profile Image" class="object-cover w-full h-full">
         </button>
         <!-- Button to close the dropdown by clicking outside -->
         <button x-show="isOpen" @click="isOpen = false" class="fixed inset-0 w-full h-full cursor-default"></button>
     
         <!-- Dropdown menu -->
         <div x-show="isOpen" class="absolute z-10 py-2 mt-16 bg-white rounded-lg shadow-lg w-44">
-            <a href="" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
-            <a href="#" class="block px-4 py-2 account-link hover:text-white">Update Password</a>
+            <a href="{{ route('manager-profile') }}" class="block px-4 py-2 account-link hover:text-white">My Profile</a>
+            <a href="{{ route('manager-edit-password') }}" class="block px-4 py-2 account-link hover:text-white">Update Password</a>
             
             <!-- Sign Out button with confirmation alert -->
             <a href="{{ route('logout') }}" 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CommunityManager;
 use App\Models\SportEnthusiast;
 use App\Models\SportOrganizer;
 use App\Models\User;
@@ -115,18 +116,10 @@ class UserController extends Controller
 
         // Redirect atau beri response setelah pembaruan
         Alert::success('success', 'Password updated successfully!');
+        if($user->role === 'community_manager'){
+            return redirect()->route('dashboard');
+        }
         return redirect()->route('dashboard-user-profile');
-    }
-
-
-    public function profileManager()
-    {
-        $data = [
-            'title' => 'User',
-            'titlePage' => 'user',
-            'username' => 'Managers',
-        ];
-        return view('dashboard/manager/profile', $data);
     }
 
     public function saveProfileOrganizer(Request $request, $id)
@@ -251,14 +244,102 @@ class UserController extends Controller
         return redirect()->route('dashboard-user-profile');
     }
 
-    public function editPasswordManager()
+
+    public function profileManager()
     {
+        $user = Auth::user();
+
+        if(!$user->role === 'community_manager'){
+            return redirect()->route('logout')->withErrors('You are not community manager, please get out!');
+        }
+        
+        $manager = CommunityManager::where('user_id', $user->id)->first();
+        $date = Carbon::createFromFormat('Y-m-d', $manager->date_birth);
+        $manager->year = $date->format('Y');
+        $manager->month = $date->format('m');
+        $manager->day = $date->format('d');
+
         $data = [
             'title' => 'User',
             'titlePage' => 'user',
             'username' => 'Managers',
+            'manager' => $manager,
         ];
-        return view('dashboard/manager/edit-password', $data);
+        return view('dashboard.manager.profile', $data);
+    }
+
+    public function saveProfileManager(Request $request, $id)
+    {
+        // Validasi data
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|nullable|string|max:15',
+            'gender' => 'required|in:male,female',
+            'day' => 'required|numeric|between:1,31',
+            'month' => 'required|numeric|between:1,12',
+            'year' => 'required|numeric|between:1970,' . date('Y'),
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
+        ]);
+
+        $date_birth = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
+
+        // Ambil data user berdasarkan ID
+        $user = User::findOrFail($id);
+
+        // Menyimpan email
+        $user->email = $request->email;
+
+        // Cek apakah ada file avatar yang diupload
+        if ($request->hasFile('avatar')) {
+            // Jika ada, simpan gambar baru
+            $user->avatar = $request->file('avatar')->store('avatars', 'public');
+        } else {
+            // Jika tidak ada file avatar, gunakan gambar lama
+            $user->avatar = $user->avatar ?? null;
+        }
+
+        // Cek apakah ada file cover_profile yang diupload
+        if ($request->hasFile('cover_profile')) {
+            // Jika ada, simpan gambar baru
+            $user->cover_profile = $request->file('cover_profile')->store('cover_profiles', 'public');
+        } else {
+            // Jika tidak ada file cover_profile, gunakan cover lama
+            $user->cover_profile = $user->cover_profile ?? null;
+        }
+
+        // Simpan perubahan pada tabel users
+        $user->save();
+
+        // Update atau buat entri baru pada tabel sport_enthusiasts
+        CommunityManager::updateOrCreate(
+            ['user_id' => $id],
+            [
+                'phone' => $request->phone,
+                'organizer_name' => $request->name,
+                'gender' => $request->gender,
+                'date_birth' => $date_birth,
+            ]
+        );
+
+        // Redirect atau beri response setelah pembaruan
+        Alert::success('success', 'Profile updated successfully!');
+        return redirect()->route('dashboard');
+    }
+
+    public function editPasswordManager()
+    {
+        $user = Auth::user();
+        $manager = CommunityManager::where('user_id', $user->id)->first();
+
+        $data = [
+            'title' => 'User',
+            'titlePage' => 'user',
+            'username' => 'Managers',
+            'manager' => $manager,
+        ];
+        return view('dashboard.manager.edit-password', $data);
     }
 
     public function verifyUser($user_id)
