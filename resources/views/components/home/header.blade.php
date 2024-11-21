@@ -1,9 +1,11 @@
 @php
 use Illuminate\Support\Facades\DB;
+if (auth()->user()){
 
 $user = DB::table('users')->where('id', auth()->id())->first();
 $profileImage = 'storage/' . $user->avatar;
 $defaultImage = 'assets/img/user.png';
+}
 @endphp
 @include('sweetalert::alert')
 <header id="header"
