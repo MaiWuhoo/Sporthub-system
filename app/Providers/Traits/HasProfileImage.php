@@ -18,6 +18,11 @@ trait HasProfileImage
      */
     public function setProfileImage()
     {
+        if (!Auth::check()) {
+            $this->profileImage = 'assets/img/user.png';
+            return;
+        }
+        
         $user = Auth::user();
         $this->profileImage = 'assets/img/user.png'; // Default avatar
 

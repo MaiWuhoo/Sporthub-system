@@ -1,3 +1,10 @@
+@php
+use Illuminate\Support\Facades\DB;
+
+$user = DB::table('users')->where('id', auth()->id())->first();
+$profileImage = 'storage/' . $user->avatar;
+$defaultImage = 'assets/img/user.png';
+@endphp
 @include('sweetalert::alert')
 <header id="header"
     class="fixed top-0 left-0 z-30 w-full bg-gradient-to-r from-pink-400 to-purple-700 h-[78px] flex flex-col justify-center">
@@ -36,10 +43,11 @@
             </nav>
 
             <div x-data="{ isOpen: false }" class="relative flex justify-end w-auto gap-5">
+    
                 @if (auth()->user())
                     <button @click="isOpen = !isOpen"
                         class="relative z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full hover:border-gray-300 focus:border-gray-300 focus:outline-none">
-                        <img src="{{ asset('assets/img/user-lego.jpg') }}" alt="Profile Image">
+                        <img src="{{ asset($profileImage ?? $defaultImage) }}" alt="Profile Image">
                     </button>
                     <!-- Button to close the dropdown by clicking outside -->
                     <button x-show="isOpen" @click="isOpen = false"
