@@ -89,18 +89,35 @@
         class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
         <h1 class="text-center font-acme text-[20px] font-[400] sm:text-[25px] md:text-[29px] lg:text-[40px]">Upcoming
             Events</h1>
-        <div
+            <div
             class="mt-10 flex h-[30px] items-center justify-center gap-1 font-dmsans text-[14px] font-[500] sm:text-[14px] md:my-auto md:items-end md:justify-end md:gap-2 lg:my-auto lg:items-end lg:justify-end lg:gap-5 lg:text-[18px] xl:my-auto">
-            <select name="" id="" class="2 h-[40px] rounded-2xl px-2">
-                <option value="">Weekdays</option>
-            </select>
-            <select name="" id="" class="h-[40px] rounded-2xl px-3 py-2">
-                <option value="">Event Type</option>
-            </select>
-            <select name="" id="" class="h-[40px] rounded-2xl px-3 py-2">
-                <option value="">Any Category</option>
-            </select>
+            <form method="GET" action="{{ route('homeDash') }}" class="flex gap-3">
+                <!-- Weekdays/Weekend -->
+                <select name="day_type" class="h-[40px] rounded-2xl px-2">
+                    <option value="">Select Day Type</option>
+                    <option value="weekdays" {{ request('day_type') == 'weekdays' ? 'selected' : '' }}>Weekdays</option>
+                    <option value="weekend" {{ request('day_type') == 'weekend' ? 'selected' : '' }}>Weekend</option>
+                </select>
+        
+                <!-- Event Type -->
+                <select name="sport_type" class="h-[40px] rounded-2xl px-3 py-2">
+                    <option value="">Event Type</option>
+                    @foreach ($sportTypes as $type)
+                        <option value="{{ $type }}" {{ request('sport_type') == $type ? 'selected' : '' }}>
+                            {{ ucfirst($type) }}
+                        </option>
+                    @endforeach
+                </select>
+        
+                <!-- Any Category -->
+                <select name="category" class="h-[40px] rounded-2xl px-3 py-2">
+                    <option value="">Any Category</option>
+                </select>
+        
+                <button type="submit" class="h-[40px] px-4 py-2 bg-[#F5167E] text-white rounded-2xl active:scale-105">Filter</button>
+            </form>
         </div>
+        
     </div>
 
 
