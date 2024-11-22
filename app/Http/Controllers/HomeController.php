@@ -14,7 +14,7 @@ class HomeController extends Controller
     // Display the home page
     public function index()
     {
-        return view('home');
+        return view('home', ['title' => 'Home']);
     }
 
     // Display the dashboard with filtered events
