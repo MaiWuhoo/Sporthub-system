@@ -12,36 +12,42 @@
                     <h1>Profile</h1>
                 </div>
                 <div class="mx-auto w-[95%] font-alatsi text-[15px] font-[400] leading-[20px]">
-                    <div class="">
+                    <!-- Avatar Section -->
+                    <div>
                         <h1>Avatar</h1>
                         <div
-                            class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[54%] lg:w-[44%]">
+                            class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[54%] lg:w-[44%] py-5 overflow-hidden group">
                             <label class="mx-auto" for="avatar">
                                 <div class="">
-                                    <img src="{{ asset('storage/' . $manager->user->avatar ?? 'assets/img/user.png' ) }}" class="mx-auto" alt="">
+                                    <img id="avatarPreview" 
+                                            src="{{ asset('storage/' . $manager->user->avatar ?? 'assets/img/user.png') }}" 
+                                            class="mx-auto w-[80%] h-[80%] transition group-hover:scale-110" 
+                                            alt="Avatar Preview">
                                     <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
                                         UPLOAD</p>
                                 </div>
                             </label>
                         </div>
-                        <input id="avatar" type="file" name="avatar" class="hidden">
+                        <input id="avatar" type="file" name="avatar" class="hidden" accept="image/*">
                     </div>
+                    
+                    <!-- Cover Image Section -->
                     <div class="mt-16 mb-10 pb-36">
                         <h1>Cover Image</h1>
                         <div
-                            class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[50%] lg:w-[64%]">
-                            <label class="mx-auto" for="cover_profile">
-                                <div class="">
-                                    <img src="{{ asset('storage/' . $manager->user->cover_profile ?? 'assets/img/user.png' ) }}" class="mx-auto" alt="">
-                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
-                                        UPLOAD</p>
-                                </div>
+                            class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[50%] lg:w-[64%] overflow-hidden group pb-10">
+                            <label class="mx-auto" for="cover_profile" style="width: 100%; height: 100%;">
+                                <img id="coverPreview" 
+                                        src="{{ asset('storage/' . $manager->user->cover_profile ?? 'assets/img/user.png') }}" 
+                                        class="object-cover w-full h-full transition group-hover:scale-105" 
+                                        alt="Cover Preview">
+                                <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO UPLOAD</p>
                             </label>
                         </div>
-                        <input id="cover_profile" name="cover_profile" type="file" class="hidden">
+                        <input id="cover_profile" name="cover_profile" type="file" class="hidden" accept="image/*">
                     </div>
                 </div>
-            </div>
+            </div>            
 
             <div class="w-full mb-5 shadow-xl lg:mb-16 lg:w-1/2">
                 <div class="mb w-full border-[1px] p-5">
@@ -143,9 +149,11 @@
             </div>
         </section>
 
-        <div
-            class="mx-auto mb-44 mt-5 w-[90%] rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%]">
-            <button  type="submit">Save Profile</button>
+        <div class="flex justify-center group">
+            <button type="submit"
+                class="mx-auto mb-44 mt-5 w-[90%] rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%] group-active:scale-105">
+                <span>Save Profile</span>
+            </button>
         </div>
     </form>
 </x-layout>
