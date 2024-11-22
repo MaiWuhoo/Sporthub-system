@@ -1,6 +1,7 @@
 <x-layout.basic-layout>
-    <main id="login-manager" class="flex min-h-screen w-full">
-        <div class="relative w-full items-center justify-center lgg:w-1/2">
+    <x-slot:title>{{ $title }}</x-slot:title>
+    <main id="login-manager" class="flex w-full min-h-screen">
+        <div class="relative items-center justify-center w-full lgg:w-1/2">
             <img src={{ asset('assets/img/Ellipse8.png') }}
                 class="absolute bottom-0 right-[70px] hidden w-[160px] lgg:block xll:w-[260px] 2xll:w-[360px]"
                 alt="">
@@ -32,8 +33,8 @@
             </div>
 
         </div>
-        <div class="mr-0 hidden w-1/2 items-end justify-end lgg:flex">
-            <img src={{ asset('assets/img/mjordan.png') }} class="h-full w-full object-cover" alt="">
+        <div class="items-end justify-end hidden w-1/2 mr-0 lgg:flex">
+            <img src={{ asset('assets/img/mjordan.png') }} class="object-cover w-full h-full" alt="">
         </div>
     </main>
 </x-layout.basic-layout>

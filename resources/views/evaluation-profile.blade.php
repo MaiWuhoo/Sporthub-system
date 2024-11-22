@@ -1,4 +1,5 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     <section class="container mx-auto">
         <div class="flex flex-col items-center justify-center py-20">
             <img class="w-44 h-44 md:w-56 md:h-56 lg:w-72 lg:h-72" src="{{ asset('assets/img/waiting.png') }}" alt="photo">

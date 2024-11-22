@@ -1,4 +1,5 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     <section class="container mx-auto">
         <div class="w-full mx-auto mt-10 border-2 border-slate-300">
             <h1 class="p-5 text-lg font-semibold border-b-2 border-b-slate-300">INFORMATION</h1>

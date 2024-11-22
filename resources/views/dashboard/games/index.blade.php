@@ -2,6 +2,7 @@
     use Carbon\Carbon;
 @endphp
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
 
     {{-- menu user after login --}}
@@ -17,7 +18,7 @@
                     $date = Carbon::createFromFormat('Y-m-d', $game->event->date_of_event);
                 @endphp
                 <div
-                    class="relative mx-auto mt-10 block w-full items-center bg-gray-200 p-4 font-dmsans shadow-md mdd:flex">
+                    class="relative items-center block w-full p-4 mx-auto mt-10 bg-gray-200 shadow-md font-dmsans mdd:flex">
                     <!-- Image Section -->
                     <div class="p-5">
                         <img src="{{ asset('storage/' . $game->event->event_photo ) }}" alt="gambar"
@@ -25,12 +26,12 @@
                     </div>
 
                     <!-- Content Section -->
-                    <div class="ml-2 flex flex-grow flex-col justify-between p-0 pr-5">
+                    <div class="flex flex-col justify-between flex-grow p-0 pr-5 ml-2">
                         <div class="flex justify-between">
                             <div class="leading-none">
                                 <div class="flex">
                                     <h1 class="text-[48px]">{{ $date->day }}</h1>
-                                    <p class="bottom-2 ml-1 mt-6">st</p>
+                                    <p class="mt-6 ml-1 bottom-2">st</p>
                                 </div>
                                 <p class="text-sm font-[500]">{{ $date->format('F') }}, {{ $date->format('l') }}</p>
                             </div>

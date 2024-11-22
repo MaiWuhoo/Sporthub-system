@@ -11,7 +11,7 @@
                 class="my-auto flex w-full items-center bg-[#F0EFEF] px-3 mdd:w-full lgg:mb-0 lgg:min-h-screen lgg:w-[50%] xll:w-[30%]">
                 <div class="w-full my-auto">
                     <div class="w-full my-auto">
-                        <img src="{{ asset('storage/' . $event->organizer->company_logo ) }}" class="w-40 h-40 mx-auto my-auto mt-5 rounded-full lgg:mt-0"
+                        <img src="{{ asset('storage/' . $event->organizer->user->avatar ) }}" class="w-40 h-40 mx-auto my-auto mt-5 rounded-full lgg:mt-0"
                             alt="">
                         <div class="text-center">
                             <h1 class="mt-3 text-[20px] font-[400] mdd:text-[20px] xll:text-[26px]">{{ $event->event_host }}

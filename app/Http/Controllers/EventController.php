@@ -30,7 +30,7 @@ class EventController extends Controller
                             ->get();
 
             // Pass the event data to the view
-            return view('dashboard.events.index', ['event_data' => $event_data]);
+            return view('dashboard.events.index', ['event_data' => $event_data, 'title' => 'Events']);
         } else {
             // If no sport organizer is found for the user, redirect to the home page with an error message
             return redirect()->route('home')->with('error', 'Sport Organizer not found.');
@@ -49,6 +49,7 @@ class EventController extends Controller
             return redirect()->route('homeDash')->with('error', 'Event is not verified.');
         }
         return view('dashboard.events.detail', [
+            'title' => 'Detail Event',
             'event' => $event,
         ]);
     }
@@ -66,15 +67,15 @@ class EventController extends Controller
         foreach ($participants as $participant) {
             $participant->joined_at_human = Carbon::parse($participant->joined_at)->diffForHumans();
         }
-
-        return view('dashboard.events.view-participants', compact('event', 'participants'));
+        $title = 'Participants';
+        return view('dashboard.events.view-participants', compact('event', 'participants', 'title'));
     }
 
     // Render the add sport form, or handle the sport type submission
     public function addSport(Request $request)
     {   
         if ($request->ismethod('get')) {
-            return view('dashboard/events/add-sport');
+            return view('dashboard.events.add-sport', ['title' => 'Add Sport']);
         }
 
         // Validate the input for sport type
@@ -93,7 +94,7 @@ class EventController extends Controller
     public function addMap(Request $request)
     {
         if ($request->isMethod('get')) {
-            return view('dashboard/events/add-map');
+            return view('dashboard.events.add-map', ['title' => 'Add Map']);
         }
 
         try {
@@ -130,7 +131,7 @@ class EventController extends Controller
     public function addEvent()
     {
         // dd(session('sport_type'));
-        return view('dashboard.events.add-event');
+        return view('dashboard.events.add-event', ['title' => 'Add Event']);
     }
     
     // Handle event creation and save it in the database
@@ -214,7 +215,10 @@ class EventController extends Controller
             return redirect('dashboard-event')->with('error', 'Event is not verified.');
         }
 
-        return view('dashboard.events.edit-event', compact('event'));
+        return view('dashboard.events.edit-event',[
+            'title' => 'Edit Event',
+            'event' => $event
+        ]);
     }
 
     // Handle event update and save changes in the database
@@ -281,7 +285,7 @@ class EventController extends Controller
     // Display the event evaluation page
     public function evaluationEvent()
     {
-        return view('evaluation-event');
+        return view('evaluation-event', ['title' => 'Event']);
     }
     
 

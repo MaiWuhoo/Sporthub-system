@@ -19,7 +19,7 @@ class DashboardController extends Controller
         $data = [
             'title' => 'Dashboard',
             'titlePage' => 'Dashboard',
-            'username' => 'Hello, Abu',
+            'username' => 'Abu',
             'event_no_verify' => $eventNoVerify,
             'user_no_verify' => $userNoVerify,
             'manager' => $manager,

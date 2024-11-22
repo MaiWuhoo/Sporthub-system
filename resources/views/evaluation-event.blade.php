@@ -1,4 +1,5 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
      {{-- menu user after login --}}
      <x-layout.menu-user />
         <section class="container mx-auto">
