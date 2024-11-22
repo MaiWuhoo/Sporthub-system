@@ -51,7 +51,8 @@ class UserController extends Controller
         }elseif($user->role === 'sport_enthusiast'){
             $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
         }
-        return view('dashboard/users/profile', [
+        return view('dashboard.users.profile', [
+            'title' => 'Profile',
             'organizer' => $organizer,
             'enthusiast' => $enthusiast,
         ]);
@@ -73,6 +74,7 @@ class UserController extends Controller
             $enthusiast->day = $date->format('d');
         }
         return view('dashboard.users.myprofile', [
+            'title' => 'Profile',
             'organizer' => $organizer,
             'enthusiast' => $enthusiast,
         ]);
@@ -90,6 +92,7 @@ class UserController extends Controller
             $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
         }
         return view('dashboard.users.edit-password', [
+            'title' => 'Change Password',
             'enthusiast' => $enthusiast,
             'organizer' => $organizer,
         ]);
@@ -260,7 +263,7 @@ class UserController extends Controller
         $manager->day = $date->format('d');
 
         $data = [
-            'title' => 'User',
+            'title' => 'Manager Profile',
             'titlePage' => 'user',
             'username' => 'Managers',
             'manager' => $manager,
@@ -270,7 +273,7 @@ class UserController extends Controller
 
     public function saveProfileManager(Request $request, $id)
     {
-        // Validasi data
+        // Validation 
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $id,
@@ -279,16 +282,13 @@ class UserController extends Controller
             'day' => 'required|numeric|between:1,31',
             'month' => 'required|numeric|between:1,12',
             'year' => 'required|numeric|between:1970,' . date('Y'),
-            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
-            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
         ]);
 
         $date_birth = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
 
-        // Ambil data user berdasarkan ID
         $user = User::findOrFail($id);
-
-        // Menyimpan email
         $user->email = $request->email;
 
         // Cek apakah ada file avatar yang diupload
@@ -309,7 +309,7 @@ class UserController extends Controller
             $user->cover_profile = $user->cover_profile ?? null;
         }
 
-        // Simpan perubahan pada tabel users
+        // Save on table 
         $user->save();
 
         // Update atau buat entri baru pada tabel sport_enthusiasts
@@ -334,7 +334,7 @@ class UserController extends Controller
         $manager = CommunityManager::where('user_id', $user->id)->first();
 
         $data = [
-            'title' => 'User',
+            'title' => 'Change Password Manager',
             'titlePage' => 'user',
             'username' => 'Managers',
             'manager' => $manager,
@@ -357,7 +357,7 @@ class UserController extends Controller
         }
 
         $data = [
-            'title' => 'User',
+            'title' => 'Verify Users',
             'titlePage' => 'user',
             'username' => 'Managers',
         ];

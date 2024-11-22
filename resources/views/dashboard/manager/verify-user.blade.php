@@ -7,7 +7,8 @@
             <!-- Profile Image Section -->
             <div class="w-full h-auto mb-4 bg-zinc-200 lg:w-2/5 lg:h-4/5 lg:mb-0">
                 <div class="mb-2 mt-7">
-                    <img class="w-1/3 mx-auto rounded-full lg:w-2/6 h-1/3 lg:h-2/6" src="{{ asset('assets/img/user-lego.jpg') }}" alt="Profile Image">
+                    <img class="w-1/3 mx-auto rounded-full lg:w-2/6 h-1/3 lg:h-2/6" src="{{ asset('assets/img/user.png') }}" alt="Profile Image">
+                
                 </div>
                 <h1 class="px-3 mb-4 text-xl font-semibold text-center lg:text-lg">
                     {{ $user->role === 'sport_enthusiast' ? $userDetail->fullname : $userDetail->company_name }}
