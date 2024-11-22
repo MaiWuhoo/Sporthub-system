@@ -21,6 +21,7 @@ class SportOrganizer extends Model
         'company_phone',
         'company_ssm',
         'company_logo',
+        'company_address',
         'preferred_sport',
     ];
 

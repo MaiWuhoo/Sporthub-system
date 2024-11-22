@@ -18,7 +18,7 @@
                 <label onclick="submitForm('football')" class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl cursor-pointer hover:bg-gray-200 active:scale-105">
                     <input type="radio" name="sport_type" value="football" class="hidden">
                     <img src="{{ asset('assets/img/soccer.png') }}" class="mx-auto" alt="football">
-                    <h1 class="mt-4">football</h1>
+                    <h1 class="mt-4 uppercase">football</h1>
                 </label>
     
                 <!-- basketball -->
@@ -44,7 +44,7 @@
                 <label onclick="submitForm('martial_arts')" class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl cursor-pointer hover:bg-gray-200 active:scale-105">
                     <input type="radio" name="sport_type" value="martial_arts" class="hidden">
                     <img src="{{ asset('assets/img/Wrestling.png') }}" class="mx-auto" alt="martial_arts">
-                    <h1 class="mt-4 uppercase">martial_arts</h1>
+                    <h1 class="mt-4 uppercase">martial arts</h1>
                 </label>
                 <!-- squash -->
                 <label onclick="submitForm('squash')" class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl cursor-pointer hover:bg-gray-200 active:scale-105">

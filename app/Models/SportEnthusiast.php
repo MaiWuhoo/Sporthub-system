@@ -21,6 +21,7 @@ class SportEnthusiast extends Model
         'phone',
         'date_birth',
         'gender',
+        'address',
         'preferred_sport',
     ];
 

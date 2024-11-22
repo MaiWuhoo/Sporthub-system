@@ -3,9 +3,9 @@
         @if (auth()->user()->isSportOrganizer())
             <a class="mr-5" href="{{ route('view-event') }}">EVENT</a>
         @else
-            <a class="mr-5" href="{{ route('view-event') }}">GAMES</a>
+            <a class="mr-5" href="{{ route('homeDash') }}">GAMES</a>
         @endif
-        <a class="mr-5" href="#">MY PROFILE</a>
-        <a class="mr-5" href="#">UPDATE PASSWORD</a>
+        <a class="mr-5" href="{{ route('dashboard-user-profile') }}">MY PROFILE</a>
+        <a class="mr-5" href="{{ route('dashboard-user-edit-password') }}">UPDATE PASSWORD</a>
     </section>
 </div>

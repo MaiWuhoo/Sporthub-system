@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use App\Models\SportEnthusiast;
 use App\Models\User;
+use App\Providers\Traits\HasProfileImage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -12,10 +15,149 @@ class HomeController extends Controller
     {
         return view('home');
     }
-    public function homeDash()
+
+    // public function homeDash(Request $request)
+    // {
+    //     // Menangkap parameter pencarian
+    //     $searchTerm = $request->input('search_event');
+    //     $place = $request->input('place');
+    //     $time = $request->input('time');
+    //     $limit = $request->input('limit', 3); // Default ambil 3 event
+    //     $offset = $request->input('offset', 0); // Default mulai dari 0
+
+    //     // Query dasar untuk event yang belum dimulai
+    //     $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
+
+    //     // Jika ada pencarian berdasarkan nama event
+    //     if ($searchTerm) {
+    //         $eventsQuery = $eventsQuery->where('event_name', 'like', '%' . $searchTerm . '%');
+    //     }
+
+    //     // Jika ada pencarian berdasarkan tempat
+    //     if ($place) {
+    //         $eventsQuery = $eventsQuery->where('address', 'like', '%' . $place . '%');
+    //     }
+
+    //     // Jika ada pencarian berdasarkan waktu
+    //     if ($time) {
+    //         $eventsQuery = $eventsQuery->where('start_time', 'like', '%' . $time . '%');
+    //     }
+
+    //     // Tambahkan limit dan offset
+    //     $events = $eventsQuery->offset($offset)->limit($limit)->get();
+
+    //     // Menambahkan jumlah peserta ke setiap event
+    //     foreach ($events as $event) {
+    //         $event->participants_count = $event->participants()->count();
+    //     }
+
+    //     // Cek jika tidak ada event yang ditemukan (untuk pencarian awal saja)
+    //     $message = '';
+    //     if ($offset == 0 && $events->isEmpty()) {
+    //         $message = 'Event not found. Please try again with different search criteria.';
+    //     }
+
+    //     // Kirim response JSON jika request melalui AJAX
+    //     if ($request->ajax()) {
+    //         return response()->json([
+    //             'events' => $events,
+    //         ]);
+    //     }
+
+    //     // Kirim data ke view
+    //     return view('dashboard.home', compact('events', 'message'));
+    // }
+
+    public function homeDash(Request $request)
     {
-        return view('dashboard/home');
+        // Menangkap parameter filter dan pencarian
+        $searchTerm = $request->input('search_event'); // Nama event
+        $place = $request->input('place'); // Lokasi
+        $time = $request->input('time'); // Waktu
+        $dayType = $request->input('day_type'); // Weekdays atau Weekend
+        $sportType = $request->input('sport_type'); // Jenis olahraga
+        $limit = $request->input('limit', 3); // Default ambil 3 event
+        $offset = $request->input('offset', 0); // Default mulai dari 0
+
+        // Query dasar untuk event yang belum dimulai
+        $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
+
+        // Filter berdasarkan pencarian nama event
+        if ($searchTerm) {
+            $eventsQuery = $eventsQuery->where('event_name', 'like', '%' . $searchTerm . '%');
+        }
+
+        // Filter berdasarkan lokasi
+        if ($place) {
+            $eventsQuery = $eventsQuery->where('address', 'like', '%' . $place . '%');
+        }
+
+        // Filter berdasarkan waktu
+        if ($time) {
+            $eventsQuery = $eventsQuery->where('start_time', 'like', '%' . $time . '%');
+        }
+
+        // Filter berdasarkan Weekdays atau Weekend
+        if ($dayType) {
+            $eventsQuery = $eventsQuery->where(function ($query) use ($dayType) {
+                if ($dayType == 'weekdays') {
+                    $query->whereRaw('DAYOFWEEK(date_of_event) BETWEEN 2 AND 6'); // Senin-Jumat
+                } elseif ($dayType == 'weekend') {
+                    $query->whereRaw('DAYOFWEEK(date_of_event) IN (1, 7)'); // Sabtu-Minggu
+                }
+            });
+        }
+
+        // Filter berdasarkan Sport Type
+        if ($sportType) {
+            $eventsQuery = $eventsQuery->where('sport_type', $sportType);
+        }
+
+        // Tambahkan limit dan offset
+        $events = $eventsQuery->offset($offset)->limit($limit)->get();
+
+        // Menambahkan jumlah peserta ke setiap event
+        foreach ($events as $event) {
+            $event->participants_count = $event->participants()->count();
+        }
+
+        // Sport types untuk dropdown
+        $sportTypes = Event::select('sport_type')->distinct()->pluck('sport_type');
+
+        // Cek jika tidak ada event yang ditemukan (untuk pencarian awal saja)
+        $message = '';
+        if ($offset == 0 && $events->isEmpty()) {
+            $message = 'Event not found. Please try again with different search criteria.';
+        }
+
+        // Kirim response JSON jika request melalui AJAX
+        if ($request->ajax()) {
+            return response()->json([
+                'events' => $events,
+            ]);
+        }
+
+        // Kirim data ke view
+        return view('dashboard.home', compact('events', 'sportTypes', 'message'));
     }
+
+
+    // Load more
+    public function loadMoreEvents(Request $request)
+    {
+        $offset = $request->get('offset', 0);
+        $limit = 3; // Jumlah event yang ditampilkan setiap load more
+
+        $events = Event::orderBy('date_of_event', 'asc') // Urutkan sesuai kebutuhan
+            ->skip($offset)
+            ->take($limit)
+            ->get();
+
+        return response()->json([
+            'events' => $events
+        ]);
+    }
+    
 
     public function informationPage($id)
     {

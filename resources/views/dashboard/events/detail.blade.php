@@ -48,11 +48,47 @@
                         <p class="w-[90%] font-dmsans text-[15px] font-[500] leading-10 mdd:w-[50%]">{{ $event->description }}</p>
                     </div>
                 </div>
+                @if (auth()->user()->isSportOrganizer())
                 <a href="{{ route('dashboard-event-edit', ['id' => $event->id]) }}">
                     <div class="mx-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full bg-[#4C4D8B] font-dmsans font-[400] text-white">
                         <button class="w-full p-4 text-[12px] sm:text-[16px]">EDIT EVENTS DETAILS</button>
                     </div>
-                </a>    
+                </a>
+                @endif
+                @if (auth()->user()->isSportEnthusiast())
+                <form id="joinGameForm" action="{{ route('join-game.post', ['eventId' => $event->id]) }}" method="POST">
+                    @csrf
+                    <div class="ml-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full border border-slate-900 bg-[#F5167E] font-dmsans font-[400] text-white active:scale-105">
+                        <button 
+                            type="button" 
+                            class="w-full p-4 text-[12px] sm:text-[16px]" 
+                            onclick="confirmJoin('{{ route('join-game.post', ['eventId' => $event->id]) }}')"
+                        >
+                            JOIN NOW
+                        </button>
+                    </div>
+                </form>
+                <script>
+                    function confirmJoin(actionUrl) {
+                        Swal.fire({
+                            title: 'Are you sure?',
+                            text: "Do you want to join this game?",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes, join now!'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Set the form action and submit it
+                                const form = document.getElementById('joinGameForm');
+                                form.action = actionUrl;
+                                form.submit();
+                            }
+                        });
+                    }
+                </script>
+                @endif
             </x-layout.box-temp>
         </section>
 

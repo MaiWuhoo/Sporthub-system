@@ -17,12 +17,6 @@ Route::get('/evaluation-profile', [HomeController::class, 'evaluationProfile'])-
 Route::get('/information/{id}', [HomeController::class, 'informationPage'])->name('information-page');
 Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'])->name('information-page.submit');
 
-// games
-Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
-Route::get('/game/join', [GamesController::class, 'join'])->name('dashboard-game-join');
-// users
-Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
-
 
 // Authentication Routes (Guest only)
 Route::middleware('guest')->group(function () {
@@ -57,6 +51,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
         Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
+
+        // comunity profile
+        Route::get('/manager/profile', [UserController::class, 'profileManager'])->name('manager-profile');
+        Route::post('/manager/save-profile-manager/{id}', [UserController::class, 'saveProfileManager'])->name('save-profile-manager');
+
+        Route::get('/manager/edit-password', [UserController::class, 'editPasswordManager'])->name('manager-edit-password');
+        // Route::post('/manager/update-password/{id}', [UserController::class, 'updatePasswordManager'])->name('manager-update-password');
     });
 
 
@@ -79,15 +80,12 @@ Route::middleware('auth')->group(function () {
         // Evaluation Event
         Route::get('/evaluation-event', [EventController::class, 'evaluationEvent'])->name('evaluation-event');
 
-        // View detail Event 
-        Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
-
         // View edit Event 
         Route::get('/dash/event/edit/{id}', [EventController::class, 'editEvent'])->name('dashboard-event-edit');
         Route::post('/dash/event/edit/{id}', [EventController::class, 'updateEvent'])->name('dashboard-event-edit.post');
 
         // Participants Event
-        Route::get('/dash/event/participant', [EventController::class, 'participants'])->name('dashboard-event-participant');
+        Route::get('/dash/event/participant/{id}', [EventController::class, 'participants'])->name('dashboard-event-participant');
 
         // Check verify event
         Route::get('/dash/event/status', [EventController::class, 'checkEventVerificationStatus'])->name('check-event-status');
@@ -98,7 +96,31 @@ Route::middleware('auth')->group(function () {
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/dash', [HomeController::class, 'homeDash'])->name("homeDash");
+        Route::get('/dash', [HomeController::class, 'homeDash'])->name('homeDash');
+        // users
+        Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
+        Route::get('/user/myprofile', [UserController::class, 'myProfile'])->name('dashboard-user-myprofile');
+        Route::get('/user/edit-password', [UserController::class, 'editPassword'])->name('dashboard-user-edit-password');
+        Route::post('/user/edit-password/{id}', [UserController::class, 'updatePassword'])->name('update-password');
+
+        Route::post('/user/save-profile-enthusiast/{id}', [UserController::class, 'saveProfileEnthusiast'])->name('save-profile-enthusiast');
+
+        Route::post('/user/save-profile/{id}', [UserController::class, 'saveProfileOrganizer'])->name('save-profile-organizer');
+
+        // View detail Event 
+        Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
+
+        // games
+        Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
+        // Route::get('/game/join/{eventId}', [GamesController::class, 'join'])->name('game-join');
+        Route::post('/game/join/participant/{eventId}', [GamesController::class, 'joinGame'])->name('join-game.post');
+
+        // Success page join game
+        Route::get('/game/success-join', [GamesController::class, 'successJoin'])->name('success-join');
+
+        // Load More
+        // Route::get('/events/load-more', [EventController::class, 'loadMoreEvents'])->name('events.load-more');
+
     });
 
     // Routes accessible by all authenticated users

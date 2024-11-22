@@ -3,6 +3,7 @@
         integrity="sha256-KzZiKy0DWYsnwMF+X1DvQngQ2/FxF7MF3Ff72XcpuPs=" crossorigin="anonymous"></script>
     @vite('resources/js/script.js')
 
+    {{-- Alert message --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         function confirmLogout(logoutUrl) {
@@ -70,8 +71,29 @@
         }
     </script>
 
-
-
+    {{-- Function to preview image --}}
+    <script>
+        function previewImage(input, previewId) {
+                        const file = input.files[0];
+                        const preview = document.getElementById(previewId);
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                preview.src = e.target.result;
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    }
+                
+                    // Event listeners for Avatar and Cover Image
+                    document.getElementById('avatar').addEventListener('change', function() {
+                        previewImage(this, 'avatarPreview');
+                    });
+                
+                    document.getElementById('cover_profile').addEventListener('change', function() {
+                        previewImage(this, 'coverPreview');
+                    });
+    </script>
     </body>
 
     </html>

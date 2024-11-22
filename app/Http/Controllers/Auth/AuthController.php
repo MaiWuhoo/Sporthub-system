@@ -11,6 +11,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
+
 
 class AuthController extends Controller
 {
@@ -36,58 +38,65 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         try {
-            // Validate login form
+            // Validate login form input
             $request->validate([
-                'email' => 'required|email',
+                'email' => 'required|email|exists:users,email',
                 'password' => 'required',
             ], [
-                'email.required' => 'Email is required',
-                'email.email' => 'Please provide a valid email address',
-                'password.required' => 'Password is required',
+                'email.required' => 'Email is required.',
+                'email.email' => 'Please provide a valid email address.',
+                'email.exists' => 'The provided email does not match our records.',
+                'password.required' => 'Password is required.',
             ]);
 
-            $infoLogin = [
+            // Extract login credentials
+            $credentials = [
                 'email' => $request->email,
                 'password' => $request->password,
             ];
 
-            // check user verify before login
-            $check = User::where('email', $request->email)->first();
-            // check user verify
-            if ($check->verify == 'N') {
-                session(['pending_verification_email' => $check->email]);
-                return redirect()->route('evaluation-profile')->with('success', 'Information updated successfully!');
+            // Check if user exists and is verified
+            $user = User::where('email', $request->email)->first();
+            if ($user->verify === 'N') {
+                session(['pending_verification_email' => $user->email]);
+                return redirect()->route('evaluation-profile')
+                    ->with('success', 'Your account is pending verification. Please complete your profile.');
             }
 
-            // Check if email and password are correct
-            if (!Auth::attempt($infoLogin)) {
-                // Redirect back with an error if login fails
-                return redirect()->back()->withErrors(['error' => 'Incorrect email or password!'])->withInput();
+            // Attempt login
+            if (!Auth::attempt($credentials)) {
+                return redirect()->back()
+                    ->withErrors(['password' => 'The provided password is incorrect.'])
+                    ->withInput();
             }
 
             // Regenerate session to prevent session fixation attacks
             $request->session()->regenerate();
-            $user = Auth::user();
+            $loggedInUser = Auth::user();
 
-            // Check Role and redirect based on user role
-            if ($user->role == 'sport_organizer')
-                // dd($user->sportOrganizer->id);
-                return redirect()->route('homeDash')->with('success', 'Login successful as Sport Organizer!');
-
-            if ($user->role == 'sport_enthusiast')
-                return redirect()->route('homeDash')->with('success', 'Login successful as Sport Enthusiast!');
-
-            if ($user->role == 'community_manager')
-                return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
-
-            // jika role tidak ditemukan
-            return redirect()->route('home')->with('error', 'User role not recognized.')
-                ->withInput(); // Keeps input data after failed login
-        } catch (\Exception $e) {
-            // Catch any unexpected errors and redirect back with a generic error message
-            return redirect()->back()->with('error', 'An unexpected error occurred. Please try again.')->withInput();
+            // Redirect user based on role
+            switch ($loggedInUser->role) {
+                case 'sport_organizer':
+                    return redirect()->route('homeDash')->with('success', 'Login successful as Sport Organizer!');
+                case 'sport_enthusiast':
+                    return redirect()->route('homeDash')->with('success', 'Login successful as Sport Enthusiast!');
+                case 'community_manager':
+                    return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
+                default:
+                    return redirect()->route('home')->withErrors(['role' => 'User role not recognized.']);
+            }
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Return validation error messages to the view
+            return redirect()->back()->withErrors($e->errors())->withInput();
+        } catch (\Throwable $e) {
+            // Redirect back with a generic error message
+            return redirect()->back()
+                ->withErrors(['error' => 'An unexpected error occurred. Please try again later.'])
+                ->withInput();
         }
     }
+
+    
 
 
     public function registerSportEnthusiast(Request $request)
@@ -160,7 +169,7 @@ class AuthController extends Controller
 
         // Handle logo file upload
         if ($request->hasFile('company_logo')) {
-            $data['company_logo'] = $request->file('company_logo')->store('logos', 'public');
+            $data['company_logo'] = $request->file('company_logo')->store('company_logo', 'public');
         }
 
         // Proses registrasi

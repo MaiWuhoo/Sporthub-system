@@ -21,8 +21,8 @@
                                 class="fa-solid fa-close text-md group-hover:text-red-700"></i></button>
 
                         <div class="mt-5 md:mt-0">
-                            <h4 class="text-[20px] font-bold">{{ $event->sport_type }}</h4>
-                            <p>{{ $event->event_name }}</p>
+                            <h4 class="text-[20px] font-bold uppercase">{{ $event->sport_type }}</h4>
+                            <p class="capitalize">{{ $event->event_name }}</p>
                         </div>
                         <div class="flex items-center gap-5">
                             <img src="{{ asset('assets/icons/Calendar.png') }}" class="w-[45px] h-[38px]"
@@ -46,12 +46,12 @@
                                 <a href="{{ route('dashboard-event-detail', ['id' => $event->id]) }}"
                                     class="h-[50px] shadow bg-[#070942] text-white flex items-center justify-center rounded-md text-[12px] w-[110px] xl:w-[130px]">View
                                     Game</a>
-                                <button
-                                    class="h-[50px] shadow bg-[#070942] text-white rounded-md text-[12px] w-[110px] xl:w-[130px]">View
-                                    Participants</button>
+                                <a href="{{ route('dashboard-event-participant', ['id' => $event->id]) }}"
+                                    class="h-[50px] shadow bg-[#070942] text-white rounded-md flex items-center justify-center text-[12px] w-[110px] xl:w-[130px]">View
+                                    Participants</a>
                             </div>
                         @else
-                            <p class="p-2 bg-yellow-300 text-yellow-600 shadow rounded-xl text-center">
+                            <p class="p-2 text-center text-yellow-600 bg-yellow-300 shadow rounded-xl">
                                 waiting for verification</p>
                         @endif
                     </section>

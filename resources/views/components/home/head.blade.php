@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,3 +32,4 @@
     <script src="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.js') }}"></script>
 </head>
 <body>
+    @yield('content')
