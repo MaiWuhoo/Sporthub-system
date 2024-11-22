@@ -15,41 +15,42 @@
             <x-layout.box-temp title="MY PROFILE">
                 {{-- content box temp --}}
                 <div class="mx-auto w-[98%] font-alatsi text-[15px] font-[400] leading-[20px]">
-                    <div class="">
+                    <!-- Avatar Section -->
+                    <div>
                         <h1>Avatar</h1>
-                        <div class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%]">
-                            <label class="mx-auto" for="avatar">
-                                <div class="flex flex-col items-center justify-center w-full h-full px-5">
-                                    <img src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}"
-                                        class="object-contain w-[80%] h-[80%] mx-auto" alt="photo profile">
-                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO UPLOAD</p>
-                                </div>
+                        <div class="mt-3 flex h-[155px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[40%] lg:w-[14%] overflow-hidden py-5">
+                            <label class="flex flex-col items-center justify-center w-full h-full" for="avatar">
+                                <img id="avatarPreview"
+                                    src="{{ asset('storage/' . ($enthusiast->user->avatar ?? $organizer->user->avatar ?? 'default-avatar.png')) }}"
+                                    class="object-cover w-[40%] h-full"
+                                    alt="Photo Profile">
+                                <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO UPLOAD</p>
                             </label>
                         </div>
-                        
-                        <input id="avatar" type="file" class="hidden" name="avatar">
+                        <input id="avatar" type="file" class="hidden" name="avatar" accept="image/*">
                         @error('avatar')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                     </div>
+                
+                    <!-- Cover Image Section -->
                     <div class="mt-16 mb-10">
                         <h1>Cover Image</h1>
-                        <div
-                            class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[60%] lg:w-[44%]">
-                            <label class="mx-auto" for="cover_profile">
-                                <div class="">
-                                    <img src={{ asset('storage/' . ($enthusiast->user->cover_profile ?? $organizer->user->cover_profile ?? 'default-avatar.png') ) }} class="mx-auto w-[60%] h-[10%]" alt="Cover">
-                                    <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO
-                                        UPLOAD</p>
-                                </div>
+                        <div class="mt-3 flex h-[242px] w-full cursor-pointer items-center justify-center border-[1px] bg-[#EAEAEA] md:w-[60%] lg:w-[44%] overflow-hidden pb-5">
+                            <label class="flex flex-col items-center justify-center w-full h-full" for="cover_profile">
+                                <img id="coverPreview"
+                                    src="{{ asset('storage/' . ($enthusiast->user->cover_profile ?? $organizer->user->cover_profile ?? 'default-avatar.png')) }}"
+                                    class="object-cover w-full h-full"
+                                    alt="Cover Image">
+                                <p class="mt-3 text-center font-akshar text-[11px] font-[400] leading-[15px]">CLICK TO UPLOAD</p>
                             </label>
                         </div>
-                        <input id="cover_profile" type="file" class="hidden" name="cover_profile">
+                        <input id="cover_profile" type="file" class="hidden" name="cover_profile" accept="image/*">
                         @error('cover_profile')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                     </div>
-                </div>
+                </div>                
             </x-layout.box-temp>
         </section>
 
@@ -196,9 +197,11 @@
             </div>
         </div>
 
-        <div
-            class="mx-auto mb-44 mt-5 w-full rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%]">
-            <button type="submit">Save Profile</button>
+        <div class="flex justify-center group">
+            <button type="submit"
+                class="mx-auto mb-44 mt-5 w-full rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%] group-active:scale-105">
+                <span>Save Profile</span>
+            </button>
         </div>
     </form>
 
