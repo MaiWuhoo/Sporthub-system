@@ -1,4 +1,5 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     @if ($event->event_verify !== 'V')
         <script>
             // Redirect to 'dash/event' if the event is not verified

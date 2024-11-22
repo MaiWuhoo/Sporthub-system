@@ -2,6 +2,7 @@
             use Carbon\Carbon;
         @endphp
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     @include('sweetalert::alert')
     {{-- main content start --}}
     {{-- menu user after login --}}

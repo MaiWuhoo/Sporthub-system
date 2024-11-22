@@ -1,4 +1,5 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
 
     {{-- menu user after login --}}

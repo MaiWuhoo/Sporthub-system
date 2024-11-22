@@ -11,144 +11,94 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    // Display the home page
     public function index()
     {
-        return view('home');
+        return view('home', ['title' => 'Home']);
     }
 
-    // public function homeDash(Request $request)
-    // {
-    //     // Menangkap parameter pencarian
-    //     $searchTerm = $request->input('search_event');
-    //     $place = $request->input('place');
-    //     $time = $request->input('time');
-    //     $limit = $request->input('limit', 3); // Default ambil 3 event
-    //     $offset = $request->input('offset', 0); // Default mulai dari 0
-
-    //     // Query dasar untuk event yang belum dimulai
-    //     $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
-
-    //     // Jika ada pencarian berdasarkan nama event
-    //     if ($searchTerm) {
-    //         $eventsQuery = $eventsQuery->where('event_name', 'like', '%' . $searchTerm . '%');
-    //     }
-
-    //     // Jika ada pencarian berdasarkan tempat
-    //     if ($place) {
-    //         $eventsQuery = $eventsQuery->where('address', 'like', '%' . $place . '%');
-    //     }
-
-    //     // Jika ada pencarian berdasarkan waktu
-    //     if ($time) {
-    //         $eventsQuery = $eventsQuery->where('start_time', 'like', '%' . $time . '%');
-    //     }
-
-    //     // Tambahkan limit dan offset
-    //     $events = $eventsQuery->offset($offset)->limit($limit)->get();
-
-    //     // Menambahkan jumlah peserta ke setiap event
-    //     foreach ($events as $event) {
-    //         $event->participants_count = $event->participants()->count();
-    //     }
-
-    //     // Cek jika tidak ada event yang ditemukan (untuk pencarian awal saja)
-    //     $message = '';
-    //     if ($offset == 0 && $events->isEmpty()) {
-    //         $message = 'Event not found. Please try again with different search criteria.';
-    //     }
-
-    //     // Kirim response JSON jika request melalui AJAX
-    //     if ($request->ajax()) {
-    //         return response()->json([
-    //             'events' => $events,
-    //         ]);
-    //     }
-
-    //     // Kirim data ke view
-    //     return view('dashboard.home', compact('events', 'message'));
-    // }
-
+    // Display the dashboard with filtered events
     public function homeDash(Request $request)
     {
-        // Menangkap parameter filter dan pencarian
-        $searchTerm = $request->input('search_event'); // Nama event
-        $place = $request->input('place'); // Lokasi
-        $time = $request->input('time'); // Waktu
-        $dayType = $request->input('day_type'); // Weekdays atau Weekend
-        $sportType = $request->input('sport_type'); // Jenis olahraga
-        $limit = $request->input('limit', 3); // Default ambil 3 event
-        $offset = $request->input('offset', 0); // Default mulai dari 0
+        // Capture filter and search parameters
+        $searchTerm = $request->input('search_event'); // Event name
+        $place = $request->input('place'); // Location
+        $time = $request->input('time'); // Time
+        $dayType = $request->input('day_type'); // Weekdays or Weekend
+        $sportType = $request->input('sport_type'); // Sport type
+        $limit = $request->input('limit', 3); // Default: fetch 3 events
+        $offset = $request->input('offset', 0); // Default: start from 0
 
-        // Query dasar untuk event yang belum dimulai
+        // Base query for upcoming events
         $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
 
-        // Filter berdasarkan pencarian nama event
+        // Filter by event name
         if ($searchTerm) {
             $eventsQuery = $eventsQuery->where('event_name', 'like', '%' . $searchTerm . '%');
         }
 
-        // Filter berdasarkan lokasi
+        // Filter by location
         if ($place) {
             $eventsQuery = $eventsQuery->where('address', 'like', '%' . $place . '%');
         }
 
-        // Filter berdasarkan waktu
+        // Filter by time
         if ($time) {
             $eventsQuery = $eventsQuery->where('start_time', 'like', '%' . $time . '%');
         }
 
-        // Filter berdasarkan Weekdays atau Weekend
+        // Filter by weekdays or weekends
         if ($dayType) {
             $eventsQuery = $eventsQuery->where(function ($query) use ($dayType) {
                 if ($dayType == 'weekdays') {
-                    $query->whereRaw('DAYOFWEEK(date_of_event) BETWEEN 2 AND 6'); // Senin-Jumat
+                    $query->whereRaw('DAYOFWEEK(date_of_event) BETWEEN 2 AND 6'); // Monday-Friday
                 } elseif ($dayType == 'weekend') {
-                    $query->whereRaw('DAYOFWEEK(date_of_event) IN (1, 7)'); // Sabtu-Minggu
+                    $query->whereRaw('DAYOFWEEK(date_of_event) IN (1, 7)'); // Saturday-Sunday
                 }
             });
         }
 
-        // Filter berdasarkan Sport Type
+        // Filter by sport type
         if ($sportType) {
             $eventsQuery = $eventsQuery->where('sport_type', $sportType);
         }
 
-        // Tambahkan limit dan offset
+        // Apply limit and offset
         $events = $eventsQuery->offset($offset)->limit($limit)->get();
 
-        // Menambahkan jumlah peserta ke setiap event
+        // Add the number of participants to each event
         foreach ($events as $event) {
             $event->participants_count = $event->participants()->count();
         }
 
-        // Sport types untuk dropdown
+        // Fetch sport types for the dropdown menu
         $sportTypes = Event::select('sport_type')->distinct()->pluck('sport_type');
 
-        // Cek jika tidak ada event yang ditemukan (untuk pencarian awal saja)
+        // Check if no events are found (only for initial search)
         $message = '';
         if ($offset == 0 && $events->isEmpty()) {
             $message = 'Event not found. Please try again with different search criteria.';
         }
 
-        // Kirim response JSON jika request melalui AJAX
+        // Respond with JSON if the request is AJAX
         if ($request->ajax()) {
             return response()->json([
                 'events' => $events,
             ]);
         }
 
-        // Kirim data ke view
-        return view('dashboard.home', compact('events', 'sportTypes', 'message'));
+        $title = 'Home';
+        // Pass data to the view
+        return view('dashboard.home', compact('events', 'sportTypes', 'message', 'title'));
     }
 
-
-    // Load more
+    // Load more events for infinite scrolling or pagination
     public function loadMoreEvents(Request $request)
     {
         $offset = $request->get('offset', 0);
-        $limit = 3; // Jumlah event yang ditampilkan setiap load more
+        $limit = 3; // Number of events to load per request
 
-        $events = Event::orderBy('date_of_event', 'asc') // Urutkan sesuai kebutuhan
+        $events = Event::orderBy('date_of_event', 'asc') // Sort events as needed
             ->skip($offset)
             ->take($limit)
             ->get();
@@ -158,21 +108,23 @@ class HomeController extends Controller
         ]);
     }
     
-
+    // Display the information page for a specific user
     public function informationPage($id)
     {
         $user = User::findOrFail($id);
         $sportEnthusiast = SportEnthusiast::where('user_id', $id)->first();
 
         return view('information-page', [
+            'title' => 'Information Enthusiast',
             'user' => $user,
             'sportEnthusiast' => $sportEnthusiast,
         ]);
     }
 
-
+    // Submit and save user information from the information page
     public function submitInformationPage(Request $request, $id)
     {
+        // Validate input data
         $request->validate([
             'fullname' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $id,
@@ -187,6 +139,7 @@ class HomeController extends Controller
         $user->email = $request->email;
         $user->save();
 
+        // Update or create sport enthusiast details
         SportEnthusiast::updateOrCreate(
             ['user_id' => $id],
             [
@@ -198,18 +151,18 @@ class HomeController extends Controller
             ]
         );
 
+        // Save email in session for verification purposes
         session(['pending_verification_email' => $request->email]);
 
         return redirect()->route('evaluation-profile')->with('success', 'Information updated successfully!');
     }
 
-
-
+    // Display the evaluation profile page
     public function evaluationProfile()
     {
         $email = session('pending_verification_email');
 
-        // Debug: Periksa apakah email ada di sesi
+        // Debug: Check if email exists in session
         if (!$email) {
             return redirect()->route('sign-in')->with('error', 'Please register first.');
         }
@@ -217,10 +170,12 @@ class HomeController extends Controller
         $user = User::where('email', $email)->first();
 
         if ($user && $user->verify === 'V') {
+            // Clear the session if the user is verified
             session()->forget('pending_verification_email');
             return redirect()->route('login')->with('success', 'Your account has been verified. Please log in.');
         }
-
-        return view('evaluation-profile', compact('user'));
+        $title = 'Evaluation Profile';
+        // Pass user data to the evaluation profile view
+        return view('evaluation-profile', compact('user', 'title'));
     }
 }

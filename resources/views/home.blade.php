@@ -1,15 +1,16 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
     {{-- menu user after login --}}
     {{-- <x-layout.menu-user /> --}}
     {{-- box wrapper for content --}}
     <div class="relative mx-auto -mt-5 h-[78vh] w-full">
         <!-- Background Images -->
-        <div class="relative mx-auto w-full">
+        <div class="relative w-full mx-auto">
             <img src="{{ asset('assets/img/bgjumbotron.png') }}"
                 class="absolute -z-10 mx-auto h-[80vh] w-full object-cover sm:h-[85vh] md:h-[85vh]" alt="">
         </div>
-        <div class="relative mx-auto w-full">
+        <div class="relative w-full mx-auto">
             <img src="{{ asset('assets/img/opacity80.png') }}"
                 class="absolute -z-10 mx-auto h-[80vh] w-full sm:h-[85vh] md:h-[85vh]" alt="">
         </div>
@@ -45,7 +46,7 @@
                         class="rounded-full border-2 border-white bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Sign
                         Up As
                         Sport Organizer</a>
-                    <button class="rounded-full border-2 border-white px-8 py-3 text-white md:py-4">Learn More</button>
+                    <button class="px-8 py-3 text-white border-2 border-white rounded-full md:py-4">Learn More</button>
                 </div>
             </div>
 
@@ -80,7 +81,7 @@
     </div>
 
     <div
-        class="mx-auto mt-10 block max-w-5xl justify-center py-6 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
+        class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
         <h1 class="text-center font-acme text-[20px] font-[400] sm:text-[25px] md:text-[29px] lg:text-[40px]">Upcoming
             Events</h1>
         <div
@@ -98,15 +99,15 @@
     </div>
 
 
-    <div class="mx-auto grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 font-dmsans md:grid-cols-3">
+    <div class="grid w-11/12 max-w-5xl grid-cols-1 gap-6 py-6 mx-auto font-dmsans md:grid-cols-3">
         <!-- Card 1 -->
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
                     <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
+                    <div class="items-center mt-2 mb-4 text-center">
                         <h1 class="text-sm font-bold text-indigo-600">APR</h1>
                         <p class="text-3xl font-bold text-gray-900">14</p>
                     </div>
@@ -122,7 +123,7 @@
                                 <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardlocation.png') }}
                                 alt="">
                             <div class="">
@@ -130,7 +131,7 @@
                                 <p class="text-[10px]"> Booked: Court 8, Court 6</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">
@@ -143,13 +144,13 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
                     <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
+                    <div class="items-center mt-2 mb-4 text-center">
                         <h1 class="text-sm font-bold text-indigo-600">APR</h1>
                         <p class="text-3xl font-bold text-gray-900">14</p>
                     </div>
@@ -165,7 +166,7 @@
                                 <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain"
                                 src={{ asset('assets/img/cardlocation.png') }} alt="">
                             <div class="">
@@ -173,7 +174,7 @@
                                 <p class="text-[10px]"> Booked: Court 8, Court 6</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">
@@ -186,13 +187,13 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
                     <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
+                    <div class="items-center mt-2 mb-4 text-center">
                         <h1 class="text-sm font-bold text-indigo-600">APR</h1>
                         <p class="text-3xl font-bold text-gray-900">14</p>
                     </div>
@@ -208,7 +209,7 @@
                                 <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain"
                                 src={{ asset('assets/img/cardlocation.png') }} alt="">
                             <div class="">
@@ -216,7 +217,7 @@
                                 <p class="text-[10px]"> Booked: Court 8, Court 6</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">
@@ -229,13 +230,13 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
                     <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
+                    <div class="items-center mt-2 mb-4 text-center">
                         <h1 class="text-sm font-bold text-indigo-600">APR</h1>
                         <p class="text-3xl font-bold text-gray-900">14</p>
                     </div>
@@ -251,7 +252,7 @@
                                 <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain"
                                 src={{ asset('assets/img/cardlocation.png') }} alt="">
                             <div class="">
@@ -259,7 +260,7 @@
                                 <p class="text-[10px]"> Booked: Court 8, Court 6</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">
@@ -272,13 +273,13 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
                     <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
+                    <div class="items-center mt-2 mb-4 text-center">
                         <h1 class="text-sm font-bold text-indigo-600">APR</h1>
                         <p class="text-3xl font-bold text-gray-900">14</p>
                     </div>
@@ -294,7 +295,7 @@
                                 <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain"
                                 src={{ asset('assets/img/cardlocation.png') }} alt="">
                             <div class="">
@@ -302,7 +303,7 @@
                                 <p class="text-[10px]"> Booked: Court 8, Court 6</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">
@@ -316,13 +317,13 @@
         </div>
 
 
-        <div class="overflow-hidden rounded-lg bg-white py-3 shadow-lg">
+        <div class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
             <img src={{ asset('assets/img/card.png') }} alt="Piala Suka Suki 2024"
-                class="h-48 w-full rounded-lg object-cover">
+                class="object-cover w-full h-48 rounded-lg">
             <div class="flex justify-between px-8 md:px-0 lg:p-2">
                 <div class="font-[700]">
                     <span class="text-xs text-blue-500">BADMINTON</span>
-                    <div class="mb-4 mt-2 items-center text-center">
+                    <div class="items-center mt-2 mb-4 text-center">
                         <h1 class="text-sm font-bold text-indigo-600">APR</h1>
                         <p class="text-3xl font-bold text-gray-900">14</p>
                     </div>
@@ -338,7 +339,7 @@
                                 <p class="text-[10px]"> 7:00PM - 8:00 PM</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain"
                                 src={{ asset('assets/img/cardlocation.png') }} alt="">
                             <div class="">
@@ -346,7 +347,7 @@
                                 <p class="text-[10px]"> Booked: Court 8, Court 6</p>
                             </div>
                         </div>
-                        <div class="mt-4 flex">
+                        <div class="flex mt-4">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardpeople.png') }}
                                 alt="">
                             <div class="">

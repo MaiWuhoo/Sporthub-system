@@ -27,13 +27,14 @@ class GamesController extends Controller
             ->get();
     
         return view('dashboard.games.index', [
+            'title' => 'Games',
             'games' => $games,
         ]);
     }
     
     public function successJoin()
     {
-        return view('dashboard/games/success-join');
+        return view('dashboard.games.success-join', ['title' => 'Success Joinend']);
     }
 
     public function joinGame($eventId)
