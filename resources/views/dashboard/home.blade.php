@@ -238,7 +238,8 @@
                             const endTime = new Date(event.end_time);
     
                             const eventCard = `
-                                <a href="${event.event_organizer_role === 'sport_organizer' ? '#' : '/event-detail/' + event.id}" class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+                                <a href="/dash/event/detail/${event.id}" 
+                                   class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
                                     <img src="/storage/${event.event_photo}" alt="${event.event_name}" class="object-cover w-full h-48 rounded-lg">
                                     <div class="flex justify-between px-8 md:px-0 lg:p-2">
                                         <div class="font-[700]">
@@ -310,6 +311,7 @@
                 });
         });
     </script>
+    
     
     
 </x-home.layout>
