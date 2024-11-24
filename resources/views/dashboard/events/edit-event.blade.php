@@ -100,27 +100,28 @@
                 
                 
 
-                <h3 clas="text-[20px] leading-[25px]"">DATE OF TIME</h3>
+                <h3 class="text-[20px] leading-[25px]">DATE OF TIME</h3>
                 <div class="flex w-full gap-5">
                     <div class="inline-flex flex-col">
-                        <label for="eventhost" class="text-[18px] leading-[25px]">Start Time</label>
-                        <input id="eventhost" name="start_time"
-                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="time" value="{{ old('start_time', $event->start_time) }}">
+                        <label for="start_time" class="text-[18px] leading-[25px]">Start Time</label>
+                        <input id="start_time" name="start_time"
+                            class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                            type="time" value="{{ $event->start_time}}">
                         @error('start_time')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                     </div>
                     <div class="inline-flex flex-col">
-                        <label for="eventhost" class="text-[18px] leading-[25px]">End Time</label>
-                        <input id="eventhost" name="end_time"
-                        class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
-                        type="time" value="{{ old('end_time', $event->end_time) }}">
+                        <label for="end_time" class="text-[18px] leading-[25px]">End Time</label>
+                        <input id="end_time" name="end_time"
+                            class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[18px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
+                            type="time" value="{{ $event->end_time }}">
                         @error('end_time')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                     </div>
                 </div>
+
                 
                 <div class="flex flex-col w-full">
                     <label for="eventname" class="text-[20px] leading-[25px]">NUMBER OF PARTICIPANTS</label>

@@ -29,8 +29,9 @@ class HomeController extends Controller
         $limit = $request->input('limit', 3); // Default: fetch 3 events
         $offset = $request->input('offset', 0); // Default: start from 0
 
-        // Base query for upcoming events
-        $eventsQuery = Event::where('date_of_event', '>', Carbon::now());
+        // Base query for upcoming events and exclude deleted events
+        $eventsQuery = Event::where('date_of_event', '>', Carbon::now())
+            ->where('is_delete', false); // Exclude deleted events
 
         // Filter by event name
         if ($searchTerm) {
@@ -91,6 +92,7 @@ class HomeController extends Controller
         // Pass data to the view
         return view('dashboard.home', compact('events', 'sportTypes', 'message', 'title'));
     }
+
 
     // Load more events for infinite scrolling or pagination
     public function loadMoreEvents(Request $request)
