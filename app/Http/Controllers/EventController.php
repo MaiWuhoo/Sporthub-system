@@ -224,15 +224,28 @@ class EventController extends Controller
     // Handle event update and save changes in the database
     public function updateEvent(Request $request, $id)
     {
-        // Validate all event input fields
+        // Add logic to ensure time format is H:i:s or H:i
+        $startTime = $request->start_time;
+        $endTime = $request->end_time;
+
+        // If only hours and minutes are provided, automatically add seconds
+        if (strlen($startTime) === 5) {
+            $startTime .= ':00'; // Add seconds
+        }
+
+        if (strlen($endTime) === 5) {
+            $endTime .= ':00'; // Add seconds
+        }
+
+        // Validate form data
         $request->validate([
             'event_host' => 'required|string|max:255',
             'event_name' => 'required|string|max:255',
             'day' => 'required|numeric|between:1,31',
             'month' => 'required|numeric|between:1,12',
             'year' => 'required|numeric|between:' . (date('Y')) . ',' . (date('Y') + 10),
-            'start_time' => 'required|date_format:H:i:s',
-            'end_time' => 'nullable|required|date_format:H:i:s|after:start_time',
+            'start_time' => ['required', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'], // Format H:i:s or H:i
+            'end_time' => ['required', 'after:start_time', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'], // Format H:i:s or H:i
             'max_participants' => 'required|integer|min:1',
             'fee' => 'required|numeric|min:0',
             'description' => 'required|string|max:1000',
@@ -240,47 +253,49 @@ class EventController extends Controller
         ]);
 
         try {
-            // Combine selected date fields into a single date (Y-m-d)
+            // Combine the selected day, month, and year into a single date (Y-m-d)
             $date_of_event = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
 
-            // Save event photo if uploaded
+            // Retrieve the event by its ID
+            $event = Event::findOrFail($id);
+
+            // Store the event photo if uploaded
             $photoPath = null;
             if ($request->hasFile('event_photo')) {
-                // If a new photo is uploaded, save it and update the photo path
                 $photoPath = $request->file('event_photo')->store('event_photos', 'public');
             } else {
-                // If no new photo is uploaded, retain the existing photo path
-                $event = Event::findOrFail($id);
-                $photoPath = $event->event_photo; // Use the current photo if no new one is uploaded
+                $photoPath = $event->event_photo; // If no new photo, use the existing photo path
             }
 
-            // Get the sport organizer associated with the currently authenticated user
-            $sportOrganizer = Auth::user()->sportOrganizer;
-
-            // Find the event by its ID and update its data
-            $event = Event::findOrFail($id);
+            // Update the event data
             $event->update([
-                'sport_organizer_id' => $sportOrganizer->id,
+                'sport_organizer_id' => Auth::user()->sportOrganizer->id,
                 'event_host' => $request->event_host,
                 'event_name' => $request->event_name,
                 'date_of_event' => $date_of_event,
-                'start_time' => $request->start_time,
-                'end_time' => $request->end_time,
+                'start_time' => $startTime, // Hours, minutes, and seconds
+                'end_time' => $endTime,     // Hours, minutes, and seconds
                 'max_participants' => $request->max_participants,
                 'fee' => $request->fee,
                 'description' => $request->description,
-                'event_photo' => $photoPath, // Update photo if changed
+                'event_photo' => $photoPath, // Updated photo if any
             ]);
 
-            // Redirect to the event detail page after successful update
+            // Show success alert and redirect to event detail page
             Alert::success('Success', 'Event successfully updated!');
-            return redirect()->route('dashboard-event-detail', ['id'=> $event->id]);
+            return redirect()->route('dashboard-event-detail', ['id' => $event->id]);
 
         } catch (\Exception $e) {
-            // Return back with an error message if event update fails
+            // Return error message if update fails
             return back()->with('error', 'Failed to update event: ' . $e->getMessage());
         }
     }
+
+    
+    
+
+    
+
 
     // Display the event evaluation page
     public function evaluationEvent()
