@@ -37,9 +37,11 @@
                 </div>
 
             </x-layout.box-temp>
-            <div
-                class="group mx-auto mt-12 w-full rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%]">
-                <button type="submit" class="group-active:scale-105">Save Password</button>
+            <div class="flex justify-center group">
+                <button type="submit"
+                    class="mx-auto mb-44 mt-5 w-[90%] rounded-lg bg-[#070942] p-3 text-center font-alatsi text-[24px] text-white shadow-lg md:w-[50%] lg:w-[30%] xl:w-[20%] group-active:scale-105">
+                    <span>Change Password</span>
+                </button>
             </div>
         </section>
     </form>

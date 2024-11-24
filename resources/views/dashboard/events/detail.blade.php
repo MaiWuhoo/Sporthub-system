@@ -30,7 +30,8 @@
                     <div class="mt-10">
                         <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">DATE & TIME</h1>
                         <p class="font-dmsans text-[15px] font-[500]">{{ $event->date_of_event }}</p>
-                        <p class="font-dmsans text-[15px] font-[500]">{{ $event->start_time . "-" . $event->end_time }}</p>
+                        <p class="font-dmsans text-[15px] font-[500]">{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
+                            {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}</p>
                     </div>
                     <div class="mt-10">
                         <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">LOCATION</h1>
@@ -49,13 +50,18 @@
                         <p class="w-[90%] font-dmsans text-[15px] font-[500] leading-10 mdd:w-[50%]">{{ $event->description }}</p>
                     </div>
                 </div>
-                @if (auth()->user()->isSportOrganizer())
-                <a href="{{ route('dashboard-event-edit', ['id' => $event->id]) }}">
-                    <div class="mx-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full bg-[#4C4D8B] font-dmsans font-[400] text-white">
-                        <button class="w-full p-4 text-[12px] sm:text-[16px]">EDIT EVENTS DETAILS</button>
-                    </div>
-                </a>
-                @endif
+                @if (
+                        (auth()->user()->isSportOrganizer() && auth()->user()->sportOrganizer->id === $event->sport_organizer_id) 
+                        ||
+                        auth()->user()->isCommunityManager()
+                    )
+                        <a href="{{ route('dashboard-event-edit', ['id' => $event->id]) }}">
+                            <div class="mx-auto mb-5 mt-5 w-[50%] lg:w-[25%] rounded-full bg-[#4C4D8B] font-dmsans font-[400] text-white">
+                                <button class="w-full p-4 text-[12px] sm:text-[16px]">EDIT EVENTS DETAILS</button>
+                            </div>
+                        </a>
+                    @endif
+
                 @if (auth()->user()->isSportEnthusiast())
                 <form id="joinGameForm" action="{{ route('join-game.post', ['eventId' => $event->id]) }}" method="POST">
                     @csrf

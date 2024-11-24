@@ -64,15 +64,15 @@
         <!-- Search Event -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="search-event">Search Event</label>
-            <input id="search-event" name="search_event" type="text" placeholder="Badminton"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('search_event') }}" />
+            <input id="search-event" name="search_event" type="text" placeholder="Sport"
+                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white placeholder:text-gray-200/50 placeholder:text-base focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('search_event') }}" />
         </div>
     
         <!-- Place -->
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="place">Place</label>
-            <input id="place" name="place" type="text" placeholder="Kuala Lumpur"
-                class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('place') }}" />
+            <input id="place" name="place" type="text" placeholder="City"
+                class="w-full border-b placeholder:text-gray-200/50 placeholder:text-base border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ request()->input('place') }}" />
         </div>
     
         <!-- Time -->
@@ -136,7 +136,7 @@
                 // dd($event->data_of_event);
                 $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
             @endphp
-            <a href="{{ auth()->user()->role === 'sport_organizer' ? '#' : route('dashboard-event-detail', ['id' => $event->id]) }}" 
+            <a href="{{ route('dashboard-event-detail', ['id' => $event->id]) }}" 
             class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
                 <img src="{{ asset('storage/' . $event['event_photo'] ) }}" alt="Piala Suka Suki 2024"
                     class="object-cover w-full h-48 rounded-lg">

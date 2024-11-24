@@ -37,12 +37,15 @@ class EventController extends Controller
         }
     }
 
-
-
     // Display event details based on a specific event ID
     public function detail($id)
     {
         $event = Event::where('id', $id)->first();
+        // $userRole = Auth::user();
+        // if ($userRole->role !== 'sport_enthusiast') {
+        //     Alert::info('info', 'You cannot join this game because it is exclusively for enthusiast users.');
+        //     return redirect()->route('homeDash');
+        // }
         //  Check if the event is unverified
         if ($event->event_verify === 'N') {
             // Redirect to the 'dash/event' route if the event is not verified
@@ -204,22 +207,33 @@ class EventController extends Controller
     public function editEvent($id)
     {
         $event = Event::where('id', $id)->first();
+
+        if (!$event) {
+            Alert::warning('error', 'Event not found.');
+            return redirect('homeDash');
+        }
+
+        $user = Auth::user();
+        if (!$user->sportOrganizer || $user->sportOrganizer->id !== $event->sport_organizer_id) {
+            Alert::warning('warning', 'You are not authorized to edit this event.');
+            return back();
+        }
+
         $date = Carbon::createFromFormat('Y-m-d', $event->date_of_event);
         $event->year = $date->format('Y');
         $event->month = $date->format('m');
         $event->day = $date->format('d');
 
-        // // Check if the event is unverified
         if ($event->event_verify === 'N') {
-            // Redirect to the 'dash/event' route if the event is not verified
             return redirect('dashboard-event')->with('error', 'Event is not verified.');
         }
 
-        return view('dashboard.events.edit-event',[
+        return view('dashboard.events.edit-event', [
             'title' => 'Edit Event',
             'event' => $event
         ]);
     }
+
 
     // Handle event update and save changes in the database
     public function updateEvent(Request $request, $id)
