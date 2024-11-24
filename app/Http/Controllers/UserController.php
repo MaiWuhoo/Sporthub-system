@@ -100,30 +100,31 @@ class UserController extends Controller
 
     public function updatePassword(Request $request, $id)
     {
-        // Validasi input
+        // Validate input
         $request->validate([
-            'password' => 'required|string|min:8|confirmed', // Konfirmasi password
+            'password' => 'required|string|min:8|confirmed', // Confirm password
         ]);
-
-        // Ambil user berdasarkan ID
+    
+        // Retrieve the user by ID
         $user = User::findOrFail($id);
-
-        // Cek apakah password baru sama dengan password lama
+    
+        // Check if the new password is the same as the old password
         if (Hash::check($request->password, $user->password)) {
-            return redirect()->back()->withErrors(['password' => 'Password baru tidak boleh sama dengan password lama.']);
+            return redirect()->back()->withErrors(['password' => 'The new password must not be the same as the old password.']);
         }
-
-        // Hash dan simpan password baru
+    
+        // Hash and save the new password
         $user->password = Hash::make($request->password);
         $user->save();
-
-        // Redirect atau beri response setelah pembaruan
+    
+        // Redirect or provide a response after the update
         Alert::success('success', 'Password updated successfully!');
-        if($user->role === 'community_manager'){
+        if ($user->role === 'community_manager') {
             return redirect()->route('dashboard');
         }
         return redirect()->route('dashboard-user-profile');
     }
+    
 
     public function saveProfileOrganizer(Request $request, $id)
     {
