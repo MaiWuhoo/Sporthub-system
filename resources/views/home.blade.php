@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 @php
 use Carbon\Carbon;
 @endphp
-=======
->>>>>>> dev
 <x-home.layout>
     <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
