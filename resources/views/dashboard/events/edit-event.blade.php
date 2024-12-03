@@ -136,13 +136,13 @@
                 <div class="flex flex-col w-full">
                     <label for="eventhost" class="text-[20px] leading-[25px]">FEE</label>
                     <input id="eventhost" name="fee" step="0.01"
+
                         class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px] mdd:text-[35px] lgg:text-[40px] xll:text-[48px]"
                         type="number" value="{{ $event->fee }}">
                         @error('fee')
                         <x-error-validation>{{ $message }}</x-error-validation>
                         @enderror
                 </div>
-                
                 <div class="flex flex-col w-full">
                     <label for="eventname" class="text-[20px] leading-[25px]">DESCRIPTION</label>
                     <input id="eventname" name="description" class="mt-3 h-[97px] mb-4 bg-[#EAEAEA] pl-2 text-[20px]" name="description" type="text" value="{{ $event->description  }}">

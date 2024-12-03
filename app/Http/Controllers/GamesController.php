@@ -14,7 +14,6 @@ class GamesController extends Controller
     public function index()
     {
         $user = Auth::user();
-
         // Find sport_enthusiast based on the user_id
         $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
 

@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 @php
 use Carbon\Carbon;
 @endphp
+=======
+>>>>>>> dev
 <x-home.layout>
     <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
@@ -56,8 +59,6 @@ use Carbon\Carbon;
         </div>
     </div>
 
-
-
     <form action="{{ route('home') }}" method="GET" class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="search-event">Search Event</label>
@@ -79,6 +80,7 @@ use Carbon\Carbon;
 
 
     <div id="game"
+
         class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
         <h1 class="text-center font-acme text-[20px] font-[400] sm:text-[25px] md:text-[29px] lg:text-[40px]">Upcoming
             Events</h1>
@@ -148,6 +150,7 @@ use Carbon\Carbon;
                 </div>
                 <div class="px-4">
                     <h2 class="text-lg font-[700] text-gray-900 capitalize">{{ $event->event_name }}</h2>
+
                     <div class="text-black">
                         <div class="flex font-[400]">
                             <img class="h-[30px] w-[30px] object-contain" src={{ asset('assets/img/cardcalender.png') }}
@@ -157,6 +160,7 @@ use Carbon\Carbon;
                                 <p class="text-[10px]">{{ \Carbon\Carbon::parse($event->start_time)->format('h:i A') }} -
                                     {{ \Carbon\Carbon::parse($event->end_time)->format('h:i A') }}
                                 </p>
+
                             </div>
                         </div>
                         <div class="flex mt-4">
@@ -165,6 +169,7 @@ use Carbon\Carbon;
                             <div class="">
                                 <h1 class="text-[12px]">{{ $event->address }}</h1>
                                 <p class="place-name-{{ $loop->index }} text-[10px]"></p>
+
                             </div>
                         </div>
                         <div class="flex mt-4">
@@ -173,12 +178,14 @@ use Carbon\Carbon;
                             <div class="">
                                 <h1 class="text-[12px]">Game is on! {{ $event->participants_count }} Joined</h1>
                                 <p class="text-[10px]">Booking for another {{ $event->max_participants - $event->participants_count }} players to join</p>
+
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
         {{-- found address by coordinat with API  --}}
         <script>
             // Reverse geocoding untuk setiap event
@@ -318,6 +325,7 @@ use Carbon\Carbon;
                 });
         });
     </script>
+
 
 
 

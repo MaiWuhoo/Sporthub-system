@@ -30,6 +30,7 @@ class EventController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->get();
 
+
             // Pass the event data to the view
             return view('dashboard.events.index', ['event_data' => $event_data, 'title' => 'Events']);
         } else {
@@ -79,6 +80,7 @@ class EventController extends Controller
 
         $title = 'Participants';
         return view('dashboard.events.view-participants', compact('event', 'participants', 'title', 'message'));
+
     }
 
     // Render the add sport form, or handle the sport type submission
@@ -113,7 +115,9 @@ class EventController extends Controller
                 'address' => 'required|string',
                 'latitude' => 'required|string',
                 'longitude' => 'required|string',
+
             ], [
+
                 'address.required' => 'Fill in the location name',
                 'latitude.required' => 'Please mark the location first.',
                 'longitude.required' => 'Please mark the location first.'
@@ -310,13 +314,11 @@ class EventController extends Controller
         }
     }
 
-
     // Display the event evaluation page
     public function evaluationEvent()
     {
         return view('evaluation-event', ['title' => 'Event']);
     }
-
 
     // Display the verification page for events
     public function eventVerify()
@@ -324,6 +326,7 @@ class EventController extends Controller
         $unverifyEvent = Event::where('event_verify', 'N')
             ->with(['organizer.user'])
             ->get();
+
         $data = [
             'title' => 'Event',
             'titlePage' => 'event',
@@ -332,7 +335,6 @@ class EventController extends Controller
         ];
         return view('dashboard/manager/event', $data);
     }
-
     // Display detailed verification page for a specific event
     public function eventVerifyDetail($id)
     {
