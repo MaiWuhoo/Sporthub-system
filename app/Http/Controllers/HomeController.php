@@ -20,7 +20,7 @@ class HomeController extends Controller
         $time = $request->input('time'); // Time
         $dayType = $request->input('day_type'); // Weekdays or Weekend
         $sportType = $request->input('sport_type'); // Sport type
-        $limit = $request->input('limit', 6); // Default: fetch 3 events
+        $limit = $request->input('limit', 3); // Default: fetch 3 events
         $offset = $request->input('offset', 0); // Default: start from 0
 
         $eventsQuery = Event::where('date_of_event', '>', Carbon::now())

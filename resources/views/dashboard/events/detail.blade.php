@@ -38,7 +38,8 @@
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">FEE</h1>
-                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->fee }}</p>
+                    <p class="font-dmsans text-[15px] font-[500]">{{ $event->fee == 0 ? 'Free' : 'RM ' . number_format($event->fee, 2) }}
+                    </p>
                 </div>
                 <div class="mt-10">
                     <h1 class="font-alatsi text-[20px] font-[400] text-darkblue">NUMBER OF PARTICIPANT</h1>

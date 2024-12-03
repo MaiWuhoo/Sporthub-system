@@ -173,7 +173,10 @@ use Carbon\Carbon;
                                 alt="">
                             <div class="">
                                 <h1 class="text-[12px]">Game is on! {{ $event->participants_count }} Joined</h1>
-                                <p class="text-[10px]">Booking for another {{ $event->max_participants - $event->participants_count }} players to join</p>
+                                <p class="text-[10px]">
+                                    Booking for another 
+                                    {{ $event->max_participants - $event->participants_count == 0 ? 'Full Participants' : ($event->max_participants - $event->participants_count . ' players to join') }}
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -210,7 +213,7 @@ use Carbon\Carbon;
         document.getElementById('load-more-btn').addEventListener('click', function() {
             const btn = this; // Reference to the "Load More" button
             const offset = parseInt(btn.dataset.offset, 10); // Get current offset from the button's data attribute
-            const limit = 200; // Number of events to load per request
+            const limit = 6; // Number of events to load per request
             const loadingIndicator = document.getElementById('loading-indicator'); // Reference to the loading indicator
 
             // Capture the current filter values from input fields
@@ -244,47 +247,53 @@ use Carbon\Carbon;
                             const endTime = new Date(`1970-01-01T${event.end_time}`); // Convert end time
 
                             const eventCard = `
-                        <a href="/dash/event/detail/${event.id}" 
-                           class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
-                            <img src="/storage/${event.event_photo}" alt="${event.event_name}" class="object-cover w-full h-48 rounded-lg">
-                            <div class="flex justify-between px-8 md:px-0 lg:p-2">
-                                <div class="font-bold">
-                                    <span class="text-xs text-blue-500 capitalize">${event.sport_type}</span>
-                                    <div class="items-center mt-2 mb-4 text-center">
-                                        <h1 class="text-sm font-bold text-indigo-600">${date.toLocaleString('default', { month: 'long' })}</h1>
-                                        <p class="text-3xl font-bold text-gray-900">${date.getDate()}</p>
-                                        <p class="text-sm font-bold text-indigo-600">${date.getFullYear()}</p>
+                                <a href="/dash/event/detail/${event.id}" 
+                                class="py-3 overflow-hidden bg-white rounded-lg shadow-lg">
+                                    <img src="/storage/${event.event_photo}" alt="${event.event_name}" class="object-cover w-full h-48 rounded-lg">
+                                    <div class="flex justify-between px-8 md:px-0 lg:p-2">
+                                        <div class="font-bold">
+                                            <span class="text-xs text-blue-500 capitalize">${event.sport_type}</span>
+                                            <div class="items-center mt-2 mb-4 text-center">
+                                                <h1 class="text-sm font-bold text-indigo-600">${date.toLocaleString('default', { month: 'long' })}</h1>
+                                                <p class="text-3xl font-bold text-gray-900">${date.getDate()}</p>
+                                                <p class="text-sm font-bold text-indigo-600">${date.getFullYear()}</p>
+                                            </div>
+                                        </div>
+                                        <div class="px-4">
+                                            <h2 class="text-lg font-bold text-gray-900 capitalize">${event.event_name}</h2>
+                                            <div class="text-black">
+                                                <div class="flex font-normal">
+                                                    <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardcalender.png" alt="calendar icon">
+                                                    <div>
+                                                        <h1 class="text-[12px]">${date.toLocaleString('default', { weekday: 'long' })}</h1>
+                                                        <p class="text-[10px]">${startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex mt-4">
+                                                    <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardlocation.png" alt="location icon">
+                                                    <div>
+                                                        <h1 class="text-[12px]">${event.address}</h1>
+                                                        <h1 class="text-[12px]" id="event-address-${index}">Loading address...</h1>
+                                                    </div>
+                                                </div>
+                                                <div class="flex mt-4">
+                                                    <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardpeople.png" alt="people icon">
+                                                    <div>
+                                                        <h1 class="text-[12px]">Game is on! ${event.participants_count} Joined</h1>
+                                                        <p class="text-[10px]">
+                                                            Booking for another 
+                                                            ${event.max_participants - event.participants_count === 0 
+                                                                ? 'Full Participants' 
+                                                                : `${event.max_participants - event.participants_count} players to join`}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="px-4">
-                                    <h2 class="text-lg font-bold text-gray-900 capitalize">${event.event_name}</h2>
-                                    <div class="text-black">
-                                        <div class="flex font-normal">
-                                            <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardcalender.png" alt="calendar icon">
-                                            <div>
-                                                <h1 class="text-[12px]">${date.toLocaleString('default', { weekday: 'long' })}</h1>
-                                                <p class="text-[10px]">${startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
-                                            </div>
-                                        </div>
-                                        <div class="flex mt-4">
-                                            <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardlocation.png" alt="location icon">
-                                            <div>
-                                                <h1 class="text-[12px]">${event.address}</h1>
-                                                <h1 class="text-[12px]" id="event-address-${index}">Loading address...</h1>
-                                            </div>
-                                        </div>
-                                        <div class="flex mt-4">
-                                            <img class="h-[30px] w-[30px] object-contain" src="/assets/img/cardpeople.png" alt="people icon">
-                                            <div>
-                                                <h1 class="text-[12px]">Game is on! ${event.participants_count} Joined</h1>
-                                                <p class="text-[10px]">Booking for another ${event.max_participants - event.participants_count} players to join</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </a>
-                    `;
+                                </a>
+                            `;
+
                             eventContainer.innerHTML += eventCard;
 
                             // Perform reverse geocoding for the event's location
