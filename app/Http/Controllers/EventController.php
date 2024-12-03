@@ -26,8 +26,10 @@ class EventController extends Controller
         if ($organizer) {
             // Get the events related to the sport organizer's ID
             $event_data = Event::where('sport_organizer_id', $organizer->id)
-                            ->where('is_delete', false) // Make sure only events that are not deleted are retrieved
-                            ->get();
+                ->where('is_delete', false) // Make sure only events that are not deleted are retrieved
+                ->orderBy('created_at', 'desc')
+                ->get();
+
 
             // Pass the event data to the view
             return view('dashboard.events.index', ['event_data' => $event_data, 'title' => 'Events']);
@@ -62,21 +64,28 @@ class EventController extends Controller
     {
         $event = Event::where('id', $id)->first();
 
-         // Ambil semua peserta untuk event ini
+        //  Get all participants for this event
         $participants = EventParticipant::where('event_id', $id)
-        ->with('sportEnthusiast.user') // Pastikan relasi sudah benar
-        ->get();
+            ->with('sportEnthusiast.user') // Make sure relation are true
+            ->get();
 
         foreach ($participants as $participant) {
             $participant->joined_at_human = Carbon::parse($participant->joined_at)->diffForHumans();
         }
+
+        $message = '';
+        if ($participants->isEmpty()) {
+            $message = 'No one join this game';
+        }
+
         $title = 'Participants';
-        return view('dashboard.events.view-participants', compact('event', 'participants', 'title'));
+        return view('dashboard.events.view-participants', compact('event', 'participants', 'title', 'message'));
+
     }
 
     // Render the add sport form, or handle the sport type submission
     public function addSport(Request $request)
-    {   
+    {
         if ($request->ismethod('get')) {
             return view('dashboard.events.add-sport', ['title' => 'Add Sport']);
         }
@@ -106,7 +115,9 @@ class EventController extends Controller
                 'address' => 'required|string',
                 'latitude' => 'required|string',
                 'longitude' => 'required|string',
-            ],[
+
+            ], [
+
                 'address.required' => 'Fill in the location name',
                 'latitude.required' => 'Please mark the location first.',
                 'longitude.required' => 'Please mark the location first.'
@@ -119,7 +130,6 @@ class EventController extends Controller
 
             // Redirect to the final event creation form
             return redirect()->route('event-add');
-
         } catch (\Exception $e) {
             // Handle the exception and return an error response
             return redirect()->back()->withErrors([
@@ -136,7 +146,7 @@ class EventController extends Controller
         // dd(session('sport_type'));
         return view('dashboard.events.add-event', ['title' => 'Add Event']);
     }
-    
+
     // Handle event creation and save it in the database
     public function storeEvent(Request $request)
     {
@@ -154,23 +164,23 @@ class EventController extends Controller
             'description' => 'required|string|max:1000',
             'event_photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Maximum file size 2MB
         ]);
-    
+
         try {
             // Combine selected date fields into a single date (Y-m-d)
             $date_of_event = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
-    
+
             // Save event photo if uploaded
             $photoPath = $request->hasFile('event_photo') ? $request->file('event_photo')->store('event_photos', 'public') : null;
-    
+
             // Get the sport organizer associated with the currently authenticated user
             $sportOrganizer = Auth::user()->sportOrganizer;
-    
+
             // Retrieve additional data from session (sport type, latitude, and longitude)
             $sport_type = session('sport_type');
             $address = session('address');
             $latitude = session('latitude');
             $longitude = session('longitude');
-    
+
             // Save the event data in the database
             $event = Event::create([
                 'sport_organizer_id' => $sportOrganizer->id,
@@ -203,7 +213,7 @@ class EventController extends Controller
             return back()->with('error', 'Failed to create event: ' . $e->getMessage());
         }
     }
-    
+
     public function editEvent($id)
     {
         $event = Event::where('id', $id)->first();
@@ -298,32 +308,25 @@ class EventController extends Controller
             // Show success alert and redirect to event detail page
             Alert::success('Success', 'Event successfully updated!');
             return redirect()->route('dashboard-event-detail', ['id' => $event->id]);
-
         } catch (\Exception $e) {
             // Return error message if update fails
             return back()->with('error', 'Failed to update event: ' . $e->getMessage());
         }
     }
 
-    
-    
-
-    
-
-
     // Display the event evaluation page
     public function evaluationEvent()
     {
         return view('evaluation-event', ['title' => 'Event']);
     }
-    
 
     // Display the verification page for events
     public function eventVerify()
     {
         $unverifyEvent = Event::where('event_verify', 'N')
-        ->with(['organizer.user']) 
-        ->get();
+            ->with(['organizer.user'])
+            ->get();
+
         $data = [
             'title' => 'Event',
             'titlePage' => 'event',
@@ -332,7 +335,6 @@ class EventController extends Controller
         ];
         return view('dashboard/manager/event', $data);
     }
-    
     // Display detailed verification page for a specific event
     public function eventVerifyDetail($id)
     {
@@ -385,5 +387,4 @@ class EventController extends Controller
             return response()->json(['error' => 'Failed to delete event.']);
         }
     }
-
 }

@@ -25,6 +25,10 @@
 .account-link:hover {
     background: #172554;
 }
+.account-link-home:hover {
+    background: #f5167e;
+}
+
 .error-icon {
     border-radius: 100%;
     background-color: #dc2626;

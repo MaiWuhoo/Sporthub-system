@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Middleware;
 
@@ -15,13 +15,13 @@ class AllRoleMiddleware
      * @return mixed
      */
     public function handle($request, Closure $next)
-    {   
+    {
         $check = $request->user();
-        
+
         if ($check && ($check->isAdmin() || $check->isSportEnthusiast() || $check->isSportOrganizer() || $check->isCommunityManager())) {
-            return $next($request); // Jika sesuai, lanjutkan request
+            return $next($request); // If appropriate, proceed with the request.
         }
-        
+
         abort(404, 'PAGE NOT FOUND');
     }
 }

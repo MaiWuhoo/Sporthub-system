@@ -22,6 +22,7 @@ Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'
 Route::middleware('guest')->group(function () {
     // manager login
     Route::get('/manager/sign-in', [AuthController::class, 'sign_in_manager'])->name('sign-in-manager');
+    Route::post('/manager/sign-in', [AuthController::class, 'login_manager'])->name('login-manager');
 
     Route::get('/sign-in', [AuthController::class, 'sign_in'])->name('sign-in');
     Route::post('/sign-in', [AuthController::class, 'login'])->name('login');
@@ -112,7 +113,8 @@ Route::middleware('auth')->group(function () {
 
         // games
         Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
-        // Route::get('/game/join/{eventId}', [GamesController::class, 'join'])->name('game-join');
+        
+        // join games/events
         Route::post('/game/join/participant/{eventId}', [GamesController::class, 'joinGame'])->name('join-game.post');
 
         // Success page join game

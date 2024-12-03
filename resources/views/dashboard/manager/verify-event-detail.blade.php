@@ -29,7 +29,7 @@
             <form action="{{ route('event-verify-update', ['id' => $event->id ]) }}" method="POST" class="flex min-h-screen w-full flex-col lgg:w-[61%] xll:w-[71%]">
                 @csrf
                 <div class="h-[50%] bg-white">
-                    <img src="{{ asset('storage/' . $event->event_photo ) }}" class="w-full h-full mx-auto" alt="">
+                    <img src="{{ asset('storage/' . $event->event_photo) }}" class="w-full h-full mx-auto" alt="EVENT PHOTO">
                 </div>
                 <div
                     class="relative h-[60vh] gap-3 bg-[#F0EFEF] text-[16px] font-[400] mdd:text-[15px] lgg:h-[50%] xll:text-[18px]">

@@ -19,7 +19,7 @@ class isSportOrganizers
         $check = $request->user();
 
         if ($check->isSportOrganizer()) {
-            return $next($request); // Jika sesuai, lanjutkan request
+            return $next($request); // If appropriate, proceed with the request.
         }
 
         abort(404, 'PAGE NOT FOUND');

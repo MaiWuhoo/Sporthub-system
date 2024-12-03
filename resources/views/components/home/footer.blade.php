@@ -46,7 +46,7 @@
             </div>
             <div class="w-full px-4 mt-5 text-transparent border-t border-t-slate-500">.</div>
             <div class="p-2 text-center">
-                <span>Copyright © 2024 Avi Yamsah</span>
+                <span>Copyright © 2024 Sotftware slay</span>
             </div>
         </div>
     </div>

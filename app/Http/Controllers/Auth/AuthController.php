@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AuthController extends Controller
 {
@@ -37,6 +38,63 @@ class AuthController extends Controller
     public function registSportOrganization()
     {
         return view('auth.regist-organization', ['title' => 'Sign Up']);
+    }
+
+    public function login_manager(Request $request)
+    {
+        try {
+            // Validate the login input fields
+            $request->validate([
+                'email' => 'required|email|exists:users,email',
+                'password' => 'required',
+            ], [
+                'email.required' => 'Email is required.',
+                'email.email' => 'Please provide a valid email address.',
+                'email.exists' => 'The provided email does not match our records.',
+                'password.required' => 'Password is required.',
+            ]);
+
+            // Extract login credentials
+            $credentials = [
+                'email' => $request->email,
+                'password' => $request->password,
+            ];
+
+            // Check if the user exists and is verified
+            $user = User::where('email', $request->email)->first();
+            if ($user->verify === 'N') {
+                session(['pending_verification_email' => $user->email]);
+                return redirect()->route('evaluation-profile')
+                    ->with('success', 'Your account is pending verification. Please complete your profile.');
+            }
+
+            // Attempt to authenticate the user
+            if (!Auth::attempt($credentials)) {
+                return redirect()->back()
+                    ->withErrors(['password' => 'The provided password is incorrect.'])
+                    ->withInput();
+            }
+
+            // Regenerate session to enhance security
+            $request->session()->regenerate();
+            $loggedInUser = Auth::user();
+
+            if($loggedInUser->role !== 'community_manager'){
+                Alert::error('Error', 'You are not Manager!!');
+                return redirect()->back();
+            }
+
+            return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
+  
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Handle validation errors
+            return redirect()->back()->withErrors($e->errors())->withInput();
+        } catch (\Throwable $e) {
+            // Handle unexpected errors
+            return redirect()->back()
+                ->withErrors(['error' => 'An unexpected error occurred. Please try again later.'])
+                ->withInput();
+        }
     }
 
     // Handle login process for all users

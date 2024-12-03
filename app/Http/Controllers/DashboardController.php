@@ -12,9 +12,10 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $userLog = Auth::user(); // Ambil data user yang login
-        $userNoVerify = User::where('id', $userLog->id)->count();
-        $manager = CommunityManager::where('user_id', $userLog->id)->first(); // Ambil data user yang login
+        $userLog = Auth::user(); // Get the data from the user that log in
+        $userNoVerify = User::where('verify', 'N')->count();
+        $manager = CommunityManager::where('user_id', $userLog->id)->first(); // Get the data from the user that log in
+
         $eventNoVerify = Event::where('event_verify', 'N')->count();
         $data = [
             'title' => 'Dashboard',
