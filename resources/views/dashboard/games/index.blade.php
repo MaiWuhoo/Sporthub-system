@@ -36,7 +36,7 @@
                                 <p class="text-sm font-[500]">{{ $date->format('F') }}, {{ $date->format('l') }}</p>
                             </div>
                             <div class="ml-4 text-right">
-                                <div class="text-[40px] font-semibold">RM {{ $game->event->fee == 0.00 ? 'Free' : number_format($game->event->fee, 2) }}
+                                <div class="text-[40px] font-semibold">{{ $game->event->fee == 0 ? 'Free' : 'RM ' . number_format($game->event->fee, 2) }}
                                 </div>
                             </div>
                         </div>
