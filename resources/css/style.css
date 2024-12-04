@@ -26,7 +26,7 @@
     background: #172554;
 }
 .account-link-home:hover {
-    background: #f5167e;
+    background: linear-gradient(to right, #f5167e, #7c2eff);
 }
 
 .error-icon {

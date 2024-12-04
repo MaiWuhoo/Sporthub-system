@@ -321,20 +321,49 @@ class EventController extends Controller
     }
 
     // Display the verification page for events
-    public function eventVerify()
+    public function eventVerify(Request $request)
     {
-        $unverifyEvent = Event::where('event_verify', 'N')
-            ->with(['organizer.user'])
-            ->get();
+        // Retrieve the keyword and filter input
+        $keyword = $request->input('keyword');
+        $filter = $request->input('filter');
 
+        // Base query: only fetch events that have not been verified
+        $query = Event::where('event_verify', 'N')
+            ->with(['organizer.user']);
+
+        // If a keyword is provided, add search conditions
+        if ($keyword) {
+            $query->where(function ($subQuery) use ($keyword) {
+                $subQuery->where('event_host', 'LIKE', "%$keyword%") // Search by event_host
+                    ->orWhere('event_name', 'LIKE', "%$keyword%") // Search by event_name
+                    ->orWhere('sport_type', 'LIKE', "%$keyword%") // Search by sport_type
+                    ->orWhere('address', 'LIKE', "%$keyword%") // Search by address
+                    ->orWhereHas('organizer.user', function ($q) use ($keyword) {
+                        $q->where('email', 'LIKE', "%$keyword%"); // Search by organizer email
+                    });
+            });
+        }
+
+        // If a filter is provided, add filter conditions
+        if ($filter && $filter !== 'all') {
+            $query->where('sport_type', $filter);
+        }
+
+        // Paginate the results
+        $unverifyEvent = $query->paginate(10)->appends($request->query());
+        $sportTypes = Event::select('sport_type')->distinct()->pluck('sport_type');
         $data = [
             'title' => 'Event',
-            'titlePage' => 'event',
+            'titlePage' => 'Event',
             'username' => 'Managers',
             'unverifyEvent' => $unverifyEvent,
+            'sportTypes' => $sportTypes,
         ];
-        return view('dashboard/manager/event', $data);
+
+        return view('dashboard.manager.event', $data);
     }
+
+
     // Display detailed verification page for a specific event
     public function eventVerifyDetail($id)
     {

@@ -3,70 +3,109 @@
     <x-slot:username>{{ $username }}</x-slot:username>{{-- kirim data $title ke layout --}}
     {{-- main content --}}
     @include('sweetalert::alert')
-    <main class="w-full flex-grow p-6">
+    <main class="flex-grow w-full p-6">
         {{-- <h1 class="pb-6 text-3xl text-black">{{ $title }}</h1> --}}
-        <div class="h-screen w-full border border-slate-300 p-5">
-            <form action=""
-                class="mb-10 flex flex-col gap-3 xssm:flex-row sm:gap-0 md:items-center md:justify-between">
+        <div class="w-full h-screen p-5 border border-slate-300">
+            <form action="{{ route('event-verify-view') }}" method="GET" 
+                class="flex flex-col gap-3 mb-10 xssm:flex-row sm:gap-0 md:items-center md:justify-between">
+                @csrf
                 <div>
                     <input
-                        class="border border-gray-400 bg-gray-200 px-1.5 py-1.5 text-base text-gray-600 placeholder:text-center placeholder:text-gray-600 lg:px-3"
-                        type="search" name="keyword" id="keyword" placeholder="search anything">
+                        class="border border-gray-400 bg-gray-200 px-1.5 py-1.5 text-base text-gray-600 placeholder:text-start placeholder:text-gray-600 lg:px-3"
+                        type="search" name="keyword" id="keyword" value="{{ request('keyword') }}" placeholder="keyword..">
+                    <button type="submit" class="border border-gray-400 bg-gray-200 px-1.5 py-1.5 text-base text-gray-600 hover:bg-slate-700 hover:text-white">
+                        Search
+                    </button>
                 </div>
-                <div class="space-x-4 text-base sm:mt-0 md:mt-0">
-                    <button
+                <div x-data="{ isOpen: false }" class="relative space-x-4 text-base sm:mt-0 md:mt-0">
+                    <!-- Button to toggle dropdown -->
+                    <button @click="isOpen = !isOpen"
                         class="border border-gray-400 bg-gray-200 px-2 py-1.5 tracking-wider text-gray-600 placeholder:text-center lg:px-4"
                         type="button" name="filters">Filters</button>
-                    <button
-                        class="border border-gray-400 bg-gray-200 px-2 py-1.5 tracking-wider text-gray-600 placeholder:text-center lg:px-4"
-                        type="button" name="sort">Sort</button>
+
+                    <!-- Sort button -->
+                    <button type="submit"
+                        class="border border-gray-400 bg-gray-200 px-2 py-1.5 tracking-wider text-gray-600 placeholder:text-center lg:px-4 hover:bg-slate-700 hover:text-white">
+                        Sort
+                    </button>
+
+                    <!-- Dropdown menu -->
+                    <div 
+                        x-show="isOpen" 
+                        @click.outside="isOpen = false" 
+                        class="absolute z-10 w-40 p-2 mx-auto mt-2 bg-white rounded-lg shadow-lg -left-24">
+                        <label for="filter" class="block mb-2 font-semibold text-gray-700">Filter by:</label>
+                        <hr class="mb-2">
+                        <select name="filter" id="filter" 
+                        class="w-full px-2 py-1 text-gray-600 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-darkblue">
+                            <option value="all">All Type</option>
+                            @foreach ($sportTypes as $type)
+                            <option value="{{ $type }}" {{ request('sport_type') == $type ? 'selected' : '' }}>
+                                {{ ucfirst($type) }}
+                            </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
             </form>
 
 
-            <div class="mt-16 w-full overflow-auto bg-white">
-                <table class="w-full border-spacing-1 leading-normal">
-                    <thead class="text-[20px] leading-[30px]">
+            <div class="mt-16 overflow-auto bg-gray-100">
+                <table class="min-w-full leading-normal border-spacing-1">
+                    <thead class="">
                         <tr>
                             <th
-                                class="bg-gray-100 px-5 py-5 text-center font-semibold uppercase tracking-wider text-gray-600">
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Event Name</th>
                             <th
-                                class="bg-gray-100 px-5 py-5 text-center font-semibold uppercase tracking-wider text-gray-600">
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Event Type</th>
                             <th
-                                class="bg-gray-100 px-5 py-5 text-center font-semibold uppercase tracking-wider text-gray-600">
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Address</th>
                             <th
-                                class="bg-gray-100 px-5 py-5 text-center font-semibold uppercase tracking-wider text-gray-600">
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Date</th>
                             <th
-                                class="bg-gray-100 px-5 py-5 text-center font-semibold uppercase tracking-wider text-gray-600">
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Organizer's Email</th>
                         </tr>
                     </thead>
-                    <tbody class="mx-auto border-spacing-1 bg-[#F2F2F2] text-[20px] leading-[30px] text-[#000000]">
-                        @foreach ($unverifyEvent as $event)
-                            <tr class="h-[50px] border-[1px] border-[#ABABAB] bg-[#F2F2F2] text-center">
-                                <td>{{ $event->event_name }}</td>
-                                <td>{{ $event->sport_type }}</td>
-                                <td>{{ $event->address }}</td>
-                                <td>{{ $event->date_of_event }}</td>
-                                <td class="hover:underline"><a
-                                        href="{{ route('event-verify-detail', ['id' => $event->id]) }}">{{ $event->organizer->user->email }}</a>
+                    <tbody class="border-spacing-1">
+                        @if ($unverifyEvent->isNotEmpty())
+                            @foreach ($unverifyEvent as $event)
+                                <tr class="bg-gray-200 border border-gray-400">
+                                    <td class="px-4 py-3 text-sm text-center">{{ $event->event_name }}</td>
+                                    <td class="px-4 py-3 text-sm text-center">{{ $event->sport_type }}</td>
+                                    <td class="px-4 py-3 text-sm text-center">{{ $event->address }}</td>
+                                    <td class="px-4 py-3 text-sm text-center">{{ $event->date_of_event }}</td>
+                                    <td class="px-4 py-3 text-sm text-center hover:underline"><a
+                                            href="{{ route('event-verify-detail', ['id' => $event->id]) }}">{{ $event->organizer->user->email }}</a>
+                                    </td>
+                                </tr>
+                                <tr class="h-[20px] bg-gray-100">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="5" class="px-4 py-5 text-sm text-center text-red-500 bg-gray-100">
+                                    No events found for the applied filters or search term.
                                 </td>
                             </tr>
-                            <tr class="h-[20px]">
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                        @endforeach
-
+                        @endif
                     </tbody>
                 </table>
+                {{-- Pagination Links --}}
+                @if ($unverifyEvent->isNotEmpty())
+                    <div class="mt-4">
+                        {{ $unverifyEvent->links() }}
+                    </div>
+                @endif
             </div>
         </div>
     </main>

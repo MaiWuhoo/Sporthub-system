@@ -15,11 +15,14 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Retrieve users who are unverified and have the role "sport_organizer" or "sport_enthusiast"
-        $unverifiedUsers = User::where('verify', 'N')
-            ->whereIn('role', ['sport_organizer', 'sport_enthusiast'])
+        // Retrieve the keyword and filter input
+        $keyword = $request->input('keyword');
+        $filter = $request->input('filter');
+
+        // Base query: only fetch users that have not been verified
+        $query = User::where('verify', 'N')
             ->with([
                 'sportOrganizer' => function ($query) {
                     $query->select('user_id', 'company_name', 'company_phone', 'company_ssm');
@@ -27,18 +30,50 @@ class UserController extends Controller
                 'sportEnthusiast' => function ($query) {
                     $query->select('user_id', 'fullname', 'phone', 'date_birth');
                 }
-            ])
-            ->get();
+            ]);
+
+        // Add filter based on role if required
+        if ($filter && $filter !== 'all') {
+            $role = $filter === 'sport_organizer' ? 'sport_organizer' : 'sport_enthusiast';
+            $query->where('role', $role);
+        } else {
+            // If filter is "all role," only fetch two valid roles
+            $query->whereIn('role', ['sport_organizer', 'sport_enthusiast']);
+        }
+
+        // If a keyword is provided, add search conditions
+        if ($keyword) {
+            $query->where(function ($subQuery) use ($keyword) {
+                $subQuery->where('email', 'LIKE', "%$keyword%")
+                    ->orWhereHas('sportOrganizer', function ($q) use ($keyword) {
+                        $q->where('company_name', 'LIKE', "%$keyword%");
+                    })
+                    ->orWhereHas('sportEnthusiast', function ($q) use ($keyword) {
+                        $q->where('fullname', 'LIKE', "%$keyword%");
+                    });
+            });
+        }
+
+        // Paginate the results
+        $unverifiedUsers = $query->paginate(10)->appends($request->query());
+
+        // Send an error message if no results are found
+        $message = null;
+        if ($unverifiedUsers->isEmpty()) {
+            $message = 'No users found for the applied filters or search term.';
+        }
 
         $data = [
             'title' => 'User',
             'titlePage' => 'user',
             'username' => 'Managers',
             'unverifiedUsers' => $unverifiedUsers,
+            'message' => $message,
         ];
 
         return view('dashboard.manager.user', $data);
     }
+
 
     public function profile()
     {
