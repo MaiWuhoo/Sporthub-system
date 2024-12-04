@@ -15,11 +15,14 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Retrieve users who are unverified and have the role "sport_organizer" or "sport_enthusiast"
-        $unverifiedUsers = User::where('verify', 'N')
-            ->whereIn('role', ['sport_organizer', 'sport_enthusiast'])
+        // Retrieve the keyword and filter input
+        $keyword = $request->input('keyword');
+        $filter = $request->input('filter');
+
+        // Base query: only fetch users that have not been verified
+        $query = User::where('verify', 'N')
             ->with([
                 'sportOrganizer' => function ($query) {
                     $query->select('user_id', 'company_name', 'company_phone', 'company_ssm');
@@ -27,18 +30,50 @@ class UserController extends Controller
                 'sportEnthusiast' => function ($query) {
                     $query->select('user_id', 'fullname', 'phone', 'date_birth');
                 }
-            ])
-            ->get();
+            ]);
+
+        // Add filter based on role if required
+        if ($filter && $filter !== 'all') {
+            $role = $filter === 'sport_organizer' ? 'sport_organizer' : 'sport_enthusiast';
+            $query->where('role', $role);
+        } else {
+            // If filter is "all role," only fetch two valid roles
+            $query->whereIn('role', ['sport_organizer', 'sport_enthusiast']);
+        }
+
+        // If a keyword is provided, add search conditions
+        if ($keyword) {
+            $query->where(function ($subQuery) use ($keyword) {
+                $subQuery->where('email', 'LIKE', "%$keyword%")
+                    ->orWhereHas('sportOrganizer', function ($q) use ($keyword) {
+                        $q->where('company_name', 'LIKE', "%$keyword%");
+                    })
+                    ->orWhereHas('sportEnthusiast', function ($q) use ($keyword) {
+                        $q->where('fullname', 'LIKE', "%$keyword%");
+                    });
+            });
+        }
+
+        // Paginate the results
+        $unverifiedUsers = $query->paginate(10)->appends($request->query());
+
+        // Send an error message if no results are found
+        $message = null;
+        if ($unverifiedUsers->isEmpty()) {
+            $message = 'No users found for the applied filters or search term.';
+        }
 
         $data = [
             'title' => 'User',
             'titlePage' => 'user',
             'username' => 'Managers',
             'unverifiedUsers' => $unverifiedUsers,
+            'message' => $message,
         ];
 
         return view('dashboard.manager.user', $data);
     }
+
 
     public function profile()
     {
@@ -46,9 +81,9 @@ class UserController extends Controller
         $organizer = null;
         $enthusiast = null;
 
-        if($user->role === 'sport_organizer'){
+        if ($user->role === 'sport_organizer') {
             $organizer = sportOrganizer::where('user_id', $user->id)->first();
-        }elseif($user->role === 'sport_enthusiast'){
+        } elseif ($user->role === 'sport_enthusiast') {
             $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
         }
         return view('dashboard.users.profile', [
@@ -64,9 +99,9 @@ class UserController extends Controller
         $organizer = null;
         $enthusiast = null;
 
-        if($user->role === 'sport_organizer'){
+        if ($user->role === 'sport_organizer') {
             $organizer = sportOrganizer::where('user_id', $user->id)->first();
-        }elseif($user->role === 'sport_enthusiast'){
+        } elseif ($user->role === 'sport_enthusiast') {
             $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
             $date = Carbon::createFromFormat('Y-m-d', $enthusiast->date_birth);
             $enthusiast->year = $date->format('Y');
@@ -86,9 +121,9 @@ class UserController extends Controller
         $organizer = null;
         $enthusiast = null;
 
-        if($user->role === 'sport_organizer'){
+        if ($user->role === 'sport_organizer') {
             $organizer = sportOrganizer::where('user_id', $user->id)->first();
-        }elseif($user->role === 'sport_enthusiast'){
+        } elseif ($user->role === 'sport_enthusiast') {
             $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
         }
         return view('dashboard.users.edit-password', [
@@ -100,84 +135,85 @@ class UserController extends Controller
 
     public function updatePassword(Request $request, $id)
     {
-        // Validasi input
+        // Validate input
         $request->validate([
-            'password' => 'required|string|min:8|confirmed', // Konfirmasi password
+            'password' => 'required|string|min:8|confirmed', // Confirm password
         ]);
 
-        // Ambil user berdasarkan ID
+        // Retrieve the user by ID
         $user = User::findOrFail($id);
 
-        // Cek apakah password baru sama dengan password lama
+        // Check if the new password is the same as the old password
         if (Hash::check($request->password, $user->password)) {
-            return redirect()->back()->withErrors(['password' => 'Password baru tidak boleh sama dengan password lama.']);
+            return redirect()->back()->withErrors(['password' => 'The new password must not be the same as the old password.']);
         }
 
-        // Hash dan simpan password baru
+        // Hash and save the new password
         $user->password = Hash::make($request->password);
         $user->save();
 
-        // Redirect atau beri response setelah pembaruan
+        // Redirect or provide a response after the update
         Alert::success('success', 'Password updated successfully!');
-        if($user->role === 'community_manager'){
+        if ($user->role === 'community_manager') {
             return redirect()->route('dashboard');
         }
         return redirect()->route('dashboard-user-profile');
     }
 
+
     public function saveProfileOrganizer(Request $request, $id)
     {
         // dd($request->all());
-        // Validasi data
+        // Validate the data
         $request->validate([
             'fullname' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $id,
             'phone' => 'required|nullable|string|max:15',
             'preferred_sport' => 'required|nullable|string',
             'address' => 'required|nullable|string|max:255',
-            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
-            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validate nullable for the avatar
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validate nullable for cover_profile
         ]);
 
-        // Ambil data user berdasarkan ID
+        // Fetch the user's data based on the ID
         $user = User::findOrFail($id);
 
-        // Menyimpan email
+        // Saving the email
         $user->email = $request->email;
         // dd('tes');
-        // Cek apakah ada file avatar yang diupload
+        // Checking whether the avatar's file have being uploaded or not
         if ($request->hasFile('avatar')) {
-            // Jika ada, simpan gambar baru
+            // If yes, save the new image
             $user->avatar = $request->file('avatar')->store('avatars', 'public');
         } else {
-            // Jika tidak ada file avatar, gunakan gambar lama
+            // If no, just use the old image
             $user->avatar = $user->avatar ?? null;
         }
 
-        // Cek apakah ada file cover_profile yang diupload
+        // Checking whether cover_profile's file have being uploaded or not
         if ($request->hasFile('cover_profile')) {
-            // Jika ada, simpan gambar baru
+            // If yes, save the new image
             $user->cover_profile = $request->file('cover_profile')->store('cover_profiles', 'public');
         } else {
-            // Jika tidak ada file cover_profile, gunakan cover lama
+            // If no, just use the old image
             $user->cover_profile = $user->cover_profile ?? null;
         }
 
-        // Simpan perubahan pada tabel users
+        //  Save the changes made in the table user
         $user->save();
 
-        // Update atau buat entri baru pada tabel sport_enthusiasts
+        // Update or making new entry in the sport_enthusiasts's table
         SportOrganizer::updateOrCreate(
             ['user_id' => $id],
             [
                 'company_name' => $request->fullname,
                 'preferred_sport' => $request->preferred_sport,
-                'company_phone' => $request->phone, // pastikan phone juga diupdate
-                'company_address' => $request->address, // pastikan phone juga diupdate
+                'company_phone' => $request->phone, // Make sure phone has been update
+                'company_address' => $request->address, // Make sure address has been update
             ]
         );
 
-        // Redirect atau beri response setelah pembaruan
+        // Redirect or give response after the new update
         Alert::success('success', 'Profile updated successfully!');
         return redirect()->route('dashboard-user-profile');
     }
@@ -185,7 +221,7 @@ class UserController extends Controller
     public function saveProfileEnthusiast(Request $request, $id)
     {
         // dd($request->all());
-        // Validasi data
+        // Validate the data
         $request->validate([
             'fullname' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $id,
@@ -196,40 +232,40 @@ class UserController extends Controller
             'month' => 'required|numeric|between:1,12',
             'year' => 'required|numeric|between:1970,' . date('Y'),
             'preferred_sport' => 'required|nullable|string',
-            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk avatar
-            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi nullable untuk cover_profile
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validate nullable for the avatar
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validate nullable for the cover_profile
         ]);
 
         $date_birth = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
 
-        // Ambil data user berdasarkan ID
+        // Fetch the user's data based on the ID
         $user = User::findOrFail($id);
 
-        // Menyimpan email
+        // Saving the email
         $user->email = $request->email;
         // dd('tes');
-        // Cek apakah ada file avatar yang diupload
+        // Checking whether the avatar's file have being uploaded or not
         if ($request->hasFile('avatar')) {
-            // Jika ada, simpan gambar baru
+            // If yes, save the new image
             $user->avatar = $request->file('avatar')->store('avatars', 'public');
         } else {
-            // Jika tidak ada file avatar, gunakan gambar lama
+            // If no, just use the old image
             $user->avatar = $user->avatar ?? null;
         }
 
-        // Cek apakah ada file cover_profile yang diupload
+        // Checking whether cover_profile's file have being uploaded or not
         if ($request->hasFile('cover_profile')) {
-            // Jika ada, simpan gambar baru
+            // If yes, save the new image
             $user->cover_profile = $request->file('cover_profile')->store('cover_profiles', 'public');
         } else {
-            // Jika tidak ada file cover_profile, gunakan cover lama
+            // If no, just use the old image
             $user->cover_profile = $user->cover_profile ?? null;
         }
 
-        // Simpan perubahan pada tabel users
+        // Save the changes made in the table user
         $user->save();
 
-        // Update atau buat entri baru pada tabel sport_enthusiasts
+        // Update or making new entry in the sport_enthusiasts's table
         SportEnthusiast::updateOrCreate(
             ['user_id' => $id],
             [
@@ -238,11 +274,11 @@ class UserController extends Controller
                 'address' => $request->address,
                 'date_birth' => $date_birth,
                 'gender' => $request->gender,
-                'phone' => $request->phone, // pastikan phone juga diupdate
+                'phone' => $request->phone,
             ]
         );
 
-        // Redirect atau beri response setelah pembaruan
+        // Redirect or give response after the new update
         Alert::success('success', 'Profile updated successfully!');
         return redirect()->route('dashboard-user-profile');
     }
@@ -252,10 +288,10 @@ class UserController extends Controller
     {
         $user = Auth::user();
 
-        if(!$user->role === 'community_manager'){
+        if (!$user->role === 'community_manager') {
             return redirect()->route('logout')->withErrors('You are not community manager, please get out!');
         }
-        
+
         $manager = CommunityManager::where('user_id', $user->id)->first();
         $date = Carbon::createFromFormat('Y-m-d', $manager->date_birth);
         $manager->year = $date->format('Y');
@@ -282,8 +318,8 @@ class UserController extends Controller
             'day' => 'required|numeric|between:1,31',
             'month' => 'required|numeric|between:1,12',
             'year' => 'required|numeric|between:1970,' . date('Y'),
-            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
-            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cover_profile' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $date_birth = $request->year . '-' . str_pad($request->month, 2, '0', STR_PAD_LEFT) . '-' . str_pad($request->day, 2, '0', STR_PAD_LEFT);
@@ -291,28 +327,28 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $user->email = $request->email;
 
-        // Cek apakah ada file avatar yang diupload
+        // Checking whether the avatar's file have being uploaded or not
         if ($request->hasFile('avatar')) {
-            // Jika ada, simpan gambar baru
+            // If yes, save the new image
             $user->avatar = $request->file('avatar')->store('avatars', 'public');
         } else {
-            // Jika tidak ada file avatar, gunakan gambar lama
+            // If no, just use the old image
             $user->avatar = $user->avatar ?? null;
         }
 
-        // Cek apakah ada file cover_profile yang diupload
+        // Checking whether cover_profile's file have being uploaded or not
         if ($request->hasFile('cover_profile')) {
-            // Jika ada, simpan gambar baru
+            // If yes, save the new image
             $user->cover_profile = $request->file('cover_profile')->store('cover_profiles', 'public');
         } else {
-            // Jika tidak ada file cover_profile, gunakan cover lama
+            // If no, just use the old image
             $user->cover_profile = $user->cover_profile ?? null;
         }
 
         // Save on table 
         $user->save();
 
-        // Update atau buat entri baru pada tabel sport_enthusiasts
+        // Update or making new entry in the sport_enthusiasts's table
         CommunityManager::updateOrCreate(
             ['user_id' => $id],
             [
@@ -323,7 +359,7 @@ class UserController extends Controller
             ]
         );
 
-        // Redirect atau beri response setelah pembaruan
+        // Redirect or give response after the new update
         Alert::success('success', 'Profile updated successfully!');
         return redirect()->route('dashboard');
     }

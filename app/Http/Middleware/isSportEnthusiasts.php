@@ -19,7 +19,8 @@ class isSportEnthusiasts
         $check = $request->user();
 
         if ($check->isSportEnthusiast()) {
-            return $next($request); // Jika sesuai, lanjutkan request
+            return $next($request); //If appropriate, proceed with the request.
+
         }
 
         abort(404, 'PAGE NOT FOUND');

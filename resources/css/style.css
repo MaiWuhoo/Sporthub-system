@@ -25,6 +25,10 @@
 .account-link:hover {
     background: #172554;
 }
+.account-link-home:hover {
+    background: linear-gradient(to right, #f5167e, #7c2eff);
+}
+
 .error-icon {
     border-radius: 100%;
     background-color: #dc2626;

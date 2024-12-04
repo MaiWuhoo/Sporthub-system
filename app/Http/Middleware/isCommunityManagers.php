@@ -1,5 +1,4 @@
-<?php 
-
+<?php
 namespace App\Http\Middleware;
 
 use Closure;
@@ -15,13 +14,13 @@ class isCommunityManagers
      * @return mixed
      */
     public function handle($request, Closure $next)
-    {   
+    {
         $check = $request->user();
-        
+
         if ($check->isCommunityManager()) {
-            return $next($request); // Jika sesuai, lanjutkan request
+            return $next($request); // If appropriate, proceed with the request.
         }
-        
+
         abort(404, 'PAGE NOT FOUND');
     }
 }
