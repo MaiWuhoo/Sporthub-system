@@ -282,4 +282,41 @@ class HomeController extends Controller
         // Pass user data to the evaluation profile view
         return view('evaluation-profile', compact('user', 'title'));
     }
+
+    public function aboutPage()
+    {
+        return view('all/about', [
+            'title' => 'About-Us',
+        ]);
+    }
+    public function contactPage()
+    {
+        return view('all/contact', [
+            'title' => 'Contact-Us',
+        ]);
+    }
+    public function faqPage()
+    {
+        return view('all/faq', [
+            'title' => 'FAQ',
+        ]);
+    }
+    public function helpPage()
+    {
+        return view('all/help', [
+            'title' => 'Help Center',
+        ]);
+    }
+    public function termsPage()
+    {
+        return view('all/terms', [
+            'title' => 'Terms',
+        ]);
+    }
+    public function privacyPage()
+    {
+        return view('all/privacy', [
+            'title' => 'Privacy',
+        ]);
+    }
 }

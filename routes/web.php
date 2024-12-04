@@ -17,6 +17,12 @@ Route::get('/evaluation-profile', [HomeController::class, 'evaluationProfile'])-
 Route::get('/information/{id}', [HomeController::class, 'informationPage'])->name('information-page');
 Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'])->name('information-page.submit');
 
+Route::get('/about-us', [HomeController::class, 'aboutPage'])->name('about-us');
+Route::get('/contact-us', [HomeController::class, 'contactPage'])->name('contact-us');
+Route::get('/faq', [HomeController::class, 'faqPage'])->name('faq');
+Route::get('/help-center', [HomeController::class, 'helpPage'])->name('help-center');
+Route::get('/terms', [HomeController::class, 'termsPage'])->name('terms');
+Route::get('/privacy', [HomeController::class, 'privacyPage'])->name('privacy');
 
 // Authentication Routes (Guest only)
 Route::middleware('guest')->group(function () {
@@ -113,7 +119,7 @@ Route::middleware('auth')->group(function () {
 
         // games
         Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
-        
+
         // join games/events
         Route::post('/game/join/participant/{eventId}', [GamesController::class, 'joinGame'])->name('join-game.post');
 
