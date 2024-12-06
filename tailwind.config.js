@@ -17,6 +17,8 @@ export default {
                 dmsans: ["DM Sans", "sans-serif"],
                 alatsi: ["Alatsi", "sans-serif"],
                 akshar: ["Akshar", "sans-serif"],
+                jktsans: ["Plus Jakarta Sans", "sans-serif"],
+                opensans: ["Open Sans", "sans-serif"],
             },
             colors: {
                 darkblue: "#0a075f",
