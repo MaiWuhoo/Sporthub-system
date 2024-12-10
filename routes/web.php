@@ -17,11 +17,18 @@ Route::get('/evaluation-profile', [HomeController::class, 'evaluationProfile'])-
 Route::get('/information/{id}', [HomeController::class, 'informationPage'])->name('information-page');
 Route::post('/information/{id}', [HomeController::class, 'submitInformationPage'])->name('information-page.submit');
 
+Route::get('/about-us', [HomeController::class, 'aboutPage'])->name('about-us');
+Route::get('/contact-us', [HomeController::class, 'contactPage'])->name('contact-us');
+Route::get('/faq', [HomeController::class, 'faqPage'])->name('faq');
+Route::get('/help-center', [HomeController::class, 'helpPage'])->name('help-center');
+Route::get('/terms', [HomeController::class, 'termsPage'])->name('terms');
+Route::get('/privacy', [HomeController::class, 'privacyPage'])->name('privacy');
 
 // Authentication Routes (Guest only)
 Route::middleware('guest')->group(function () {
     // manager login
     Route::get('/manager/sign-in', [AuthController::class, 'sign_in_manager'])->name('sign-in-manager');
+    Route::post('/manager/sign-in', [AuthController::class, 'login_manager'])->name('login-manager');
 
     Route::get('/sign-in', [AuthController::class, 'sign_in'])->name('sign-in');
     Route::post('/sign-in', [AuthController::class, 'login'])->name('login');
@@ -51,9 +58,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/event', [EventController::class, 'eventVerify'])->name('event-verify-view');
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
         Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
+
         // comunity profile
         Route::get('/manager/profile', [UserController::class, 'profileManager'])->name('manager-profile');
+        Route::post('/manager/save-profile-manager/{id}', [UserController::class, 'saveProfileManager'])->name('save-profile-manager');
+
         Route::get('/manager/edit-password', [UserController::class, 'editPasswordManager'])->name('manager-edit-password');
+        // Route::post('/manager/update-password/{id}', [UserController::class, 'updatePasswordManager'])->name('manager-update-password');
     });
 
 
@@ -92,22 +103,32 @@ Route::middleware('auth')->group(function () {
 
     // Access for All Role
     Route::middleware(AllRoleMiddleware::class)->group(function () {
-        Route::get('/dash', [HomeController::class, 'homeDash'])->name("homeDash");
+        Route::get('/dash', [HomeController::class, 'homeDash'])->name('homeDash');
         // users
         Route::get('/user/profile', [UserController::class, 'profile'])->name('dashboard-user-profile');
         Route::get('/user/myprofile', [UserController::class, 'myProfile'])->name('dashboard-user-myprofile');
         Route::get('/user/edit-password', [UserController::class, 'editPassword'])->name('dashboard-user-edit-password');
+        Route::post('/user/edit-password/{id}', [UserController::class, 'updatePassword'])->name('update-password');
+
+        Route::post('/user/save-profile-enthusiast/{id}', [UserController::class, 'saveProfileEnthusiast'])->name('save-profile-enthusiast');
+
+        Route::post('/user/save-profile/{id}', [UserController::class, 'saveProfileOrganizer'])->name('save-profile-organizer');
 
         // View detail Event 
         Route::get('/dash/event/detail/{id}', [EventController::class, 'detail'])->name('dashboard-event-detail');
 
         // games
         Route::get('/game', [GamesController::class, 'index'])->name('dashboard-game');
-        // Route::get('/game/join/{eventId}', [GamesController::class, 'join'])->name('game-join');
+
+        // join games/events
         Route::post('/game/join/participant/{eventId}', [GamesController::class, 'joinGame'])->name('join-game.post');
 
         // Success page join game
         Route::get('/game/success-join', [GamesController::class, 'successJoin'])->name('success-join');
+
+        // Load More
+        // Route::get('/events/load-more', [EventController::class, 'loadMoreEvents'])->name('events.load-more');
+
     });
 
     // Routes accessible by all authenticated users

@@ -11,7 +11,7 @@
                 class="my-auto flex w-full items-center bg-[#F0EFEF] px-3 mdd:w-full lgg:mb-0 lgg:min-h-screen lgg:w-[50%] xll:w-[30%]">
                 <div class="w-full my-auto">
                     <div class="w-full my-auto">
-                        <img src="{{ asset('storage/' . $event->organizer->company_logo ) }}" class="w-40 h-40 mx-auto my-auto mt-5 rounded-full lgg:mt-0"
+                        <img src="{{ asset('storage/' . $event->organizer->user->avatar ) }}" class="w-40 h-40 mx-auto my-auto mt-5 rounded-full lgg:mt-0"
                             alt="">
                         <div class="text-center">
                             <h1 class="mt-3 text-[20px] font-[400] mdd:text-[20px] xll:text-[26px]">{{ $event->event_host }}
@@ -29,7 +29,7 @@
             <form action="{{ route('event-verify-update', ['id' => $event->id ]) }}" method="POST" class="flex min-h-screen w-full flex-col lgg:w-[61%] xll:w-[71%]">
                 @csrf
                 <div class="h-[50%] bg-white">
-                    <img src="{{ asset('storage/' . $event->event_photo ) }}" class="w-full h-full mx-auto" alt="">
+                    <img src="{{ asset('storage/' . $event->event_photo) }}" class="w-full h-full mx-auto" alt="EVENT PHOTO">
                 </div>
                 <div
                     class="relative h-[60vh] gap-3 bg-[#F0EFEF] text-[16px] font-[400] mdd:text-[15px] lgg:h-[50%] xll:text-[18px]">

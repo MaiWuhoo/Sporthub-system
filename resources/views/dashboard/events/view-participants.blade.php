@@ -1,7 +1,10 @@
 @php
-    use Carbon\Carbon;
+
+use Carbon\Carbon;
+
 @endphp
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
 
     {{-- menu user after login --}}
@@ -11,10 +14,17 @@
     <section class="container mx-auto">
         <x-layout.box-temp title="PARTICIPANT">
             <div class="mb-[200px] flex w-full flex-col gap-y-5 py-7">
+
+                @if(isset($message) && $message)
+                <div class="flex justify-center mt-4 font-semibold text-red-500">
+                    {{ $message }}
+                </div>
+                @endif
                 @foreach($participants as $participant)
                 <div class="mx-auto flex w-[96%] gap-7 bg-[#EAEAEA] px-3 py-6 font-dmsans text-[15px] font-[500]">
                     <div class="my-auto">
-                        <img src="{{ asset('assets/img/detailparticipant.png') }}"
+                        <img src="{{ asset('assets/img/woman-participants.png') }}"
+
                             class="h-[100px] w-[100px] rounded-full object-contain" alt="">
                     </div>
                     <div class="">
@@ -32,5 +42,6 @@
             </div>
         </x-layout.box-temp>
     </section>
-    
+
 </x-home.layout>
+

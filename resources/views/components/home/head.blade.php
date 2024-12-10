@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Home</title>
-    
+    <title>{{ $title }}</title>
     <!-- Add this to the <head> section of your layout -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     
@@ -30,8 +29,6 @@
     <link rel="stylesheet" href="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.css') }}">
     <script src="{{ asset('assets/zoombar-plugin/src/leaflet.js') }}"></script>
     <script src="{{ asset('assets/zoombar-plugin/build/L.Control.ZoomBar.js') }}"></script>
-
-    @livewireStyles
 </head>
 <body>
     @yield('content')

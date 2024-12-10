@@ -1,4 +1,5 @@
 <x-home.layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     {{-- main content start --}}
 
     {{-- menu user after login --}}
@@ -56,7 +57,6 @@
                     </fieldset>
 
                     <div class="flex items-center justify-center gap-7">
-                        <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/apple.png') }}" alt="apple-icon">
                         <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/google.png') }}" alt="apple-icon">
                         <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90" src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
                     </div>
