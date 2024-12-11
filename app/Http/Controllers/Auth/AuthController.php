@@ -12,7 +12,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use PhpParser\Node\Stmt\TryCatch;
 use RealRashid\SweetAlert\Facades\Alert;
+use Laravel\Socialite\Facades\Socialite;
+
+use function PHPUnit\Framework\isNull;
 
 class AuthController extends Controller
 {
@@ -21,7 +25,7 @@ class AuthController extends Controller
     {
         return view('auth.login', ['title' => 'Sign In']);
     }
-    
+
     // Display the login page for managers
     public function sign_in_manager()
     {
@@ -38,6 +42,77 @@ class AuthController extends Controller
     public function registSportOrganization()
     {
         return view('auth.regist-organization', ['title' => 'Sign Up']);
+    }
+
+    public function googleAuth(Request $request)
+    {
+        try {
+
+            return Socialite::driver('google')->redirect();
+        } catch (\Throwable $th) {
+            // Handle any errors during registration
+            return back()->with('error', 'Something Wrong.');
+        }
+    }
+
+    public function googleAuthCallBack()
+    {
+        try {
+            // $role = session("auth-google-role");
+            // if (!$role) {
+            //     return redirect("sign-in")->with('error', 'Role not found.');
+            // }
+
+            $googleUser = Socialite::driver('google')->user();
+
+            $check = User::where('email', $googleUser->getEmail())->first();
+
+            // if user found
+            if ($check) {
+                // check is google regist
+                if (!$check->google_id) {
+                    dd("masuk sini");
+                    return redirect()->route("sign-in")->with('error', 'user not regist with google');
+                }
+                // check user verified
+                if ($check->verify === 'N') {
+                    session(['pending_verification_email' => $check->email]);
+                    return redirect()->route('evaluation-profile')
+                        ->with('success', 'Your account is pending verification. Please complete your profile.');
+                }
+
+                // login user
+                Auth::login($check);
+                // Regenerate session to enhance security
+                return redirect()->route('homeDash')->with('success', 'Login successful as Sport Enthusiast!');
+            } else {
+
+                // creat user
+                $user = User::create([
+                    'email' => $googleUser->getEmail(),
+                    'google_id' => $googleUser->getId(),
+                    'verify' => 'N', // Default status is unverified,
+                    'role' => "sport_enthusiast"
+                ]);
+
+                // create sport enthusiast
+                // Save additional information in the `sport_enthusiasts` table
+                SportEnthusiast::create([
+                    'user_id' => $user->id,
+                    'fullname' => $googleUser->getName(),
+                ]);
+
+                // Redirect to the information page with success message
+                return redirect()->route('information-page', ['id' => $user->id])
+                    ->with('success', 'Registration successful! Please complete your information.');
+            }
+
+            return redirect('/dashboard'); // Ganti dengan route setelah login
+        } catch (\Exception $e) {
+            // Handle any errors during registration
+            dd($e);
+            return back()->with('error', 'Something Wrong.')->withInput();
+        }
     }
 
     public function login_manager(Request $request)
@@ -79,13 +154,12 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $loggedInUser = Auth::user();
 
-            if($loggedInUser->role !== 'community_manager'){
+            if ($loggedInUser->role !== 'community_manager') {
                 Alert::error('Error', 'You are not Manager!!');
                 return redirect()->back();
             }
 
             return redirect()->route('dashboard')->with('success', 'Login successful as Community Manager!');
-  
         } catch (\Illuminate\Validation\ValidationException $e) {
             // Handle validation errors
             return redirect()->back()->withErrors($e->errors())->withInput();

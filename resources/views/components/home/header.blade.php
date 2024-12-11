@@ -2,7 +2,7 @@
     use Illuminate\Support\Facades\DB;
     if (auth()->user()) {
         $user = DB::table('users')->where('id', auth()->id())->first();
-        $profileImage = 'storage/' . $user->avatar;
+        $profileImage = $user->avatar ? 'storage/' . $user->avatar : null;
         $defaultImage = 'assets/img/user.png';
     }
 @endphp
@@ -52,7 +52,7 @@
                 @if (auth()->user())
                     <button @click="isOpen = !isOpen"
                         class="relative z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full hover:border-gray-300 focus:border-gray-300 focus:outline-none">
-                        <img src="{{ asset($profileImage ?? $defaultImage) }}" alt="Profile Image">
+                        <img src="{{ asset(!$profileImage ? $defaultImage : $profileImage) }}" alt="Profile Image">
                     </button>
                     <!-- Button to close the dropdown by clicking outside -->
                     <button x-show="isOpen" @click="isOpen = false"

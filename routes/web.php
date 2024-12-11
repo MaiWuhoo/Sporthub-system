@@ -10,6 +10,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AllRoleMiddleware;
 use App\Http\Middleware\isCommunityManagers;
 use App\Http\Middleware\isSportOrganizers;
+use Laravel\Socialite\Facades\Socialite;
 
 // Home page
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -41,6 +42,11 @@ Route::middleware('guest')->group(function () {
 
 // Logout (Accessible for logged-in users)
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+
+// auth google
+Route::get('/auth/google', [AuthController::class, 'googleAuth'])->name('google.login');
+Route::get('/auth/google/callback', [AuthController::class, 'googleAuthCallBack'])->name('google.callback');
+
 
 
 // Routes for authenticated users

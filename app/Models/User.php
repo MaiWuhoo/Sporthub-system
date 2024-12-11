@@ -25,6 +25,7 @@ class User extends Authenticatable
         'avatar',
         'cover_profile',
         'verify',
+        'google_id'
     ];
 
     protected static function boot()

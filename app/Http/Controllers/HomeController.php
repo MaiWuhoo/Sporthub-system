@@ -249,6 +249,7 @@ class HomeController extends Controller
             [
                 'fullname' => $request->fullname,
                 'gender' => $request->gender,
+                'phone' => $request->phone,
                 'date_birth' => $request->date_birth,
                 'preferred_sport' => $request->preferred_sport,
                 'address' => $request->address,

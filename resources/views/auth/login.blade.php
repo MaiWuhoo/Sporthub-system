@@ -65,8 +65,10 @@
                         {{-- <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14" src="{{ asset('assets/img/apple.png') }}"
                             alt="apple-icon"> --}}
 
-                        <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14" src="{{ asset('assets/img/google.png') }}"
-                            alt="apple-icon">
+                        <a href="{{ route('google.login') }}">
+                            <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90"
+                                src="{{ asset('assets/img/google.png') }}" alt="apple-icon">
+                        </a>
                         <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14"
                             src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
                     </div>
