@@ -74,8 +74,8 @@
             <div class="p-5 mb-12 lg:mb-36">
                 <div class="w-full">
                     <label for="fullname" class="text-[15px] font-[400]">Name</label>
-                    <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" name="fullname"
-                        id="fullname" value="{{ $enthusiast->fullname ?? $organizer->company_name }}">
+                    <input type="text" maxlength="30" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3"
+                        name="fullname" id="fullname" value="{{ $enthusiast->fullname ?? $organizer->company_name }}">
                 </div>
                 @error('fullname')
                     <x-error-validation>{{ $message }}</x-error-validation>
@@ -91,8 +91,9 @@
                 @enderror
                 <div class="w-full mt-10">
                     <label for="phone" class="text-[15px] font-[400]">Phone Number</label>
-                    <input type="text" class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" name="phone"
-                        id="phone" value="{{ $enthusiast->phone ?? $organizer->company_phone }}">
+                    <input type="text" minlength="10" maxlength="11"
+                        class="mt-2 h-[56px] w-full rounded-lg bg-[#EAEAEA] pl-3" name="phone" id="phone"
+                        value="{{ $enthusiast->phone ?? $organizer->company_phone }}">
                 </div>
                 @error('phone')
                     <x-error-validation>{{ $message }}</x-error-validation>
