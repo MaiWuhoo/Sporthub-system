@@ -47,6 +47,15 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middle
 Route::get('/auth/google', [AuthController::class, 'googleAuth'])->name('google.login');
 Route::get('/auth/google/callback', [AuthController::class, 'googleAuthCallBack'])->name('google.callback');
 
+// facebook google
+Route::get('/auth/facebook', [AuthController::class, 'facebookAuth'])->name('facebook.login');
+Route::get('/auth/facebook/callback', [AuthController::class, 'facebookAuthCallBack'])->name('facebook.callback');
+
+// forgot password
+Route::post('/send-email/forgot-password', [AuthController::class, 'sendEmailForgotPass'])->name('email.forgotpass');
+Route::get('/forgot-password', [AuthController::class, 'forgot_pass'])->name('forgotpass');
+Route::get('/reset-password/{code}', [AuthController::class, 'resetPassword'])->name('resetpass');
+Route::post('/reset-password', [AuthController::class, 'resetPasswordHandler'])->name('reset-pass');
 
 
 // Routes for authenticated users

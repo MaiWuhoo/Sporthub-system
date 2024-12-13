@@ -1,11 +1,7 @@
 <x-home.layout>
+
     <x-slot:title>{{ $title }}</x-slot:title>
-    {{-- main content start --}}
-
-    {{-- menu user after login --}}
-    {{-- <x-layout.menu-user /> --}}
-
-    {{-- box wrapper for content --}}
+    @include('sweetalert::alert')
     <section class="container mx-auto">
         {{-- <x-layout.box-temp title="BOX TITLE">
             {{-- content box temp 
@@ -56,6 +52,8 @@
                     @error('password')
                         <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
+                    <a href="{{ route('forgotpass') }}" class="text-[#BDBDBD] text-[12px] hover:text-gray-400">Forgot
+                        Password ?</a>
                     <span class="text-center uppercase text-slate-700">or</span>
                     <fieldset class="text-center border-t border-gray-300">
                         <legend class="px-2 font-semibold text-md text-slate-700">Sign Up using</legend>
@@ -69,8 +67,11 @@
                             <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90"
                                 src="{{ asset('assets/img/google.png') }}" alt="apple-icon">
                         </a>
-                        <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14"
-                            src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
+                        <a href="{{ route('facebook.login') }}">
+
+                            <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14"
+                                src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
+                        </a>
                     </div>
 
                     <button class="w-full p-4 font-semibold text-white bg-darkblue hover:bg-blue-950 active:scale-105"
