@@ -1,11 +1,9 @@
-<footer class="bg-darkblue">
+<footer class="bg-lightgrey">
     <div class="container mx-auto">
-        <div class="p-4 text-white pt-8">
+        <div class="p-4 text-black pt-8">
             <div class="flex flex-col flex-wrap items-start justify-between gap-5 md:flex-row">
                 <div class="md:w-[30%]">
-                    <img class="inline-flex w-5 h-6 mb-2 lg:h-8 lg:w-7" src="{{ asset('assets/img/icon-ticket.png') }}"
-                        alt="icon">
-                    <img class="inline-flex w-24 h-5 lg:h-7 lg:w-36" src="{{ asset('assets/img/sporthub.png') }}"
+                    <img class="inline-flex w-48 h-14 lg:h-16 lg:w-72 " src="{{ asset('assets/img/logo1.png') }}"
                         alt="icon">
 
                 </div>
@@ -37,9 +35,9 @@
 
 
             </div>
-            <div class="w-full px-4 mt-10 text-transparent border-t border-t-slate-500">.</div>
+            <div class="w-full px-4 mt-10 text-transparent border-t border-black">.</div>
             <div class="p-2 text-center">
-                <span>Copyright © 2024 Sotftware slay</span>
+                <span>Copyright © 2024 Software Slayyy</span>
             </div>
         </div>
     </div>

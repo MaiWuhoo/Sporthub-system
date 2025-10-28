@@ -10,18 +10,18 @@
         <div class="mx-auto w-[90%]">
             <h1 class="mt-20 font-alatsi text-[29px] font-[500] mdd:text-[35px] lgg:text-[48px] xll:text-[48px]">WHICH OF THESE BEST DESCRIBE YOUR EVENT?</h1>
         </div>
-    
+
         <form id="sportForm" action="{{ route('dashboard-event-add-sport.post') }}" method="POST" class="mx-auto w-[90%]">
             @csrf
             <div class="grid grid-cols-1 gap-10 mx-auto mt-24 smm:gc-2 mb-36 mdd:grid-cols-2 mdd:gap-10 lgg:grid-cols-3 lgg:gap-16 xll:gap-16">
-                
+
                 <!-- football -->
                 <label onclick="submitForm('football')" class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl cursor-pointer hover:bg-gray-200 active:scale-105">
                     <input type="radio" name="sport_type" value="football" class="hidden">
                     <img src="{{ asset('assets/img/soccer.png') }}" class="mx-auto" alt="football">
                     <h1 class="mt-4 uppercase">football</h1>
                 </label>
-    
+
                 <!-- basketball -->
                 <label onclick="submitForm('basketball')" class="items-center border-[1px] border-[#3D37F1] p-4 text-center font-dmsans text-[32px] font-[700] shadow-xl cursor-pointer hover:bg-gray-200 active:scale-105">
                     <input type="radio" name="sport_type" value="basketball" class="hidden">
@@ -95,15 +95,15 @@
             </div>
         </form>
     </section>
-    
+
     <script>
         function submitForm(sportType) {
-            // Set nilai sport_type sesuai dengan pilihan yang diklik
+            // Set values sport_type that suitable with our choosing
             document.querySelector(`input[name="sport_type"][value="${sportType}"]`).checked = true;
-            // Submit form untuk redirect ke halaman berikutnya
+            // Submit the form to redirect to the next page
             document.getElementById('sportForm').submit();
         }
     </script>
-    
+
 
 </x-home.layout>

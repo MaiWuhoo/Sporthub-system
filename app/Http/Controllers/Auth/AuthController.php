@@ -18,12 +18,12 @@ use Illuminate\Support\Facades\Mail;
 
 function generateRandomString($length = 5)
 {
-    // Karakter yang digunakan untuk membentuk string acak
+    // Character that being used to create the random string
     $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     $charactersLength = strlen($characters);
     $randomString = '';
 
-    // Loop untuk mengambil karakter acak dari string
+    // Loop  to get the rendom character from string
     for ($i = 0; $i < $length; $i++) {
         $randomString .= $characters[rand(0, $charactersLength - 1)];
     }
@@ -33,13 +33,13 @@ function generateRandomString($length = 5)
 
 function getTime($minutesToAdd = 10)
 {
-    // Mendapatkan timestamp saat ini dalam detik
+    // Get the timestamp 
     $currentTimestamp = microtime(true);
 
-    // Menambahkan menit yang diinginkan (dikonversi ke detik)
+    // Add minutes that needed ( conversion to sec)
     $modifiedTimestamp = $currentTimestamp + ($minutesToAdd * 60);
 
-    // Mengonversi ke milidetik (dikali 1000) dan mengembalikan sebagai integer
+    // Convert milisec (x1000) and return as integer
     return (int)($modifiedTimestamp * 1000);
 }
 
@@ -405,6 +405,7 @@ class AuthController extends Controller
                 'password' => $data['password'],
                 'role' => $data['role'],
                 'verify' => 'N', // Default status is unverified
+                'avatar' => $data['company_logo'] ?? null,
             ]);
 
             // Save additional organization information in the `sport_organizers` table

@@ -74,6 +74,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/event/verify/{id}', [EventController::class, 'eventVerifyDetail'])->name('event-verify-detail');
         Route::post('/event/verify/{id}', [EventController::class, 'updateEventVerifyStatus'])->name('event-verify-update');
 
+        Route::get('/dashboard/chart-data', [DashboardController::class, 'getChartData']);
+
         // comunity profile
         Route::get('/manager/profile', [UserController::class, 'profileManager'])->name('manager-profile');
         Route::post('/manager/save-profile-manager/{id}', [UserController::class, 'saveProfileManager'])->name('save-profile-manager');
@@ -139,7 +141,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/game/join/participant/{eventId}', [GamesController::class, 'joinGame'])->name('join-game.post');
 
         // Success page join game
-        Route::get('/game/success-join', [GamesController::class, 'successJoin'])->name('success-join');
+        // Route::get('/game/success-join', [GamesController::class, 'successJoin'])->name('success-join');
+        Route::get('/game/success-join', [EventController::class, 'success'])->name('success-join');
+
+        Route::post('/checkout/{event}', [EventController::class, 'checkout'])->name('checkout');
 
         // Load More
         // Route::get('/events/load-more', [EventController::class, 'loadMoreEvents'])->name('events.load-more');

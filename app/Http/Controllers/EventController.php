@@ -3,13 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\EventParticipant;
+use App\Models\SportEnthusiast;
 use App\Models\SportOrganizer;
 use Illuminate\Support\Facades\Auth;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Carbon;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
 
 class EventController extends Controller
 {
@@ -416,4 +420,204 @@ class EventController extends Controller
             return response()->json(['error' => 'Failed to delete event.']);
         }
     }
+
+    public function checkout(Event $event)
+    {
+        $user = Auth::user();
+        $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+
+        if ($user->role == 'sport_organizer') {
+            Alert::info('Info', 'Access denied. Your account does not have the required permissions to view this page.');
+            return back();
+        }
+
+        if (!$enthusiast) {
+            return back()->withErrors('Sport Enthusiast not found.');
+        }
+
+        //  Checking whether the user have been participate in this event or not
+        $existingParticipant = EventParticipant::where('event_id', $event->id)
+            ->where('sport_enthusiast_id', $enthusiast->id)
+            ->first();
+
+        if ($existingParticipant) {
+            Alert::info('Info', 'You have already joined this event.');
+            return back()->withErrors('You have already joined this event.');
+        }
+
+        $currentParticipants = EventParticipant::where('event_id', $event->eventId)->count();
+
+        if ($currentParticipants >= $event->max_participants) {
+            Alert::info('Info', 'The event is already full.');
+            return back()->withErrors('The event is already full.');
+        }
+
+
+        \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+
+        // $event = Event::where('id', $eventId)->first();
+
+        $lineItems = [];
+        $totalPrice = 0;
+            // $totalPrice += $event->fee;
+            $lineItems[] = [
+                'price_data' => [
+                    'currency' => 'myr',
+                    'product_data' => [
+                        'name' => $event->event_name,
+                        'images' => [$event->event_photo]
+                    ],
+                    'unit_amount' => $event->fee * 100,
+                ],
+                'quantity' => 1,
+            ];
+        $session = \Stripe\Checkout\Session::create([
+            'line_items' => $lineItems,
+            'mode' => 'payment',
+            // 'success_url' => route('dashboard-event-detail', ['id' => $event->eventId], true) . "?session_id={CHECKOUT_SESSION_ID}",
+            // 'cancel_url' => route('dashboard-event-detail', ['id' => $event->eventId], true),
+
+            'success_url' => route('success-join', [], true) . "?session_id={CHECKOUT_SESSION_ID}&event_id={$event->id}",
+            'cancel_url' => route('homeDash', ['event' => $event], true),
+
+        ]);
+
+        $order = new Order();
+        $order->status = 'unpaid';
+        $order->total_price = $event->fee;
+        $order->session_id = $session->id;
+        $order->save();
+
+        // If not, make an insert
+        // $evenParticipant = new EventParticipant();
+        // $evenParticipant->event_id = $event->id;
+        // $evenParticipant->sport_enthusiast_id = $enthusiast->id;
+        // $evenParticipant->joined_at = now();
+        // $evenParticipant->save();
+
+        // EventParticipant::create(attributes: [
+        //     'event_id' => $event->eventId, // Using $id from route
+        //     'sport_enthusiast_id' => $enthusiast->id,
+        //     'joined_at' => now(),
+        //     // 'status' => 'pending',
+        // ]);
+
+        // Alert::success('Success', 'Successfully joined the event!');
+
+
+        return redirect($session->url);
+    }
+
+    public function success(Request $request)
+    {
+        \Stripe\Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+        $sessionId = $request->get('session_id');
+        $eventId = $request->get('event_id'); // Retrieve the event_id
+
+        $user = Auth::user();
+        $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+
+
+        try {
+            $session = \Stripe\Checkout\Session::retrieve($sessionId);
+            if (!$session) {
+                throw new NotFoundHttpException;
+            }
+            // $customer = \Stripe\Customer::retrieve($session->customer);
+            // $customer = $session->customer_details;
+
+            $order = Order::where('session_id', $session->id)->first();
+            if (!$order) {
+                throw new NotFoundHttpException();
+            }
+            if ($order->status === 'unpaid') {
+                $order->status = 'paid';
+                $order->save();
+            }
+
+            // If not, make an insert
+            $evenParticipant = new EventParticipant();
+            $evenParticipant->event_id = $eventId;
+            $evenParticipant->sport_enthusiast_id = $enthusiast->id;
+            $evenParticipant->joined_at = now();
+            $evenParticipant->save();
+
+
+            // return view('dashboard.home');
+            // return view('product.checkout-success');
+            return view('dashboard.games.success-join', ['title' => 'Success Joinend']);
+
+
+        } catch (\Exception $e) {
+            throw new NotFoundHttpException();
+        }
+
+    }
+
+    public function cancel(Event $event)
+    {
+        $user = Auth::user();
+
+        $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
+
+        try {
+            $existingParticipant = EventParticipant::where('event_id', $event->id)
+                ->where('sport_enthusiast_id', $enthusiast->id)
+                ->first();
+
+            $existingParticipant->is_delete = true;
+            $existingParticipant->save();
+            // Alert::success('Success', 'Event has been successfully deleted.');
+            return response()->json(['success' => 'Event successfully deleted.']);
+
+        } catch (\Throwable $th) {
+            return response()->json(['error' => 'Failed to delete event.']);
+        }    
+
+    }
+
+    public function webhook()
+    {
+        // This is your Stripe CLI webhook secret for testing your endpoint locally.
+        $endpoint_secret = env('STRIPE_WEBHOOK_SECRET');
+
+        $payload = @file_get_contents('php://input');
+        $sig_header = $_SERVER['HTTP_STRIPE_SIGNATURE'];
+        $event = null;
+
+        try {
+            $event = \Stripe\Webhook::constructEvent(
+                $payload, $sig_header, $endpoint_secret
+            );
+        } catch (\UnexpectedValueException $e) {
+            // Invalid payload
+            return response('', 400);
+        } catch (\Stripe\Exception\SignatureVerificationException $e) {
+            // Invalid signature
+            return response('', 400);
+        }
+
+// Handle the event
+        switch ($event->type) {
+            case 'checkout.session.completed':
+                $session = $event->data->object;
+
+                $order = Order::where('session_id', $session->id)->first();
+                if ($order && $order->status === 'unpaid') {
+                    $order->status = 'paid';
+                    $order->save();
+                    // Send email to customer
+                }
+
+            // ... handle other event types
+            default:
+                echo 'Received unknown event type ' . $event->type;
+        }
+
+        return response('');
+    }
+
+
+
 }

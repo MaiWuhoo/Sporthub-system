@@ -18,9 +18,7 @@
                             <img src={{ asset('assets/icons/pinlocation.svg') }} alt="">
                         </div>
                         <div class="">
-                            <p class="text-[12px] sm:text-[14px] md:text-[16px] xl:text-[18px]">1055 Arthur ave Elk
-                                Groot, 67.
-                                New Palmas South Carolina.</p>
+                            <p class="text-[12px] sm:text-[14px] md:text-[16px] xl:text-[18px]">Kolej Pendeta Za'ba</p>
                         </div>
                     </div>
                     <div class="mt-3 flex gap-4 lg:mt-6">
@@ -43,7 +41,10 @@
 
                 </div>
                 <div class="mt-12 w-full lg:mt-0 lg:w-1/2">
-                    <img src={{ asset('assets/img/maps.png') }} alt="">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.6397780318202!2d101.77238401225944!3d2.919522454505455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cdc9fb1f36af39%3A0x27028b8298802f8f!2sKolej%20Pendeta%20Za&#39;ba%20UKM!5e0!3m2!1sid!2sid!4v1734536912090!5m2!1sid!2sid"
+                        class="w-full" height="350" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>
@@ -54,7 +55,7 @@
             Event Starts Here!
 
         </h1>
-        <img src={{ asset('assets/img/bgcontact.png') }} alt="" class="mx-auto mt-10 w-full">
+        <img src={{ asset('assets/img/bgcontact1.png') }} alt="" class="mx-auto mt-10 w-full">
 
         <div class="mx-auto mt-20 block w-11/12 gap-10 lg:flex lg:justify-between">
             <div class="w-full text-[20px] lg:w-[33%]">

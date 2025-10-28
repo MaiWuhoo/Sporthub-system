@@ -8,44 +8,64 @@
 @endphp
 @include('sweetalert::alert')
 <header id="header"
-    class="fixed top-0 left-0 z-30 w-full bg-gradient-to-r from-pink-400 to-purple-700 h-[78px] flex flex-col justify-center">
+    class="fixed top-0 left-0 z-30 w-full border-b shadow-md bg-white h-[78px] flex flex-col justify-center">
     <div class="container mx-auto">
         <div class="relative flex items-center justify-between p-4">
-            <a href="/" class="text-white">
-                <img class="inline-flex w-5 h-6 mb-2 lg:h-8 lg:w-7" src="{{ asset('assets/img/icon-ticket.png') }}"
-                    alt="icon">
-                <img class="inline-flex w-24 h-5 lg:h-7 lg:w-36" src="{{ asset('assets/img/sporthub.png') }}"
-                    alt="icon">
+            <a href="{{ route('homeDash') }}" class="text-white">
+            <img class="inline-flex w-48 h-14 lg:h-16 lg:w-72 " src="{{ asset('assets/img/logo1.png') }}" alt="icon">
             </a>
+
             <nav class="justify-end flex-1 hidden mr-5 lg:flex">
                 <ul class="flex items-center gap-6 text-sm justify-evenly">
-                    <li class="text-white group"><a class="group-hover:underline"
-                            href="{{ route('homeDash') }}">Explore</a></li>
-                    <li class="text-white group"><a class="group-hover:underline" href="{{ route('about-us') }}">About
-                            Us</a></li>
-                    <li class="text-white group"><a class="group-hover:underline"
-                            href="{{ route('help-center') }}">Help</a></li>
-                    <li class="text-white group"><a class="group-hover:underline" href="{{ route('home') }}">Refer a
-                            Centre to
-                            us</a></li>
+                    <li class="text-black group"><a class="group-hover:underline"
+                            href="{{ route('homeDash') }}">HOME</a></li>
+                    <li class="text-black group"><a class="group-hover:underline" 
+                            href="{{ route('about-us') }}">ABOUT</a></li>
+                    <li class="text-black group"><a class="group-hover:underline"
+                            href="{{ route('help-center') }}">HELP</a></li>
+                    <li class="text-black group"><a class="group-hover:underline"
+                            href="{{ route('contact-us') }}">CONTACT</a></li>
+
+
+                       
                     @if (!auth()->user())
                         <li
+                            class="py-2 px-8 text-[#4A4A4A] duration-500 border-2 border-[#4A4A4A] rounded-full group hover:[#4A4A4A] hover:text-white hover:bg-[#4A4A4A]">
+                            <a href={{ route('registSportEnthusiast') }}>SIGN UP</a>
+                        </li>
+                        {{--<li
                             class="p-2 px-3 text-white duration-500 border-2 border-white rounded-full group hover:bg-white hover:text-purple-700">
                             <a href={{ route('sign-in') }}>Login</a>
-                        </li>
+                        </li>--}}
                         <li
-                            class="p-2 px-3 text-white duration-500 border-2 border-white rounded-full group hover:bg-white hover:text-purple-700">
-                            <a href={{ route('registSportEnthusiast') }}>Sign
-                                Up</a>
-                        </li>
-                        <li
-                            class="text-white bg-[#973FA9] group border-2 border-white px-3 p-2 rounded-full hover:bg-white duration-500 hover:text-purple-700">
-                            <a href={{ route('sign-in-manager') }}>Comunity
-                                Manager</a>
+                            class="text-white bg-[#4A4A4A] group border-2 border-[#4A4A4A] px-5 py-2 rounded-full hover:bg-white hover:text-[#4A4A4A]  duration-500 hover:[#4A4A4A] ">
+                            <a href={{ route('sign-in-manager') }}>COMUNITY
+                                MANAGER</a>
                         </li>
                     @endif
                 </ul>
             </nav>
+
+            <script>
+            const header = document.getElementById('header');
+            let lastScrollY = window.scrollY;
+            
+            window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > lastScrollY) {
+                // Scrolling down: hide header
+                header.classList.add('opacity-0', 'pointer-events-none');
+                header.classList.remove('opacity-100', 'bg-lightgrey');
+            } else {
+                // Scrolling up: show header with background
+                header.classList.add('opacity-100', 'bg-lightgrey');
+                header.classList.remove('opacity-0', 'bg-transparent', 'pointer-events-none');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+    </script>
 
             <div x-data="{ isOpen: false }" class="relative flex justify-end w-auto gap-5">
 
@@ -86,7 +106,7 @@
 
             {{-- Navlink mobile --}}
             <nav id="nav-menu"
-                class="absolute z-20 hidden w-48 p-3 rounded-md lg:hidden bg-gradient-to-r from-pink-400 to-purple-700 right-3 top-16">
+                class="absolute z-20 hidden w-48 p-3 rounded-md lg:hidden bg-darkblue right-3 top-16">
                 <ul class="space-y-4 text-base">
                     <li class="text-white group"><a class="group-hover:underline"
                             href="{{ route('homeDash') }}">Explore</a></li>

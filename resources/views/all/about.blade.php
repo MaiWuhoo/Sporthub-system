@@ -18,7 +18,7 @@
                         <h1 class="text-center text-[7px] font-[700] md:text-[20px]">8000+ reviews</h1>
                     </div>
                 </div>
-                <img src={{ asset('/assets/img/botol.png') }} class="mx-auto w-[90%] object-contain lg:mx-0"
+                <img src={{ asset('/assets/img/about.png') }} class="mx-auto w-[90%] object-contain lg:mx-0"
                     alt="">
             </div>
             <div class="my-auto mt-10 w-full lg:mt-0 lg:w-[45%]">
@@ -61,11 +61,11 @@
                 <div
                     class="mx-auto mt-12 grid grid-cols-1 gap-5 smm:grid-cols-2 mdd:grid-cols-3 lgg:grid-cols-4 xll:grid-cols-5">
                     <div class="mx-auto w-[90%] overflow-hidden rounded-lg bg-white shadow-lg">
-                        <img src={{ asset('assets/img/orangabout.png') }} alt="Profile Picture"
+                        <img src={{ asset('assets/img/Syazwan.png') }} alt="Profile Picture"
                             class="mx-auto w-full object-cover" />
                         <div class="p-4 text-center">
-                            <p class="text-sm text-gray-400">FrontEnd Assistance</p>
-                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Jenny Wilson</h1>
+                            <p class="text-sm text-gray-400">Team Leader</p>
+                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Syazwan Hariri</h1>
                             <div class="mt-4 flex items-center justify-center gap-2">
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
@@ -74,11 +74,11 @@
                         </div>
                     </div>
                     <div class="mx-auto w-[90%] overflow-hidden rounded-lg bg-white shadow-lg">
-                        <img src={{ asset('assets/img/orangabout.png') }} alt="Profile Picture"
+                        <img src={{ asset('assets/img/Ammar.png') }} alt="Profile Picture"
                             class="mx-auto w-full object-cover" />
                         <div class="p-4 text-center">
-                            <p class="text-sm text-gray-400">FrontEnd Assistance</p>
-                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Jenny Wilson</h1>
+                            <p class="text-sm text-gray-400">BackEnd Developer</p>
+                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Ammar Najwan</h1>
                             <div class="mt-4 flex items-center justify-center gap-2">
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
@@ -87,11 +87,11 @@
                         </div>
                     </div>
                     <div class="mx-auto w-[90%] overflow-hidden rounded-lg bg-white shadow-lg">
-                        <img src={{ asset('assets/img/orangabout.png') }} alt="Profile Picture"
+                        <img src={{ asset('assets/img/Umair.png') }} alt="Profile Picture"
                             class="mx-auto w-full object-cover" />
                         <div class="p-4 text-center">
-                            <p class="text-sm text-gray-400">FrontEnd Assistance</p>
-                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Jenny Wilson</h1>
+                            <p class="text-sm text-gray-400">BackEnd Developer</p>
+                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Muhammad Umair</h1>
                             <div class="mt-4 flex items-center justify-center gap-2">
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
@@ -100,11 +100,11 @@
                         </div>
                     </div>
                     <div class="mx-auto w-[90%] overflow-hidden rounded-lg bg-white shadow-lg">
-                        <img src={{ asset('assets/img/orangabout.png') }} alt="Profile Picture"
+                        <img src={{ asset('assets/img/Farhana.png') }} alt="Profile Picture"
                             class="mx-auto w-full object-cover" />
                         <div class="p-4 text-center">
-                            <p class="text-sm text-gray-400">FrontEnd Assistance</p>
-                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Jenny Wilson</h1>
+                            <p class="text-sm text-gray-400">FrontEnd Developer</p>
+                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Farhana Aqila</h1>
                             <div class="mt-4 flex items-center justify-center gap-2">
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
@@ -113,11 +113,11 @@
                         </div>
                     </div>
                     <div class="mx-auto w-[90%] overflow-hidden rounded-lg bg-white shadow-lg">
-                        <img src={{ asset('assets/img/orangabout.png') }} alt="Profile Picture"
+                        <img src={{ asset('assets/img/Mai.png') }} alt="Profile Picture"
                             class="mx-auto w-full object-cover" />
                         <div class="p-4 text-center">
-                            <p class="text-sm text-gray-400">FrontEnd Assistance</p>
-                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Jenny Wilson</h1>
+                            <p class="text-sm text-gray-400">FrontEnd Developer</p>
+                            <h1 class="mt-3 text-lg font-semibold text-gray-800">Nurul Maisarah</h1>
                             <div class="mt-4 flex items-center justify-center gap-2">
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>
                                 <div class="block h-3 w-3 rounded-[3px] bg-gray-300"></div>

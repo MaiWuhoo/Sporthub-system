@@ -24,10 +24,13 @@
                         type="button" name="filters">Filters</button>
 
                     <!-- Sort button -->
-                    <button type="submit"
-                        class="border border-gray-400 bg-gray-200 px-2 py-1.5 tracking-wider text-gray-600 placeholder:text-center lg:px-4 hover:bg-slate-700 hover:text-white">
-                        Sort
-                    </button>
+                    <form method="GET">
+                        <input type="hidden" name="filter" value="{{ request('filter') }}">
+                        <button type="submit"
+                            class="border border-gray-400 bg-gray-200 px-2 py-1.5 tracking-wider text-gray-600 placeholder:text-center lg:px-4 hover:bg-slate-700 hover:text-white">
+                            Sort
+                        </button>
+                    </form>
 
                     <!-- Dropdown menu -->
                     <div 
@@ -37,16 +40,18 @@
                         <label for="filter" class="block mb-2 font-semibold text-gray-700">Filter by:</label>
                         <hr class="mb-2">
                         <select name="filter" id="filter" 
-                        class="w-full px-2 py-1 text-gray-600 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-darkblue">
-                            <option value="all">All Type</option>
+                        class="w-full px-2 py-1 text-gray-600 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-darkblue"
+                        @click.stop @change="isOpen = false">
+                            <option value="all" {{ request('filter') == 'all' ? 'selected' : '' }}>All Type</option>
                             @foreach ($sportTypes as $type)
-                            <option value="{{ $type }}" {{ request('sport_type') == $type ? 'selected' : '' }}>
-                                {{ ucfirst($type) }}
+                            <option value="{{ $type }}" {{ request('filter') == $type ? 'selected' : '' }}>
+                                {{ ucwords(str_replace('_', ' ', $type)) }}
                             </option>
                             @endforeach
                         </select>
                     </div>
                 </div>
+
             </form>
 
 
@@ -69,6 +74,10 @@
                             <th
                                 class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Organizer's Email</th>
+                            <th
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
+                                Verification</th>
+
                         </tr>
                     </thead>
                     <tbody class="border-spacing-1">
@@ -76,14 +85,20 @@
                             @foreach ($unverifyEvent as $event)
                                 <tr class="bg-gray-200 border border-gray-400">
                                     <td class="px-4 py-3 text-sm text-center">{{ $event->event_name }}</td>
-                                    <td class="px-4 py-3 text-sm text-center">{{ $event->sport_type }}</td>
+                                    <td class="px-4 py-3 text-sm text-center">{{ ucwords(str_replace('_', ' ', $event->sport_type)) }}</td>
                                     <td class="px-4 py-3 text-sm text-center">{{ $event->address }}</td>
                                     <td class="px-4 py-3 text-sm text-center">{{ $event->date_of_event }}</td>
-                                    <td class="px-4 py-3 text-sm text-center hover:underline"><a
-                                            href="{{ route('event-verify-detail', ['id' => $event->id]) }}">{{ $event->organizer->user->email }}</a>
+                                    <td class="px-4 py-3 text-sm text-center">{{ $event->organizer->user->email }}</td>
+                                    <td class="px-4 py-3 text-sm text-center">
+                                        <button 
+                                            onclick="window.location.href='{{ route('event-verify-detail', ['id' => $event->id]) }}'" 
+                                            class="px-3 py-1 text-xs font-medium text-white bg-blue-500 rounded hover:bg-blue-600 focus:outline-none">
+                                            Verify
+                                        </button>
                                     </td>
                                 </tr>
                                 <tr class="h-[20px] bg-gray-100">
+                                    <td></td>
                                     <td></td>
                                     <td></td>
                                     <td></td>
@@ -93,7 +108,7 @@
                             @endforeach
                         @else
                             <tr>
-                                <td colspan="5" class="px-4 py-5 text-sm text-center text-red-500 bg-gray-100">
+                                <td colspan="6" class="px-4 py-5 text-sm text-center text-red-500 bg-gray-100">
                                     No events found for the applied filters or search term.
                                 </td>
                             </tr>

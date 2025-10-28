@@ -12,7 +12,7 @@
                 WHERE’S YOUR EVENT LOCATED?
             </h1>
         </div>
-        <!-- Form untuk menyimpan lokasi -->
+        <!-- Form to save location -->
         <form id="locationForm" action="{{ route('dashboard-event-add-map.post') }}" method="POST">
             @csrf
             <input type="hidden" name="latitude" id="latitude">
@@ -35,7 +35,7 @@
             <div id="map" class="relative z-0 border-2 my-5 h-[300px] md:h-[500px] lg:h-[700px] mb-10 mx-5 md:mx-8 border-gray-700 shadow-lg"></div>
 
             <div class="flex items-center justify-end w-full gap-5 pr-8">
-                <!-- Tombol untuk melihat marker -->
+                <!-- button to show marker -->
                 <button id="viewMarkerBtn" class="px-4 py-1.5 text-white bg-blue-500 hover:bg-blue-600 rounded">View Marker</button>
                 <button type="submit" class="px-4 py-1.5 text-white bg-pink-500 hover:bg-pink-600 rounded">Save Location</button>
             </div>
@@ -44,20 +44,20 @@
 
         {{-- map --}}
         <script>
-            // Inisialisasi peta
+            // Inisiliasiation map 
             var map = L.map('map').setView([3.1390, 101.6869], 10); // Coordinat Kuala Lumpur, Malaysia
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
                 attribution: '© OpenStreetMap'
             }).addTo(map);
 
-            // Menambahkan kontrol ZoomBar ke peta
+            // Adding zoombar control to the map 
             L.control.zoomBar({
                 position: 'topleft'
             }).addTo(map);
 
             var marker;
-            // Event saat peta diklik
+            // Event when map being clicked 
             map.on('click', function(e) {
                 var lat = e.latlng.lat;
                 var lng = e.latlng.lng;
@@ -95,7 +95,7 @@
                     });
             }
 
-            // Event saat tombol "Lihat Marker" diklik
+            // Event when button show marker being clicked
             document.getElementById('viewMarkerBtn').addEventListener('click', function() {
                 if (marker) {
                     map.setView(marker.getLatLng(), 14);
@@ -104,10 +104,10 @@
                 }
             });
 
-            // Tambahkan tombol EasyButton untuk melihat marker
+            // Adding button EasyButton to showing marker
             L.easyButton('fa-eye', function() {
                 if (marker) {
-                    map.setView(marker.getLatLng(), 14); // Fokuskan peta ke marker dengan zoom level 14
+                    map.setView(marker.getLatLng(), 14); // Focusing map to marker with zoom at level 14
                 } else {
                     alert('Set the marker.');
                 }

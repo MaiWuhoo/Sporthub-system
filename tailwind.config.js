@@ -19,9 +19,14 @@ export default {
                 akshar: ["Akshar", "sans-serif"],
                 jktsans: ["Plus Jakarta Sans", "sans-serif"],
                 opensans: ["Open Sans", "sans-serif"],
+                bebasneue: ["Bebas Neue", "sans-serif"],
+                Raleway: ["Raleway", "sans-serif"],
             },
             colors: {
                 darkblue: "#0a075f",
+                lightgrey: "#D9D9D9",
+                brownblack: "#212121",
+                darkgrey: "#595959",
             },
             screens: {
                 xss: "360px", // Extra small devices
@@ -33,6 +38,15 @@ export default {
                 xll: "1280px", // Extra large devices
                 "2xll": "1536px", // Double extra large devices
                 "3xll": "1920px", // Triple extra large devices
+            },
+            animation:{
+                marquee: "marquee 20s linear infinite",
+            },
+            keyframes: {
+                marquee: {
+                    "0%": {transform: "translateX(100%)"},
+                    "100%": { transform: "translateX(-100%)" },
+                },
             },
         },
     },

@@ -10,7 +10,7 @@
                 <div class="xll::w-[45%] mb-36 w-full p-5 font-alatsi lgg:w-[55%]">
                     <div class="relative w-full">
                         <label for="password" class="text-[15px] font-[400] text-[#373870FC]">Password</label>
-                        <input type="text" class="mt-2 h-[56px] w-full bg-[#EAEAEA] pl-3" placeholder="Password"
+                        <input type="text" class="mt-2 h-[56px] w-full bg-[#EAEAEA] pl-3" placeholder="Enter new password"
                             name="password" id="password">
                         <button type="button" class="absolute p-2 toggle-password right-3 top-10">
                             <i class="text-md fa-regular fa-eye-slash text-slate-400 sm:text-2xl"></i>
@@ -22,7 +22,7 @@
                     
                     <div class="relative w-full mt-10">
                         <label for="password_confirmation" class="text-[15px] font-[400] text-[#373870FC]">Confirm Password</label>
-                        <input type="text" class="mt-2 h-[56px] w-full bg-[#EAEAEA] pl-3" placeholder="Password"
+                        <input type="text" class="mt-2 h-[56px] w-full bg-[#EAEAEA] pl-3" placeholder="Enter confirm password"
                             name="password_confirmation" id="password_confirmation">
                         <button type="button" class="absolute p-2 toggle-password right-3 top-10">
                             <i class="text-md fa-regular fa-eye-slash text-slate-400 sm:text-2xl"></i>

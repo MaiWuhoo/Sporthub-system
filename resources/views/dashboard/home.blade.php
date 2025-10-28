@@ -10,13 +10,10 @@ use Carbon\Carbon;
     {{-- <x-layout.menu-user /> --}}
     {{-- box wrapper for content --}}
     <div class="relative mx-auto -mt-5 h-[78vh] w-full">
+
         <!-- Background Images -->
         <div class="relative w-full mx-auto">
-            <img src="{{ asset('assets/img/bgjumbotron.png') }}"
-                class="absolute -z-10 mx-auto h-[80vh] w-full object-cover sm:h-[85vh] md:h-[85vh]" alt="">
-        </div>
-        <div class="relative w-full mx-auto">
-            <img src="{{ asset('assets/img/opacity80.png') }}"
+            <img src="{{ asset('assets/img/Header.png') }}"
                 class="absolute -z-10 mx-auto h-[80vh] w-full sm:h-[85vh] md:h-[85vh]" alt="">
         </div>
 
@@ -24,42 +21,48 @@ use Carbon\Carbon;
         <div
             class="relative mx-auto flex w-[90%] flex-col items-center justify-between p-4 md:flex-row md:space-x-8 lg:space-x-12">
 
-            <!-- Left Image -->
-            <div class="flex w-full justify-center md:w-[50%] md:justify-start">
-                <img src="{{ asset('/assets/img/jumbotron.png') }}"
-                    class="mt-12 h-[50%] w-[50%] md:mt-24 md:h-[90%] md:w-[90%]" alt="">
-            </div>
+            <!-- left Text -->
+            <div class="mt-6 w-full flex flex-col items-center justify-center text-center md:mt-28 md:w-[60%] md:items-start md:text-left">
+                <h1 class="font-bold font-akshar text-[40px] sm:text-[48px] font-[400] text-brownblack  md:text-[58px] lgg:text-[64px] text-left animate-popUp">
+                MULTI SPORTS <br>
+                OPTION AVAILABLE !
+            </h1>
+            
+            <p class="mt-2 font-dmsans text-[8px] font-medium text-darkgrey md:text-[12px] lg:text-[16px] text-left animate-popUp">
+                Why Play Less? When you can play more
+            </p>
 
-            <!-- Text and Buttons -->
-            <div
-                class="mt-6 w-full flex flex-col items-center justify-center text-center md:mt-28 md:w-[50%] md:text-left">
-                <h1
-                    class="xll:text-[40px]: font-acme text-[20px] font-[400] text-white sm:text-[20px] mdd:text-[30px] lgg:text-[30px] text-center">
-                    Multi sports option available!</h1>
-                <p
-                    class="mt-2 font-acme text-[12px] font-medium text-white md:text-[16px] lg:text-[18px] text-center md:px-10">
-                    Why play less when you can play more
-                </p>
 
+               <!--left button-->
                 <div
-                    class="mt-8 flex flex-col justify-center gap-4 font-dmsans text-[16px] font-[700] md:flex-row md:justify-start md:text-[16px] lg:text-[18px] lgg:mt-32">
+                    class="mt-8 flex flex-col gap-4 font-dmsans text-[16px] font-[700] md:flex-row md:items-start md:gap-6 md:mt-6">
                     @if (auth()->user()->isSportOrganizer())
                     <a href="{{ route('view-event') }}"
-                        class="rounded-full border-2 border-white bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Create
+                        class="border-2 border-[#BC0C0C] bg-[#BC0C0C] px-8 py-3 text-white md:px-3 md:py-4">Create
                         Now</a>
                     @else
                     <a href="#game"
-                        class="rounded-full border-2 border-white bg-[#F5167E] px-6 py-3 text-white md:px-3 md:py-4">Join
+                        class="border-2 border-[#BC0C0C] bg-[#BC0C0C] px-8 py-3 text-white md:px-3 md:py-4">Join
                         Now</a>
                     @endif
-                    <button class="px-8 py-3 text-white border-2 border-white rounded-full md:py-4">Learn More</button>
+                    <a href="{{ route('about-us') }}"
+                     class="px-8 py-3 text-darkgrey border-2 border-darkgrey md:py-4" >Learn More</a>
                 </div>
             </div>
+
+
+            <!-- right Image -->
+            <div class="flex w-full justify-center md:w-[40%] md:justify-start relative">
+                <img src="{{ asset('/assets/img/character.png') }}"
+                 class="mt-12 h-[30%] w-[30%] md:mt-24 md:h-[70%] md:w-[70%] md:translate-x-24 animate-popUp" alt="">
+            </div>
+            </div>
+    </div>
 
         </div>
     </div>
 
-    <form action="{{ route('homeDash') }}" method="GET" class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-darkblue p-6 text-white shadow-lg">
+    <form action="{{ route('homeDash') }}" method="GET" class="z-[999] mx-auto mt-[-30px] md:mt-10 flex w-11/12 max-w-5xl space-x-4 rounded-lg bg-brownblack p-6 text-white shadow-lg">
         <div class="flex-1">
             <label class="mb-1 block text-[16px] font-medium" for="search-event">Search Event</label>
             <input id="search-event" name="search_event" type="text" placeholder="Sport"
@@ -75,12 +78,12 @@ use Carbon\Carbon;
             <input id="time" name="time" type="time" placeholder="Any Time"
                 class="w-full border-b border-gray-400 bg-transparent text-sm font-semibold focus:border-white focus:outline-none smm:text-sm mdd:text-[22px] lgg:text-[22px]" value="{{ old('time', request()->input('time')) }}" />
         </div>
-        <button type="submit" class="px-6 py-2 text-white bg-[#F5167E] rounded-lg active:scale-105">Search</button>
+        <button type="submit" class="px-6 py-2 text-white bg-[#BC0C0C] rounded-lg active:scale-105">Search</button>
     </form>
 
     <div id="game"
-        class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-darkblue md:flex md:justify-between lg:flex lg:justify-between">
-        <h1 class="text-center font-acme text-[20px] font-[400] sm:text-[25px] md:text-[29px] lg:text-[40px]">Upcoming
+        class="justify-center block max-w-5xl py-6 mx-auto mt-10 font-dmsans text-brownblack md:flex md:justify-between lg:flex lg:justify-between">
+        <h1 class="text-center font-akshar text-[20px] font-[400] sm:text-[25px] md:text-[29px] lg:text-[40px]">Upcoming
             Events</h1>
         <div
             class="mt-10 flex h-[30px] items-center justify-center gap-1 font-dmsans text-[14px] font-[500] sm:text-[14px] md:my-auto md:items-end md:justify-end md:gap-2 lg:my-auto lg:items-end lg:justify-end lg:gap-5 lg:text-[18px] xl:my-auto">
@@ -106,12 +109,12 @@ use Carbon\Carbon;
                     </option>
                     @endforeach
                 </select>
-                <!-- Any Category -->
+                {{--<!-- Any Category -->
                 <select name="category" class="h-[40px] rounded-2xl px-3 py-2">
                     <option value="">Any Category</option>
-                </select>
+                </select>--}}
 
-                <button type="submit" class="h-[40px] px-4 py-2 bg-[#F5167E] text-white rounded-2xl active:scale-105">Filter</button>
+                <button type="submit" class="h-[40px] px-4 py-2 bg-[#BC0C0C] text-white rounded-2xl active:scale-105">Filter</button>
             </form>
         </div>
 
@@ -172,7 +175,7 @@ use Carbon\Carbon;
                             <div class="">
                                 <h1 class="text-[12px]">Game is on! {{ $event->participants_count }} Joined</h1>
                                 <p class="text-[10px]">
-                                    Booking for another 
+                                    Booking for another
                                     {{ $event->max_participants - $event->participants_count == 0 ? 'Full Participants' : ($event->max_participants - $event->participants_count . ' players to join') }}
                                 </p>
 
@@ -184,7 +187,7 @@ use Carbon\Carbon;
         </a>
         {{-- found address by coordinat with API  --}}
         <script>
-            // Reverse geocoding untuk setiap event
+            // Reverse geocoding for every event
             fetch(`https://nominatim.openstreetmap.org/reverse?lat={{ $event->latitude }}&lon={{ $event->longitude }}&format=json`)
                 .then(response => response.json())
                 .then(data => {
@@ -204,7 +207,7 @@ use Carbon\Carbon;
     </div>
     <div class="mx-auto mb-12 mt-7 w-[50%] font-dmsans font-[700] smm:w-[35%] mdd:w-[22%] lgg:w-[19%] xll:w-[15%]">
         <button id="load-more-btn" data-offset="3"
-            class="w-full rounded-l-full rounded-r-full border-2 border-[#3D37F1] p-4 text-[#3D37F1] hover:text-white hover:bg-[#3D37F1]">Load
+            class="w-full rounded-l-full rounded-r-full border-2 border-brownblack p-4 text-brownblack hover:text-white hover:bg-brownblack">Load
             More</button>
     </div>
 
@@ -330,4 +333,3 @@ use Carbon\Carbon;
 
 
 </x-home.layout>
-

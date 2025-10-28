@@ -18,7 +18,7 @@
                             </h1>
                             <p
                                 class="mb-10 mt-5 text-[15px] font-[400] smm:text-[17px] mdd:text-[15px] lgg:text-[18px] xll:text-[20px]">
-                                {{ $event->description }}</p>
+                                {{ $event->organizer->user->email }}</p>
                         </div>
                     </div>
 
@@ -46,6 +46,7 @@
                             {{ $event->address }}</h1>
                         <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Number of
                             participant : {{ $event->max_participants }} pax</h1>
+                            <h1 class="leading-[30px] mdd:leading-[30px] lgg:leading-[30px] xll:leading-[45px]">Description : {{ $event->description  }} </h1>
                     </div>
 
                     <div class="absolute bottom-0 right-5 flex w-full justify-end gap-4 p-5 text-[17px] mdd:bottom-0">

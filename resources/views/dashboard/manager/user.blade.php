@@ -32,11 +32,11 @@
                     <div 
                         x-show="isOpen" 
                         @click.outside="isOpen = false" 
-                        class="absolute z-10 w-40 p-2 mx-auto mt-2 bg-white rounded-lg shadow-lg -left-24">
+                        class="absolute z-10 w-60 p-2 mx-auto mt-2 bg-white rounded-lg shadow-lg -left-24">
                         <label for="filter" class="block mb-2 font-semibold text-gray-700">Filter by:</label>
                         <hr class="mb-2">
                         <select name="filter" id="filter" 
-                        class="w-full px-2 py-1 text-gray-600 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-darkblue">
+                        class="w-full px-2 py-1 text-gray-600 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-darkblue" @click.stop @change="isOpen = false"> <!-- Prevent clicks inside the dropdown from propagating -->
                             <option value="all" {{ request('filter') == 'all' ? 'selected' : '' }}>All Role</option>
                             <option value="sport_organizer" {{ request('filter') == 'sport_organizer' ? 'selected' : '' }}>Sport Organizer</option>
                             <option value="sport_enthusiast" {{ request('filter') == 'sport_enthusiast' ? 'selected' : '' }}>Sport Enthusiasts</option>
@@ -62,6 +62,9 @@
                             <th
                                 class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
                                 Email</th>
+                            <th
+                                class="px-5 py-5 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100">
+                                Verification</th>
                         </tr>
                     </thead>
                     <tbody class="border-spacing-1">
@@ -75,7 +78,13 @@
                                             {{ $user->sportEnthusiast->fullname }}
                                         @endif
                                     </td>
-                                    <td class="px-4 py-3 text-sm text-center">{{ ucfirst($user->role) }}</td>
+                                    <td class="px-4 py-3 text-sm text-center">
+                                        @if ($user->role == 'sport_organizer' && $user->sportOrganizer)
+                                            Sport Organizer
+                                        @elseif ($user->role == 'sport_enthusiast' && $user->sportEnthusiast)
+                                            Sport Enthusiast
+                                        @endif
+                                    </td>
                                     <td class="px-4 py-3 text-sm text-center">
                                         @if ($user->role == 'sport_organizer' && $user->sportOrganizer)
                                             {{ $user->sportOrganizer->company_phone }}
@@ -84,13 +93,19 @@
                                         @endif
                                     </td>
                                     <td class="px-4 py-3 text-sm text-center group">
-                                        <a href="{{ route('verify-user', ['id' => $user->id]) }}"
-                                            class="group-hover:underline">
-                                            {{ $user->email }}
-                                        </a>
+                                        {{ $user->email }}
+
+                                    </td>
+                                    <td class="px-4 py-3 text-sm text-center">
+                                        <button 
+                                            onclick="window.location.href='{{ route('verify-user', ['id' => $user->id]) }}'" 
+                                            class="px-3 py-1 text-xs font-medium text-white bg-blue-500 rounded hover:bg-blue-600 focus:outline-none">
+                                            Verify
+                                        </button>
                                     </td>
                                 </tr>
                                 <tr class="h-[20px] bg-gray-100">
+                                    <td></td>
                                     <td></td>
                                     <td></td>
                                     <td></td>
@@ -99,14 +114,14 @@
                             @endforeach
                         @else
                             <tr>
-                                <td colspan="4" class="px-4 py-5 text-sm text-center text-red-500 bg-gray-100">
+                                <td colspan="5" class="px-4 py-5 text-sm text-center text-red-500 bg-gray-100">
                                     No users found for the applied filters or search term.
                                 </td>
                             </tr>
                         @endif
                     </tbody>
                 </table>
-        
+
                 {{-- Pagination Links --}}
                 @if ($unverifiedUsers->isNotEmpty())
                     <div class="mt-4 bg-gray-100">
@@ -114,6 +129,7 @@
                     </div>
                 @endif
             </div>
+
         </div>
     </main>
     {{-- main content end --}}

@@ -25,28 +25,28 @@
                         class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
                         type="text" placeholder="Full Name" name="fullname" value="{{ old('fullname') }}">
                     @error('fullname')
-                        <x-error-validation>{{ $message }}</x-error-validation>
+                    <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
                     <input
                         class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
                         type="number" placeholder="Phone Number" name="phone" value="{{ old('phone') }}">
                     @error('phone')
-                        <x-error-validation>{{ $message }}</x-error-validation>
+                    <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
                     <input
                         class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
                         type="email" placeholder="Email Address" name="email" value="{{ old('email') }}">
                     @error('email')
-                        <x-error-validation>{{ $message }}</x-error-validation>
+                    <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
                     <input
                         class="w-full px-5 pt-5 text-black rounded-md pb-7 bg-zinc-100 placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-darkblue"
                         type="password" placeholder="Password" name="password" value="{{ old('password') }}">
                     @error('password')
-                        <x-error-validation>{{ $message }}</x-error-validation>
+                    <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
                     <div class="relative flex items-center">
@@ -60,7 +60,7 @@
                         </button>
                     </div>
                     @error('password_confirmation')
-                        <x-error-validation>{{ $message }}</x-error-validation>
+                    <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
 
                     <span class="text-center uppercase text-slate-700">or</span>
@@ -69,11 +69,6 @@
                     </fieldset>
 
                     <div class="flex items-center justify-center gap-7">
-                        <a href="{{ route('facebook.login') }}">
-
-                            <img class="w-10 h-10 hover:scale-90 lg:h-14 lg:w-14"
-                                src="{{ asset('assets/img/facebook.png') }}" alt="apple-icon">
-                        </a>
 
                         <a href="{{ route('google.login') }}">
                             <img class="w-10 h-10 lg:w-14 lg:h-14 hover:scale-90"

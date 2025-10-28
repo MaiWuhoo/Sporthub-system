@@ -1,5 +1,5 @@
 @php
-    use Carbon\Carbon;
+use Carbon\Carbon;
 @endphp
 <x-home.layout>
     <x-slot:title>{{ $title }}</x-slot:title>
@@ -15,7 +15,7 @@
             <div class="mx-auto mb-[100px] mt-10 w-[90%]">
                 @foreach ($games as $game)
                 @php
-                    $date = Carbon::createFromFormat('Y-m-d', $game->event->date_of_event);
+                $date = Carbon::createFromFormat('Y-m-d', $game->event->date_of_event);
                 @endphp
                 <div
                     class="relative items-center block w-full p-4 mx-auto mt-10 bg-gray-200 shadow-md font-dmsans mdd:flex">
@@ -31,7 +31,17 @@
                             <div class="leading-none">
                                 <div class="flex">
                                     <h1 class="text-[48px]">{{ $date->day }}</h1>
-                                    <p class="mt-6 ml-1 bottom-2">st</p>
+                                    <p class="mt-6 ml-1 bottom-2">
+                                    @if(in_array($date->day, [1, 21, 31]))
+                                        st
+                                    @elseif(in_array($date->day, [2, 22]))
+                                        nd
+                                    @elseif(in_array($date->day, [3, 23]))
+                                        rd
+                                    @else
+                                        th
+                                    @endif
+                                    </p>
                                 </div>
                                 <p class="text-sm font-[500]">{{ $date->format('F') }}, {{ $date->format('l') }}</p>
                             </div>
@@ -44,10 +54,11 @@
                         <div class="mt-10">
                             <h2 class="mt-2 font-[700]">{{ $game->event->event_name }}</h2>
                             <p class="text-sm font-[500]">
-                                {{ $game->event->address }}, <p class="place-name-{{ $loop->index }}"></p>
-                                <br>
-                                {{ \Carbon\Carbon::parse($game->event->start_time)->format('h:i A') }} -
-                                    {{ \Carbon\Carbon::parse($game->event->end_time)->format('h:i A') }}
+                                {{ $game->event->address }},
+                            <p class="place-name-{{ $loop->index }}"></p>
+                            <br>
+                            {{ \Carbon\Carbon::parse($game->event->start_time)->format('h:i A') }} -
+                            {{ \Carbon\Carbon::parse($game->event->end_time)->format('h:i A') }}
                             </p>
 
                         </div>
@@ -59,7 +70,7 @@
                             </p>
                         </div>
                         <div class="absolute bottom-2 right-5 mt-2 text-end text-[24px] font-[500] text-[#3D37F1]">
-                            <a class="hover:underline" href="{{ route('dashboard-event-detail', ['id' => $game->event->id]) }}">REVIEW</a>
+                            <a class="hover:underline" href="{{ route('dashboard-event-detail', ['id' => $game->event->id]) }}">VIEW</a>
                         </div>
 
                     </div>
@@ -68,9 +79,9 @@
 
                 </div>
 
-                        {{-- found address by coordinat with API  --}}
+                {{-- found address by coordinat with API  --}}
                 <script>
-                    // Reverse geocoding untuk setiap event
+                    // Reverse geocoding for every event
                     fetch(`https://nominatim.openstreetmap.org/reverse?lat={{ $game->event->latitude }}&lon={{ $game->event->longitude }}&format=json`)
                         .then(response => response.json())
                         .then(data => {

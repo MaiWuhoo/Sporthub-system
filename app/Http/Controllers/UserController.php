@@ -382,12 +382,16 @@ class UserController extends Controller
     {
         // Find the user based on the ID received from the parameter
         $user = User::findOrFail($user_id);
+        $organizer = null;
+        $enthusiast = null;
 
         // Check the role and fetch related data accordingly
         if ($user->role === 'sport_enthusiast') {
             $userDetail = SportEnthusiast::where('user_id', $user_id)->first();
+            $enthusiast = SportEnthusiast::where('user_id', $user->id)->first();
         } elseif ($user->role === 'sport_organizer') {
             $userDetail = SportOrganizer::where('user_id', $user_id)->first();
+            $organizer = SportOrganizer::where('user_id', $user->id)->first();
         } else {
             return redirect()->back()->with('error', 'Unidentified Role');
         }
@@ -396,6 +400,9 @@ class UserController extends Controller
             'title' => 'Verify Users',
             'titlePage' => 'user',
             'username' => 'Managers',
+            'organizer' => $organizer,
+            'enthusiast' => $enthusiast,
+
         ];
 
         return view('dashboard.manager.verify-user', $data, compact('user', 'userDetail'));
